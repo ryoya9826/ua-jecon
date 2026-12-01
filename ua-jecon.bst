@@ -36,7 +36,9 @@
 %     amsrefs.*, output.number.index (amsrefs branch),
 %     bst.thebibliography.begin (\amsrefregist), punctuation (.bbl footer),
 %     format.lab.names.abb (keep the von part before "et al."),
-%     sort.format.names, sort.format.names.abb (ua.name)
+%     sort.format.names, sort.format.names.abb (ua.name),
+%     format.names, format.lab.names.full (keep the von part of Western names in lists
+%     with Japanese names), sortify (ua.fold)
 %
 % [History of ua-jecon.bst]
 % - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
@@ -45,6 +47,11 @@
 %   not A.~HHT). Keep the von part in natbib labels with "et al." (van~der Waerden et~al.).
 %   Never treat a word that starts with a non-ASCII letter as part of the von part (ua.name),
 %   so that "Łoś Nowak, J." is sorted and labelled by Łoś, as "{\L}o{\'s} Nowak, J." is.
+%   Treat "and others" as + in amsrefs-like labels (Smith and Doe and others -> SD+), and
+%   fix labels for several Japanese editors (amsrefs.names).
+%   Keep the von part of Western names in lists with Japanese names.
+%   Fold UTF-8 Latin letters to ASCII in sort keys (ua.fold), so that Łoś is sorted as
+%   {\L}o{\'s} (under L), not after Z.
 % - v0.7.2 (2026/11/25): Point the .bbl header to the latest ua-jecon (CTAN/GitHub) instead of
 %   the original jecon.bst page.
 %   Build amsrefs-like labels character by character (amsrefs.prefix), so that any accented
