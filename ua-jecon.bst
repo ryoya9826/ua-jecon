@@ -34,9 +34,17 @@
 %     ENTRY declarations, bst.amsrefs, bst.arxiv.pre/post,
 %     bst.etranslator.pre.jp/post.jp, format.translator, format.arxiv,
 %     amsrefs.*, output.number.index (amsrefs branch),
-%     bst.thebibliography.begin (\amsrefregist), punctuation (.bbl footer)
+%     bst.thebibliography.begin (\amsrefregist), punctuation (.bbl footer),
+%     format.lab.names.abb (keep the von part before "et al."),
+%     sort.format.names, sort.format.names.abb (ua.name)
 %
 % [History of ua-jecon.bst]
+% - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
+%   author's whole last name (without the von part) for amsrefs-like labels, so that a
+%   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
+%   not A.~HHT). Keep the von part in natbib labels with "et al." (van~der Waerden et~al.).
+%   Never treat a word that starts with a non-ASCII letter as part of the von part (ua.name),
+%   so that "Łoś Nowak, J." is sorted and labelled by Łoś, as "{\L}o{\'s} Nowak, J." is.
 % - v0.7.2 (2026/11/25): Point the .bbl header to the latest ua-jecon (CTAN/GitHub) instead of
 %   the original jecon.bst page.
 %   Build amsrefs-like labels character by character (amsrefs.prefix), so that any accented
@@ -99,7 +107,7 @@
 
 % version 指定
 FUNCTION {jecon.version} { "6.2.1" }
-FUNCTION {ua-jecon.version} { "0.7.2" }
+FUNCTION {ua-jecon.version} { "0.7.3" }
 
 % Debug mode．0 以外を指定すると様々な情報を表示させることが可能．
 FUNCTION {jecon.debug}
@@ -3613,6 +3621,104 @@ FUNCTION {amsrefs.prefix}
   amsrefs.pre.out
 }
 
+% 圧縮ラベルを作る．欧文の著者名は，文献リストの並べ替えと同じく von 部を除いた姓（{ll}）を
+% 1つの単位として扱う．1人なら姓の先頭3文字，複数なら各人の姓の先頭1文字を並べる
+% （Angeleri H\"ugel, Herbera, Trlifaj -> AHT）．4人以上は先頭3人の頭文字に + を続ける．
+%%% 非 ASCII の文字で始まる語を von 部と誤認しないための補正
+% BibTeX は語の中で最初に現れる ASCII の英字で大文字・小文字を判定するため，
+% UTF-8 で書いた「Łoś Nowak, J.」の Łoś は（o が小文字なので）von 部と解釈される．
+% ua-jecon では「非 ASCII の文字で始まる語は von 部に入れない」と定め，
+% 姓を取り出す箇所（並べ替えキーと圧縮ラベル）でこの補正を通す．
+INTEGERS { ua.n.k ua.n.i ua.n.len ua.n.depth }
+STRINGS { ua.n.s ua.n.von ua.n.tok ua.n.pre ua.n.post ua.n.c ua.n.rest ua.n.new }
+
+% 語 t が非 ASCII の文字（和文を除く）で始まるなら 1，そうでなければ 0 を返す．
+FUNCTION {ua.nonascii.initial}
+{ #1 #1 substring$ 'ua.n.c :=
+  ua.n.c empty$
+    { #0 }
+    { ua.n.c is.kanji.str$
+        { #0 }
+        { ua.n.c chr.to.int$ #127 > }
+      if$
+    }
+  if$
+}
+
+% 名前リスト s と番号 i を受け取り，format.name$ に渡す名前リストと番号を返す（s i -> s' i'）．
+% i 番目の名前の von 部に非 ASCII の文字で始まる語があれば，その語以降を姓に含めて
+% 「von {姓}, Jr, 名」の形の1人分の名前に組み直し，番号 1 とともに返す．
+% 補正が要らない名前は s と i をそのまま返すので，出力は従来と変わらない．
+% 組み直した名前の von 部が意図どおり（元の von 部の前半）にならない場合
+% （{de la} のように波括弧で囲んだ von 部など）も，補正せずにそのまま返す．
+FUNCTION {ua.name}
+{ 'ua.n.k :=
+  'ua.n.s :=
+  ua.n.s ua.n.k "{vv{ }}" format.name$ 'ua.n.von :=
+  ua.n.von empty$
+    { ua.n.s ua.n.k }
+    { "" 'ua.n.pre :=
+      "" 'ua.n.post :=
+      "" 'ua.n.tok :=
+      #0 'ua.n.depth :=
+      #1 'ua.n.i :=
+      ua.n.von " " * 'ua.n.von :=
+      % von 部を（波括弧の外の）空白で語に分け，非 ASCII で始まる最初の語から後ろを ua.n.post に集める．
+      % empty$ は空白だけの文字列も空とみなすので，終端の判定には "" = を使う．
+      { ua.n.von ua.n.i #1 substring$ 'ua.n.c :=
+        ua.n.c "" = not
+      }
+      { ua.n.c text.length$ 'ua.n.len :=
+        ua.n.len #1 <
+          { #1 'ua.n.len := }
+          'skip$
+        if$
+        ua.n.c "{" =
+          { ua.n.depth #1 + 'ua.n.depth := }
+          { ua.n.c "}" =
+              { ua.n.depth #1 - 'ua.n.depth := }
+              'skip$
+            if$
+          }
+        if$
+        ua.n.c " " = ua.n.depth #0 = and
+          { ua.n.post empty$ ua.n.tok ua.nonascii.initial not and
+              { ua.n.pre empty$
+                  { ua.n.tok 'ua.n.pre := }
+                  { ua.n.pre " " * ua.n.tok * 'ua.n.pre := }
+                if$
+              }
+              { ua.n.post ua.n.tok * " " * 'ua.n.post := }
+            if$
+            "" 'ua.n.tok :=
+          }
+          { ua.n.tok ua.n.c * 'ua.n.tok := }
+        if$
+        ua.n.i ua.n.len + 'ua.n.i :=
+      }
+      while$
+      ua.n.post empty$
+        { ua.n.s ua.n.k }
+        { ua.n.s ua.n.k "{jj}" format.name$ 'ua.n.rest :=
+          ua.n.rest empty$
+            { ua.n.s ua.n.k "{, ff}" format.name$ 'ua.n.rest := }
+            { ", " ua.n.rest * ua.n.s ua.n.k "{, ff}" format.name$ * 'ua.n.rest := }
+          if$
+          ua.n.pre empty$
+            { "{" }
+            { ua.n.pre " {" * }
+          if$
+          ua.n.post * ua.n.s ua.n.k "{ll{ }}" format.name$ * "}" * ua.n.rest * 'ua.n.new :=
+          ua.n.new #1 "{vv{ }}" format.name$ ua.n.pre =
+            { ua.n.new #1 }
+            { ua.n.s ua.n.k }
+          if$
+        }
+      if$
+    }
+  if$
+}
+
 FUNCTION {amsrefs.edit}
 {
 author empty$
@@ -3630,11 +3736,11 @@ author empty$
 			while$ }
 		if$ } 
 		{ editor num.names$ #1 =
-			{ editor #1 "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
+			{ editor #1 ua.name "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
 			{ #1 'amsrefs.tempcnt :=
 				""
 				{ amsrefs.tempcnt editor num.names$ #1 + < amsrefs.tempcnt #4 < and }
-				{ editor amsrefs.tempcnt "{}{}{l}{}" format.name$ *
+				{ editor amsrefs.tempcnt ua.name "{}{}{ll}{}" format.name$ #1 amsrefs.prefix *
 				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
 			while$
 			editor num.names$ #3 > { "+" * } 'skip$ if$ }
@@ -3654,11 +3760,11 @@ author empty$
 			while$ }
 		if$ } 
 		{ author num.names$ #1 =
-			{ author #1 "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
+			{ author #1 ua.name "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
 			{ #1 'amsrefs.tempcnt :=
 				""
 				{ amsrefs.tempcnt author num.names$ #1 + < amsrefs.tempcnt #4 < and }
-				{ author amsrefs.tempcnt "{}{}{l}{}" format.name$ *
+				{ author amsrefs.tempcnt ua.name "{}{}{ll}{}" format.name$ #1 amsrefs.prefix *
 				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
 			while$
 			author num.names$ #3 > { "+" * } 'skip$ if$ }
@@ -4340,7 +4446,7 @@ FUNCTION {sort.format.names}
      { s nameptr "{ll }{ff}" format.name$ 't := }
    if$
  }
- { s nameptr "{ll}{ ff}{ jj}" format.name$ 't := }
+ { s nameptr ua.name "{ll}{ ff}{ jj}" format.name$ 't := }
       if$
       nameptr #1 =
  { t " 0 " * 't := }
@@ -4377,7 +4483,7 @@ FUNCTION {sort.format.names.abb}
      { s #1 "{ll }{ff}" format.name$ " et al. " * }
    if$
  }
- { s #1 "{ll}{ ff}{ jj}" format.name$ " et al. " * }
+ { s #1 ua.name "{ll}{ ff}{ jj}" format.name$ " et al. " * }
        if$
      }
   if$
@@ -4490,7 +4596,7 @@ FUNCTION {format.lab.names.abb}
   if$
  }
  % author名がアルファベットのケース
- { s #1 "{ll}" format.name$ bst.and.others * }
+ { s #1 "{vv~}{ll}" format.name$ bst.and.others * }
        if$
      }
    if$
