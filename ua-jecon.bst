@@ -4412,9 +4412,336 @@ FUNCTION {set.order.cited}
 %%% 全てのエントリーに対し実行
 ITERATE {set.order.cited}
   
+%%% 並べ替えキーで UTF-8 のラテン文字を ASCII に置き換える（ua-jecon で追加）
+% purify$ は {\L}o{\'s} や {\AA}str{\"o}m のような TeX 記法を los, astrom のように
+% ASCII に落とすが，UTF-8 で直接書いた Łoś や Åström はそのまま残し，change.case$ でも
+% 小文字にしない．そのため UTF-8 で書いた名前は z より後ろに並んでいた．
+% ua.fold は1文字ずつ走査し，マルチバイト文字のうち下表のラテン文字を ASCII に置き換える．
+% 置き換え方は TeX 記法を purify$ に通したときに合わせる（Ł -> l, Å -> a, ß -> ss, Æ -> ae）．
+% 表に無い文字（和文，ギリシア文字，キリル文字など）はそのまま残す．
+% 対象: U+00C0-U+017F，Ơ ơ Ư ư Ș ș Ț ț，U+1EA0-U+1EF9（ベトナム語）．
+% 表は Python の unicodedata.normalize("NFD", c) の先頭の文字を小文字にして作り，
+% 分解できない文字（Ł, Ø, Đ, Þ, ß, Æ, Œ など）は個別に定めた．
+STRINGS { ua.f.c ua.f.out ua.f.s ua.f.res }
+INTEGERS { ua.f.i ua.f.len }
+
+FUNCTION {ua.fold.char}
+{ 'ua.f.c :=
+  ua.f.c 'ua.f.out :=
+  ua.f.c "À" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Á" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Â" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ã" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ä" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Å" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Æ" = { "ae" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ç" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "È" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "É" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ê" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ë" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ì" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Í" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Î" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ï" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ð" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ñ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ò" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ó" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ô" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Õ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ö" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ø" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ù" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ú" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Û" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ü" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ý" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Þ" = { "th" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ß" = { "ss" 'ua.f.out := } 'skip$ if$
+  ua.f.c "à" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "á" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "â" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ã" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ä" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "å" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "æ" = { "ae" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ç" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "è" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "é" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ê" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ë" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ì" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "í" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "î" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ï" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ð" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ñ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ò" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ó" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ô" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "õ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ö" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ø" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ù" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ú" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "û" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ü" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ý" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "þ" = { "th" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ÿ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ā" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ā" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ă" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ă" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ą" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ą" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ć" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ć" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĉ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĉ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ċ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ċ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Č" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "č" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ď" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ď" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Đ" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "đ" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ē" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ē" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĕ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĕ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ė" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ė" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ę" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ę" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ě" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ě" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĝ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĝ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ğ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ğ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ġ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ġ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ģ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ģ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĥ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĥ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ħ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ħ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĩ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĩ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ī" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ī" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĭ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĭ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Į" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "į" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "İ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ı" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĳ" = { "ij" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĳ" = { "ij" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĵ" = { "j" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĵ" = { "j" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ķ" = { "k" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ķ" = { "k" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĸ" = { "k" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĺ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĺ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ļ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ļ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ľ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ľ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŀ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŀ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ł" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ł" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ń" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ń" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ņ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ņ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ň" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ň" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŉ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŋ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŋ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ō" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ō" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ő" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ő" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Œ" = { "oe" 'ua.f.out := } 'skip$ if$
+  ua.f.c "œ" = { "oe" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŕ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŕ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŗ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŗ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ř" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ř" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ś" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ś" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŝ" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŝ" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ş" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ş" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Š" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "š" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ţ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ţ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ť" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ť" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŧ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŧ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ũ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ũ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ū" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ū" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŭ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŭ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ů" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ů" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ű" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ű" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ų" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ų" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŵ" = { "w" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŵ" = { "w" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ÿ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ź" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ź" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ż" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ż" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ž" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ž" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ơ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ơ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ư" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ư" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ș" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ș" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ț" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ț" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ạ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ạ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ả" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ả" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ấ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ấ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ầ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ầ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẩ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẩ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẫ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẫ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ậ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ậ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ắ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ắ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ằ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ằ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẳ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẳ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẵ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẵ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ặ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ặ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẹ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẹ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẻ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẻ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẽ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẽ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ế" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ế" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ề" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ề" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ể" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ể" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ễ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ễ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ệ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ệ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỉ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỉ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ị" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ị" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ọ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ọ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ố" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ố" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ồ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ồ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ổ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ổ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỗ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỗ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ộ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ộ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ớ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ớ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ờ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ờ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ở" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ở" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỡ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỡ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ợ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ợ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ụ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ụ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ủ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ủ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ứ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ứ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ừ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ừ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ử" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ử" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ữ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ữ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ự" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ự" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỳ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỳ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỵ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỵ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỹ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỹ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.out
+}
+
+FUNCTION {ua.fold}
+{ 'ua.f.s :=
+  "" 'ua.f.res :=
+  #1 'ua.f.i :=
+  % empty$ は空白だけの文字列も空とみなすので，終端の判定には "" = を使う．
+  { ua.f.s ua.f.i #1 substring$ 'ua.f.c :=
+    ua.f.c "" = not
+  }
+  { ua.f.c text.length$ 'ua.f.len :=
+    ua.f.len #1 >
+      { ua.f.res ua.f.c ua.fold.char * 'ua.f.res := }
+      { #1 'ua.f.len :=
+        ua.f.res ua.f.c * 'ua.f.res :=
+      }
+    if$
+    ua.f.i ua.f.len + 'ua.f.i :=
+  }
+  while$
+  ua.f.res
+}
+
 %%% 記号を除去し、小文字に変換
 FUNCTION {sortify}
-{ purify$ "l" change.case$ }
+{ purify$ ua.fold "l" change.case$ }
 
 %%% 先頭何文字かを除去する。
 % s の最初から len 文字を除去
