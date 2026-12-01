@@ -38,6 +38,7 @@ The documentation (`ua-jecon-doc.pdf`) is written in Japanese.
 | `ua-jecon-doc.tex`, `ua-jecon-doc.pdf` | Documentation (Japanese) and its source |
 | `ua-jecon-example.bib` | Sample database used by the documentation |
 | `README.md` | This file |
+| `LICENSE` | Full text of the LaTeX Project Public License 1.3c |
 
 To rebuild the documentation:
 
@@ -52,7 +53,7 @@ dvipdfmx ua-jecon-doc
 ### License
 
 This material is subject to the LaTeX Project Public License, version 1.3c
-or later. The work has the LPPL maintenance status `maintained`; the Current
+or later (full text in `LICENSE`). The work has the LPPL maintenance status `maintained`; the Current
 Maintainer is Ryoya Ando. As required by the LPPL, `ua-jecon.bst` is renamed
 from `jecon.bst` and its changes are listed in the file header.
 The unmodified original is available at
@@ -111,7 +112,7 @@ CTAN: [https://ctan.org/pkg/ua-jecon](https://ctan.org/pkg/ua-jecon)
 
 ## ライセンス
 
-元制作物である `jecon.bst` と同様に，LaTeX Project Public License (LPPL) version 1.3 以降が適用されます．
+元制作物である `jecon.bst` と同様に，LaTeX Project Public License (LPPL) version 1.3c 以降が適用されます．ライセンスの全文は `LICENSE` にあります．
 
 改変前の `jecon.bst` v6.2.1 は <https://github.com/ShiroTakeda/jecon-bst/tree/6.2.1> から入手できます．
 本パッケージは原作者のサポート対象ではありません．不具合や要望は原作者ではなく <https://github.com/ryoya9826/ua-jecon/issues> にお寄せください．
