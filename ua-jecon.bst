@@ -3622,8 +3622,7 @@ FUNCTION {amsrefs.prefix}
 }
 
 % 圧縮ラベルを作る．欧文の著者名は，文献リストの並べ替えと同じく von 部を除いた姓（{ll}）を
-% 1つの単位として扱う．1人なら姓の先頭3文字，複数なら各人の姓の先頭1文字を並べる
-% （Angeleri H\"ugel, Herbera, Trlifaj -> AHT）．4人以上は先頭3人の頭文字に + を続ける．
+% 1つの単位として扱う（Angeleri H\"ugel, Herbera, Trlifaj -> AHT）．
 %%% 非 ASCII の文字で始まる語を von 部と誤認しないための補正
 % BibTeX は語の中で最初に現れる ASCII の英字で大文字・小文字を判定するため，
 % UTF-8 で書いた「Łoś Nowak, J.」の Łoś は（o が小文字なので）von 部と解釈される．
@@ -3719,58 +3718,62 @@ FUNCTION {ua.name}
   if$
 }
 
+STRINGS { amsrefs.s amsrefs.t }
+INTEGERS { amsrefs.num }
+
+% 名前リスト s から圧縮ラベルの著者（編者）部分を作る．
+%   - 和文: 各人の姓を「・」でつなぐ．others は bst.and.others.jp（既定は「他」）にする．
+%   - 欧文: 1人なら姓の先頭3文字，複数なら各人の姓の先頭1文字を並べる．
+%           4人以上，または others で終わるときは，先頭3人までの頭文字に + を続ける．
+FUNCTION {amsrefs.names}
+{ 'amsrefs.s :=
+  amsrefs.s num.names$ 'amsrefs.num :=
+  amsrefs.s #1 #1 substring$ is.kanji.str$
+    { ""
+      #1 'amsrefs.tempcnt :=
+      { amsrefs.tempcnt amsrefs.num > not }
+      { amsrefs.s amsrefs.tempcnt "{ll}" format.name$ 'amsrefs.t :=
+        amsrefs.t "others" = amsrefs.tempcnt #1 > and
+          { bst.and.others.jp * }
+          { amsrefs.tempcnt #1 >
+              { "・" * }
+              'skip$
+            if$
+            amsrefs.t *
+          }
+        if$
+        amsrefs.tempcnt #1 + 'amsrefs.tempcnt :=
+      }
+      while$
+    }
+    { amsrefs.num #1 =
+        { amsrefs.s #1 ua.name "{ll}" format.name$ #3 amsrefs.prefix }
+        { ""
+          #1 'amsrefs.tempcnt :=
+          { amsrefs.tempcnt amsrefs.num > not amsrefs.tempcnt #4 < and }
+          { amsrefs.s amsrefs.tempcnt "{ll}" format.name$ "others" =
+              'skip$
+              { amsrefs.s amsrefs.tempcnt ua.name "{ll}" format.name$ #1 amsrefs.prefix * }
+            if$
+            amsrefs.tempcnt #1 + 'amsrefs.tempcnt :=
+          }
+          while$
+          amsrefs.num #3 >
+          amsrefs.s amsrefs.num "{ll}" format.name$ "others" = or
+            { "+" * }
+            'skip$
+          if$
+        }
+      if$
+    }
+  if$
+}
+
 FUNCTION {amsrefs.edit}
-{
-author empty$
-	{ editor #1 #1 substring$ is.kanji.str$
-		{ editor num.names$ #1 =
-			{ editor #1 "{}{}{ll}{}" format.name$ }
-			{ #1 'amsrefs.tempcnt :=
-				{ amsrefs.tempcnt editor num.names$ #1 + < }
-				{ amsrefs.tempcnt #1 =
-					{ skip$ }
-					{ "・" }
-				if$ 
-				editor amsrefs.tempcnt "{}{}{ll}{}" format.name$ 
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$ }
-		if$ } 
-		{ editor num.names$ #1 =
-			{ editor #1 ua.name "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
-			{ #1 'amsrefs.tempcnt :=
-				""
-				{ amsrefs.tempcnt editor num.names$ #1 + < amsrefs.tempcnt #4 < and }
-				{ editor amsrefs.tempcnt ua.name "{}{}{ll}{}" format.name$ #1 amsrefs.prefix *
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$
-			editor num.names$ #3 > { "+" * } 'skip$ if$ }
-		if$ }
-	if$ } 
-	{ author #1 #1 substring$ is.kanji.str$
-		{ author num.names$ #1 =
-			{author #1 "{}{}{ll}{}" format.name$ }
-			{ #1 'amsrefs.tempcnt :=
-			""
-				{ amsrefs.tempcnt author num.names$ #1 + < }
-				{ amsrefs.tempcnt #1 =
-					{ skip$ }
-					{ "・" * }
-				if$ author amsrefs.tempcnt "{}{}{ll}{}" format.name$ *
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$ }
-		if$ } 
-		{ author num.names$ #1 =
-			{ author #1 ua.name "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
-			{ #1 'amsrefs.tempcnt :=
-				""
-				{ amsrefs.tempcnt author num.names$ #1 + < amsrefs.tempcnt #4 < and }
-				{ author amsrefs.tempcnt ua.name "{}{}{ll}{}" format.name$ #1 amsrefs.prefix *
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$
-			author num.names$ #3 > { "+" * } 'skip$ if$ }
-		if$ }
-	if$ }
-if$
+{ author empty$
+    { editor amsrefs.names }
+    { author amsrefs.names }
+  if$
 label empty$
   { year field.or.null #-1 #2 substring$ * extra.label * 'amsrefs.edited := }
   { pop$ label 'amsrefs.edited := }
