@@ -3,7 +3,7 @@
 An extended BibTeX style for economics (`ua-jecon.bst`) and its wrapper package (`ua-jecon.sty`).
 
 - Author / Maintainer: Ryoya Ando — <https://ryoya9826.github.io/>
-- Version: 0.7.2 (2026-11-25)
+- Version: 0.7.3 (2026-12-01)
 - License: LaTeX Project Public License (LPPL), version 1.3c or later
 - CTAN: <https://ctan.org/pkg/ua-jecon>
 - Repository: <https://github.com/ryoya9826/ua-jecon>
@@ -138,12 +138,13 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 
 本文では，`natbib` 標準の `\cite` に加え、`amsrefs`風の圧縮ラベル（例：`[And26]`）を出力する `\acite` が利用できます（`\acite{キー}*{Thm.~1}` で追記も可能）。圧縮ラベルは自動生成されて `.aux` に書き込まれるため、ユーザーが手動でラベル定義をする必要はありません。
 
-著者（または編者）が1人のときは姓の先頭3文字，複数のときは各人の姓の頭文字を並べ，発行年の下2桁を続けます。アクセント付き文字は UTF-8 で直接書いても（`Łoś` → `[Łoś34]`），TeX 記法で書いても（`G{\"o}del` → `[Göd31]`）1文字として数えます。
+著者（または編者）が1人のときは姓の先頭3文字，複数のときは各人の姓の先頭1文字を並べ，発行年の下2桁を続けます。著者が4人以上のときは，先頭3人の頭文字に `+` を続けます。姓は文献リストの並べ替えと同じく `van der` などの von 部を除いた部分で，複数の語からなる姓も1つの姓として扱います（`van der Waerden` → `[Wae30]`，`Angeleri H\"ugel and Herbera and Trlifaj` → `[AHT05]`）。非 ASCII の文字で始まる語は von 部に含めないので，`Łoś Nowak` も波括弧で囲まずに書けます（`Herbera and Łoś Nowak` → `[HŁ11]`）。著者リストが `and others` で終わるときも `+` を続けます（`Smith and Doe and others` → `[SD+22]`，和文は `[山田他24]`）。アクセント付き文字は UTF-8 で直接書いても（`Łoś` → `[Łoś34]`），TeX 記法で書いても（`G{\"o}del` → `[Göd31]`）1文字として数えます。
 
 ---
 
 ## 変更履歴
 
+- Version 0.7.3 (2026-12-01): 複数著者の圧縮ラベルで，各人の姓を語ごとではなく1つの姓として先頭1文字を取るように修正（`Angeleri Hügel` らの3名が `[A.~HHT05]` ではなく `[AHT05]` になる）．UTF-8 で書いた `Łoś Nowak` の `Łoś` が von 部と誤認され，`Nowak` で並べ替え・ラベル付けされる不具合を修正（非 ASCII の文字で始まる語は von 部に含めない）．圧縮ラベルで `and others` を `+` として扱うように変更し，和文の編者が複数いるときのラベルの不具合を修正．和文を含む著者リストで欧文の著者の von 部が落ちる不具合を修正．並べ替えで UTF-8 のアクセント付きラテン文字を ASCII として扱うように変更（`Łoś` が `Z` より後ろではなく `{\L}o{\'s}` と同じく L の位置に並ぶ）．`natbib` の「et al.」付きのラベルで von 部が落ちる本家 `jecon.bst` 由来の不具合を修正（`Waerden et al.` ではなく `van der Waerden et al.`）．
 - Version 0.7.2 (2026-11-25): `.bbl` 冒頭のコメントで，本家 `jecon.bst` ではなく `ua-jecon` の最新版の入手先（CTAN・GitHub）を案内するように変更．圧縮ラベルを文字単位で生成するように変更し，`Ł` `ś` `Ç` などのアクセント付き文字や `{\"o}` のような TeX 記法を含む著者名でも先頭3文字が正しく取り出されるように修正．
 - Version 0.7.1 (2026-11-16): `\acite` の直前に余分な空白が入る不具合を修正．未定義ラベルの警告を追加．CTAN 公開に向けたライセンス表記の整備．サンプル文献ファイルを `ua-jecon-example.bib` に改名．
 - Version 0.7 (2026-04-21): 重複エントリへの `a,b` 付与，`label` フィールドの追加，`number.index` フォーマットの調整．パッケージとして提供 (`ua-jecon.sty`)．

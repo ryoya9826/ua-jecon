@@ -34,9 +34,24 @@
 %     ENTRY declarations, bst.amsrefs, bst.arxiv.pre/post,
 %     bst.etranslator.pre.jp/post.jp, format.translator, format.arxiv,
 %     amsrefs.*, output.number.index (amsrefs branch),
-%     bst.thebibliography.begin (\amsrefregist), punctuation (.bbl footer)
+%     bst.thebibliography.begin (\amsrefregist), punctuation (.bbl footer),
+%     format.lab.names.abb (keep the von part before "et al."),
+%     sort.format.names, sort.format.names.abb (ua.name),
+%     format.names, format.lab.names.full (keep the von part of Western names in lists
+%     with Japanese names), sortify (ua.fold)
 %
 % [History of ua-jecon.bst]
+% - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
+%   author's whole last name (without the von part) for amsrefs-like labels, so that a
+%   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
+%   not A.~HHT). Keep the von part in natbib labels with "et al." (van~der Waerden et~al.).
+%   Never treat a word that starts with a non-ASCII letter as part of the von part (ua.name),
+%   so that "Łoś Nowak, J." is sorted and labelled by Łoś, as "{\L}o{\'s} Nowak, J." is.
+%   Treat "and others" as + in amsrefs-like labels (Smith and Doe and others -> SD+), and
+%   fix labels for several Japanese editors (amsrefs.names).
+%   Keep the von part of Western names in lists with Japanese names.
+%   Fold UTF-8 Latin letters to ASCII in sort keys (ua.fold), so that Łoś is sorted as
+%   {\L}o{\'s} (under L), not after Z.
 % - v0.7.2 (2026/11/25): Point the .bbl header to the latest ua-jecon (CTAN/GitHub) instead of
 %   the original jecon.bst page.
 %   Build amsrefs-like labels character by character (amsrefs.prefix), so that any accented
@@ -99,7 +114,7 @@
 
 % version 指定
 FUNCTION {jecon.version} { "6.2.1" }
-FUNCTION {ua-jecon.version} { "0.7.2" }
+FUNCTION {ua-jecon.version} { "0.7.3" }
 
 % Debug mode．0 以外を指定すると様々な情報を表示させることが可能．
 FUNCTION {jecon.debug}
@@ -1888,20 +1903,20 @@ FUNCTION {format.names}
              { bst.author.name #0 =
                bst.author.name #1 = or
                  % Last name - first name
-                 { s nameptr "{ll}" format.name$ 'ss :=
+                 { s nameptr "{vv~}{ll}" format.name$ 'ss :=
                    s nameptr "{ff}" format.name$ 'tt :=
                    ss bst.touten.jp * tt * 't := }
                  % First name - Last name
-                 { s nameptr "{ff~}{ll}" format.name$ 't := }
+                 { s nameptr "{ff~}{vv~}{ll}" format.name$ 't := }
                if$
              }
              % A-1-2-2: first author 以外のケース (first name - last name の order)
              { bst.author.name #0 =
                bst.author.name #2 = or
                  % First name - Last name
-                 { s nameptr "{ff~}{ll}" format.name$ 't := }
+                 { s nameptr "{ff~}{vv~}{ll}" format.name$ 't := }
                  % Last name - First name
-                 { s nameptr "{ll}" format.name$ 'ss :=
+                 { s nameptr "{vv~}{ll}" format.name$ 'ss :=
                    s nameptr "{ff}" format.name$ 'tt :=
                    ss bst.touten.jp * tt * 't := }
                if$
@@ -3613,58 +3628,159 @@ FUNCTION {amsrefs.prefix}
   amsrefs.pre.out
 }
 
+% 圧縮ラベルを作る．欧文の著者名は，文献リストの並べ替えと同じく von 部を除いた姓（{ll}）を
+% 1つの単位として扱う（Angeleri H\"ugel, Herbera, Trlifaj -> AHT）．
+%%% 非 ASCII の文字で始まる語を von 部と誤認しないための補正
+% BibTeX は語の中で最初に現れる ASCII の英字で大文字・小文字を判定するため，
+% UTF-8 で書いた「Łoś Nowak, J.」の Łoś は（o が小文字なので）von 部と解釈される．
+% ua-jecon では「非 ASCII の文字で始まる語は von 部に入れない」と定め，
+% 姓を取り出す箇所（並べ替えキーと圧縮ラベル）でこの補正を通す．
+INTEGERS { ua.n.k ua.n.i ua.n.len ua.n.depth }
+STRINGS { ua.n.s ua.n.von ua.n.tok ua.n.pre ua.n.post ua.n.c ua.n.rest ua.n.new }
+
+% 語 t が非 ASCII の文字（和文を除く）で始まるなら 1，そうでなければ 0 を返す．
+FUNCTION {ua.nonascii.initial}
+{ #1 #1 substring$ 'ua.n.c :=
+  ua.n.c empty$
+    { #0 }
+    { ua.n.c is.kanji.str$
+        { #0 }
+        { ua.n.c chr.to.int$ #127 > }
+      if$
+    }
+  if$
+}
+
+% 名前リスト s と番号 i を受け取り，format.name$ に渡す名前リストと番号を返す（s i -> s' i'）．
+% i 番目の名前の von 部に非 ASCII の文字で始まる語があれば，その語以降を姓に含めて
+% 「von {姓}, Jr, 名」の形の1人分の名前に組み直し，番号 1 とともに返す．
+% 補正が要らない名前は s と i をそのまま返すので，出力は従来と変わらない．
+% 組み直した名前の von 部が意図どおり（元の von 部の前半）にならない場合
+% （{de la} のように波括弧で囲んだ von 部など）も，補正せずにそのまま返す．
+FUNCTION {ua.name}
+{ 'ua.n.k :=
+  'ua.n.s :=
+  ua.n.s ua.n.k "{vv{ }}" format.name$ 'ua.n.von :=
+  ua.n.von empty$
+    { ua.n.s ua.n.k }
+    { "" 'ua.n.pre :=
+      "" 'ua.n.post :=
+      "" 'ua.n.tok :=
+      #0 'ua.n.depth :=
+      #1 'ua.n.i :=
+      ua.n.von " " * 'ua.n.von :=
+      % von 部を（波括弧の外の）空白で語に分け，非 ASCII で始まる最初の語から後ろを ua.n.post に集める．
+      % empty$ は空白だけの文字列も空とみなすので，終端の判定には "" = を使う．
+      { ua.n.von ua.n.i #1 substring$ 'ua.n.c :=
+        ua.n.c "" = not
+      }
+      { ua.n.c text.length$ 'ua.n.len :=
+        ua.n.len #1 <
+          { #1 'ua.n.len := }
+          'skip$
+        if$
+        ua.n.c "{" =
+          { ua.n.depth #1 + 'ua.n.depth := }
+          { ua.n.c "}" =
+              { ua.n.depth #1 - 'ua.n.depth := }
+              'skip$
+            if$
+          }
+        if$
+        ua.n.c " " = ua.n.depth #0 = and
+          { ua.n.post empty$ ua.n.tok ua.nonascii.initial not and
+              { ua.n.pre empty$
+                  { ua.n.tok 'ua.n.pre := }
+                  { ua.n.pre " " * ua.n.tok * 'ua.n.pre := }
+                if$
+              }
+              { ua.n.post ua.n.tok * " " * 'ua.n.post := }
+            if$
+            "" 'ua.n.tok :=
+          }
+          { ua.n.tok ua.n.c * 'ua.n.tok := }
+        if$
+        ua.n.i ua.n.len + 'ua.n.i :=
+      }
+      while$
+      ua.n.post empty$
+        { ua.n.s ua.n.k }
+        { ua.n.s ua.n.k "{jj}" format.name$ 'ua.n.rest :=
+          ua.n.rest empty$
+            { ua.n.s ua.n.k "{, ff}" format.name$ 'ua.n.rest := }
+            { ", " ua.n.rest * ua.n.s ua.n.k "{, ff}" format.name$ * 'ua.n.rest := }
+          if$
+          ua.n.pre empty$
+            { "{" }
+            { ua.n.pre " {" * }
+          if$
+          ua.n.post * ua.n.s ua.n.k "{ll{ }}" format.name$ * "}" * ua.n.rest * 'ua.n.new :=
+          ua.n.new #1 "{vv{ }}" format.name$ ua.n.pre =
+            { ua.n.new #1 }
+            { ua.n.s ua.n.k }
+          if$
+        }
+      if$
+    }
+  if$
+}
+
+STRINGS { amsrefs.s amsrefs.t }
+INTEGERS { amsrefs.num }
+
+% 名前リスト s から圧縮ラベルの著者（編者）部分を作る．
+%   - 和文: 各人の姓を「・」でつなぐ．others は bst.and.others.jp（既定は「他」）にする．
+%   - 欧文: 1人なら姓の先頭3文字，複数なら各人の姓の先頭1文字を並べる．
+%           4人以上，または others で終わるときは，先頭3人までの頭文字に + を続ける．
+FUNCTION {amsrefs.names}
+{ 'amsrefs.s :=
+  amsrefs.s num.names$ 'amsrefs.num :=
+  amsrefs.s #1 #1 substring$ is.kanji.str$
+    { ""
+      #1 'amsrefs.tempcnt :=
+      { amsrefs.tempcnt amsrefs.num > not }
+      { amsrefs.s amsrefs.tempcnt ua.name "{ll}" format.name$ 'amsrefs.t :=
+        amsrefs.t "others" = amsrefs.tempcnt #1 > and
+          { bst.and.others.jp * }
+          { amsrefs.tempcnt #1 >
+              { "・" * }
+              'skip$
+            if$
+            amsrefs.t *
+          }
+        if$
+        amsrefs.tempcnt #1 + 'amsrefs.tempcnt :=
+      }
+      while$
+    }
+    { amsrefs.num #1 =
+        { amsrefs.s #1 ua.name "{ll}" format.name$ #3 amsrefs.prefix }
+        { ""
+          #1 'amsrefs.tempcnt :=
+          { amsrefs.tempcnt amsrefs.num > not amsrefs.tempcnt #4 < and }
+          { amsrefs.s amsrefs.tempcnt "{ll}" format.name$ "others" =
+              'skip$
+              { amsrefs.s amsrefs.tempcnt ua.name "{ll}" format.name$ #1 amsrefs.prefix * }
+            if$
+            amsrefs.tempcnt #1 + 'amsrefs.tempcnt :=
+          }
+          while$
+          amsrefs.num #3 >
+          amsrefs.s amsrefs.num "{ll}" format.name$ "others" = or
+            { "+" * }
+            'skip$
+          if$
+        }
+      if$
+    }
+  if$
+}
+
 FUNCTION {amsrefs.edit}
-{
-author empty$
-	{ editor #1 #1 substring$ is.kanji.str$
-		{ editor num.names$ #1 =
-			{ editor #1 "{}{}{ll}{}" format.name$ }
-			{ #1 'amsrefs.tempcnt :=
-				{ amsrefs.tempcnt editor num.names$ #1 + < }
-				{ amsrefs.tempcnt #1 =
-					{ skip$ }
-					{ "・" }
-				if$ 
-				editor amsrefs.tempcnt "{}{}{ll}{}" format.name$ 
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$ }
-		if$ } 
-		{ editor num.names$ #1 =
-			{ editor #1 "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
-			{ #1 'amsrefs.tempcnt :=
-				""
-				{ amsrefs.tempcnt editor num.names$ #1 + < amsrefs.tempcnt #4 < and }
-				{ editor amsrefs.tempcnt "{}{}{l}{}" format.name$ *
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$
-			editor num.names$ #3 > { "+" * } 'skip$ if$ }
-		if$ }
-	if$ } 
-	{ author #1 #1 substring$ is.kanji.str$
-		{ author num.names$ #1 =
-			{author #1 "{}{}{ll}{}" format.name$ }
-			{ #1 'amsrefs.tempcnt :=
-			""
-				{ amsrefs.tempcnt author num.names$ #1 + < }
-				{ amsrefs.tempcnt #1 =
-					{ skip$ }
-					{ "・" * }
-				if$ author amsrefs.tempcnt "{}{}{ll}{}" format.name$ *
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$ }
-		if$ } 
-		{ author num.names$ #1 =
-			{ author #1 "{}{}{ll}{}" format.name$ #3 amsrefs.prefix } %１人
-			{ #1 'amsrefs.tempcnt :=
-				""
-				{ amsrefs.tempcnt author num.names$ #1 + < amsrefs.tempcnt #4 < and }
-				{ author amsrefs.tempcnt "{}{}{l}{}" format.name$ *
-				amsrefs.tempcnt #1 + 'amsrefs.tempcnt := }
-			while$
-			author num.names$ #3 > { "+" * } 'skip$ if$ }
-		if$ }
-	if$ }
-if$
+{ author empty$
+    { editor amsrefs.names }
+    { author amsrefs.names }
+  if$
 label empty$
   { year field.or.null #-1 #2 substring$ * extra.label * 'amsrefs.edited := }
   { pop$ label 'amsrefs.edited := }
@@ -4303,9 +4419,336 @@ FUNCTION {set.order.cited}
 %%% 全てのエントリーに対し実行
 ITERATE {set.order.cited}
   
+%%% 並べ替えキーで UTF-8 のラテン文字を ASCII に置き換える（ua-jecon で追加）
+% purify$ は {\L}o{\'s} や {\AA}str{\"o}m のような TeX 記法を los, astrom のように
+% ASCII に落とすが，UTF-8 で直接書いた Łoś や Åström はそのまま残し，change.case$ でも
+% 小文字にしない．そのため UTF-8 で書いた名前は z より後ろに並んでいた．
+% ua.fold は1文字ずつ走査し，マルチバイト文字のうち下表のラテン文字を ASCII に置き換える．
+% 置き換え方は TeX 記法を purify$ に通したときに合わせる（Ł -> l, Å -> a, ß -> ss, Æ -> ae）．
+% 表に無い文字（和文，ギリシア文字，キリル文字など）はそのまま残す．
+% 対象: U+00C0-U+017F，Ơ ơ Ư ư Ș ș Ț ț，U+1EA0-U+1EF9（ベトナム語）．
+% 表は Python の unicodedata.normalize("NFD", c) の先頭の文字を小文字にして作り，
+% 分解できない文字（Ł, Ø, Đ, Þ, ß, Æ, Œ など）は個別に定めた．
+STRINGS { ua.f.c ua.f.out ua.f.s ua.f.res }
+INTEGERS { ua.f.i ua.f.len }
+
+FUNCTION {ua.fold.char}
+{ 'ua.f.c :=
+  ua.f.c 'ua.f.out :=
+  ua.f.c "À" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Á" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Â" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ã" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ä" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Å" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Æ" = { "ae" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ç" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "È" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "É" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ê" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ë" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ì" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Í" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Î" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ï" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ð" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ñ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ò" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ó" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ô" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Õ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ö" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ø" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ù" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ú" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Û" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ü" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ý" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Þ" = { "th" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ß" = { "ss" 'ua.f.out := } 'skip$ if$
+  ua.f.c "à" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "á" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "â" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ã" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ä" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "å" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "æ" = { "ae" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ç" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "è" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "é" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ê" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ë" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ì" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "í" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "î" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ï" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ð" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ñ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ò" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ó" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ô" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "õ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ö" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ø" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ù" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ú" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "û" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ü" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ý" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "þ" = { "th" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ÿ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ā" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ā" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ă" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ă" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ą" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ą" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ć" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ć" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĉ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĉ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ċ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ċ" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Č" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "č" = { "c" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ď" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ď" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Đ" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "đ" = { "d" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ē" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ē" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĕ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĕ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ė" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ė" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ę" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ę" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ě" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ě" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĝ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĝ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ğ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ğ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ġ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ġ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ģ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ģ" = { "g" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĥ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĥ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ħ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ħ" = { "h" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĩ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĩ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ī" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ī" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĭ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĭ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Į" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "į" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "İ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ı" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĳ" = { "ij" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĳ" = { "ij" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĵ" = { "j" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĵ" = { "j" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ķ" = { "k" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ķ" = { "k" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĸ" = { "k" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ĺ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ĺ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ļ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ļ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ľ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ľ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŀ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŀ" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ł" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ł" = { "l" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ń" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ń" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ņ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ņ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ň" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ň" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŉ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŋ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŋ" = { "n" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ō" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ō" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ő" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ő" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Œ" = { "oe" 'ua.f.out := } 'skip$ if$
+  ua.f.c "œ" = { "oe" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŕ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŕ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŗ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŗ" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ř" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ř" = { "r" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ś" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ś" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŝ" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŝ" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ş" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ş" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Š" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "š" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ţ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ţ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ť" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ť" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŧ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŧ" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ũ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ũ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ū" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ū" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŭ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŭ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ů" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ů" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ű" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ű" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ų" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ų" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŵ" = { "w" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŵ" = { "w" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ŷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ŷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ÿ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ź" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ź" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ż" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ż" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ž" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ž" = { "z" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ơ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ơ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ư" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ư" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ș" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ș" = { "s" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ț" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ț" = { "t" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ạ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ạ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ả" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ả" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ấ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ấ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ầ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ầ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẩ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẩ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẫ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẫ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ậ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ậ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ắ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ắ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ằ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ằ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẳ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẳ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẵ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẵ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ặ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ặ" = { "a" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẹ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẹ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẻ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẻ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ẽ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ẽ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ế" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ế" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ề" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ề" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ể" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ể" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ễ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ễ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ệ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ệ" = { "e" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỉ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỉ" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ị" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ị" = { "i" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ọ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ọ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỏ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ố" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ố" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ồ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ồ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ổ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ổ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỗ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỗ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ộ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ộ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ớ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ớ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ờ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ờ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ở" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ở" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỡ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỡ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ợ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ợ" = { "o" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ụ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ụ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ủ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ủ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ứ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ứ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ừ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ừ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ử" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ử" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ữ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ữ" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ự" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ự" = { "u" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỳ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỳ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỵ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỵ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỷ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "Ỹ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ỹ" = { "y" 'ua.f.out := } 'skip$ if$
+  ua.f.out
+}
+
+FUNCTION {ua.fold}
+{ 'ua.f.s :=
+  "" 'ua.f.res :=
+  #1 'ua.f.i :=
+  % empty$ は空白だけの文字列も空とみなすので，終端の判定には "" = を使う．
+  { ua.f.s ua.f.i #1 substring$ 'ua.f.c :=
+    ua.f.c "" = not
+  }
+  { ua.f.c text.length$ 'ua.f.len :=
+    ua.f.len #1 >
+      { ua.f.res ua.f.c ua.fold.char * 'ua.f.res := }
+      { #1 'ua.f.len :=
+        ua.f.res ua.f.c * 'ua.f.res :=
+      }
+    if$
+    ua.f.i ua.f.len + 'ua.f.i :=
+  }
+  while$
+  ua.f.res
+}
+
 %%% 記号を除去し、小文字に変換
 FUNCTION {sortify}
-{ purify$ "l" change.case$ }
+{ purify$ ua.fold "l" change.case$ }
 
 %%% 先頭何文字かを除去する。
 % s の最初から len 文字を除去
@@ -4340,7 +4783,7 @@ FUNCTION {sort.format.names}
      { s nameptr "{ll }{ff}" format.name$ 't := }
    if$
  }
- { s nameptr "{ll}{ ff}{ jj}" format.name$ 't := }
+ { s nameptr ua.name "{ll}{ ff}{ jj}" format.name$ 't := }
       if$
       nameptr #1 =
  { t " 0 " * 't := }
@@ -4377,7 +4820,7 @@ FUNCTION {sort.format.names.abb}
      { s #1 "{ll }{ff}" format.name$ " et al. " * }
    if$
  }
- { s #1 "{ll}{ ff}{ jj}" format.name$ " et al. " * }
+ { s #1 ua.name "{ll}{ ff}{ jj}" format.name$ " et al. " * }
        if$
      }
   if$
@@ -4411,7 +4854,7 @@ FUNCTION {format.lab.names.full}
 	if$
       }
       % first name が alphabet のケース（外国人名のケース）
-      { s nameptr "{ll}" format.name$ 't := }
+      { s nameptr "{vv~}{ll}" format.name$ 't := }
     if$
     nameptr #1 >
       { namesleft #1 >
@@ -4485,12 +4928,12 @@ FUNCTION {format.lab.names.abb}
       t bst.and.others.jp * }
 
     % first name が alphabet のケース（外国人名のケース）
-    { s #1 "{ll}" format.name$ 't := 
+    { s #1 "{vv~}{ll}" format.name$ 't := 
       t bst.and.others.jp * }
   if$
  }
  % author名がアルファベットのケース
- { s #1 "{ll}" format.name$ bst.and.others * }
+ { s #1 "{vv~}{ll}" format.name$ bst.and.others * }
        if$
      }
    if$
