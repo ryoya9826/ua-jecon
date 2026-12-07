@@ -57,7 +57,9 @@
 %   author and the title when year is empty; numeric months (10 -> October) and jun -> June;
 %   note before url/doi.
 %   Add a, b, ... to amsrefs-like labels that collide between different authors
-%   (Bergman 1972 and Bertin 1972 -> Ber72a, Ber72b).
+%   (Bergman 1972 and Bertin 1972 -> Ber72a, Ber72b). The letters run through all entries
+%   with the same label, instead of extra.label (two by Smith and two by Smirnov in 2001
+%   -> Smi01a--Smi01d, not Smi01aa, Smi01ab, ...).
 % - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
 %   author's whole last name (without the von part) for amsrefs-like labels, so that a
 %   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
@@ -3919,7 +3921,8 @@ FUNCTION {amsrefs.edit}
     { author amsrefs.names }
   if$
 label empty$
-  { year field.or.null #-1 #2 substring$ * extra.label * ams.suffix * 'amsrefs.edited := }
+  { % extra.label は使わず、ams.* で付けた接尾辞だけを付ける
+    year field.or.null #-1 #2 substring$ * ams.suffix * 'amsrefs.edited := }
   { pop$ label 'amsrefs.edited := }
 if$
 }
@@ -5953,9 +5956,10 @@ ITERATE {forward.pass.two}
 %
 % 著者が違っても、姓の先頭3文字と年が同じなら同じラベルになる
 % (Bergman 1972 と Bertin 1972 がどちらも Ber72)。extra.label は著者と年が
-% 同じときにしか付かないので、ここで同じラベルのグループを見つけ、文献一覧の
-% 順に a, b, ... を付ける (Ber72a, Ber72b)。label フィールドで指定したラベル
-% には付けない。
+% 同じときにしか付かないので、圧縮ラベルでは extra.label を使わず、
+% 接尾辞なしのラベルが同じグループ全体に、文献一覧の順に a, b, ... を付ける
+% (Ber72a, Ber72b。Smith 2001 が2件と Smirnov 2001 が2件なら Smi01a--Smi01d)。
+% label フィールドで指定したラベルには付けない。
 %
 % 手順:
 %   1. 最終の並び順の通し番号 ams.order と、自動ラベル ams.base を求める。
