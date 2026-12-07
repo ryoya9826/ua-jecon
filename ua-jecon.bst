@@ -38,9 +38,26 @@
 %     format.lab.names.abb (keep the von part before "et al."),
 %     sort.format.names, sort.format.names.abb (ua.name),
 %     format.names, format.lab.names.full (keep the von part of Western names in lists
-%     with Japanese names), sortify (ua.fold)
+%     with Japanese names), sortify (ua.fold),
+%     format.number.series, period.comma.a.p, format.pages (pages.is.word),
+%     bst.btitle.post, output.year.after.author, convert.month (month.num.to.abbr),
+%     the order of note and url/doi in every entry type, ams.* (amsrefs label collisions)
+% - Taken from later versions of jecon.bst (6.3--6.6): sortname and langid fields,
+%     month in sort keys, one-letter Japanese given names, no space after \textit{,
+%     no pages for book entries
 %
 % [History of ua-jecon.bst]
+% - v0.8.0 (2026/12/07): Take fixes from jecon.bst 6.3--6.6: the sortname field (sorted before
+%   yomi), the langid field (before language; japanese, chinese and korean are Japanese-style
+%   entries), month in sort keys, one-letter Japanese given names under upbibtex, no space
+%   after \textit{, and no pages for book entries.
+%   Fix output: no comma after " in " for a book with series and number only; keep the comma
+%   after a field that ends with an abbreviation (Progr. Math., pp.); no p. or pp. for pages
+%   that start with a word (Art. 18); bst.btitle.post is "}" (was "}~"); a space between the
+%   author and the title when year is empty; numeric months (10 -> October) and jun -> June;
+%   note before url/doi.
+%   Add a, b, ... to amsrefs-like labels that collide between different authors
+%   (Bergman 1972 and Bertin 1972 -> Ber72a, Ber72b).
 % - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
 %   author's whole last name (without the von part) for amsrefs-like labels, so that a
 %   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
@@ -114,7 +131,7 @@
 
 % version 指定
 FUNCTION {jecon.version} { "6.2.1" }
-FUNCTION {ua-jecon.version} { "0.7.3" }
+FUNCTION {ua-jecon.version} { "0.8.0" }
 
 % Debug mode．0 以外を指定すると様々な情報を表示させることが可能．
 FUNCTION {jecon.debug}
