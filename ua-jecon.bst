@@ -2710,7 +2710,8 @@ FUNCTION {format.number.series}
 	    { is.kanji.entry
 		{ bst.series.pre.jp series convert.num * bst.series.post.jp *
 		  bst.number.pre.jp * number convert.num * bst.number.post.jp * }
-		{ bst.in bst.series.pre * series * bst.series.post *
+		{ % bst.in の直後には bst.series.pre（", "）を付けない
+		  bst.in series * bst.series.post *
 		  bst.number.pre * number * bst.number.post * }
 	      if$
 	    }
