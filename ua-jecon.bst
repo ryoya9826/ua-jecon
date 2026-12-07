@@ -2970,10 +2970,47 @@ FUNCTION { multi.page.check }
   multiresult
 }
 
+%%% pages が「Art. 18」「Paper No. 24」のような語で始まるかを判断する。
+% 先頭が大文字で、2文字目が小文字なら語とみなす。S1--S20 のような
+% 記号付きのページや xi--xx のようなローマ数字は、ページ番号として扱う。
+STRINGS { pw.one pw.two }
+INTEGERS { pw.result }
+
+% c が lo 以上 hi 以下の ASCII 文字なら #1 を返す。使い方: c lo hi char.in.range
+STRINGS { cr.c cr.lo cr.hi }
+FUNCTION {char.in.range}
+{ 'cr.hi := 'cr.lo := 'cr.c :=
+  cr.c chr.to.int$ cr.lo chr.to.int$ < not
+  cr.c chr.to.int$ cr.hi chr.to.int$ > not and
+}
+
+FUNCTION {pages.is.word}
+{ #0 'pw.result :=
+  is.kanji.entry not
+  pages text.length$ #1 > and
+    { pages #1 #1 substring$ 'pw.one :=
+      pages #2 #1 substring$ 'pw.two :=
+      pw.one "A" "Z" char.in.range
+	{ pw.two "a" "z" char.in.range
+	    { #1 'pw.result := }
+	    'skip$
+	  if$
+	}
+	'skip$
+      if$
+    }
+    'skip$
+  if$
+  pw.result
+}
+
 %%% pages の整形。
 FUNCTION {format.pages}
 { pages empty$
     { "" }
+    { pages.is.word
+    % 語で始まる pages には p. や pp. を付けない。
+    { ", " pages * }
     { is.kanji.entry
 	{ pages multi.page.check
 	  { bst.page.pre.jp pages n.dashify convert.num.pages * bst.page.post.jp * }
@@ -2986,6 +3023,8 @@ FUNCTION {format.pages}
 	 if$
 	}
        if$
+    }
+    if$
    }
  if$
 }
