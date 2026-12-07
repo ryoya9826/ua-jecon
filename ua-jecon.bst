@@ -2817,9 +2817,65 @@ FUNCTION {convert.edition}
 }
 
 % jan -> January というような変換
+%%% 数字の month (1--12, 01--09) を jan--dec に直す。結果は tt に入る。
+FUNCTION {month.num.to.abbr}
+{
+  tt "1" = tt "01" = or
+    { "jan" 'tt := }
+    'skip$
+  if$
+  tt "2" = tt "02" = or
+    { "feb" 'tt := }
+    'skip$
+  if$
+  tt "3" = tt "03" = or
+    { "mar" 'tt := }
+    'skip$
+  if$
+  tt "4" = tt "04" = or
+    { "apr" 'tt := }
+    'skip$
+  if$
+  tt "5" = tt "05" = or
+    { "may" 'tt := }
+    'skip$
+  if$
+  tt "6" = tt "06" = or
+    { "jun" 'tt := }
+    'skip$
+  if$
+  tt "7" = tt "07" = or
+    { "jul" 'tt := }
+    'skip$
+  if$
+  tt "8" = tt "08" = or
+    { "aug" 'tt := }
+    'skip$
+  if$
+  tt "9" = tt "09" = or
+    { "sep" 'tt := }
+    'skip$
+  if$
+  tt "10" =
+    { "oct" 'tt := }
+    'skip$
+  if$
+  tt "11" =
+    { "nov" 'tt := }
+    'skip$
+  if$
+  tt "12" =
+    { "dec" 'tt := }
+    'skip$
+  if$
+}
+
 FUNCTION {convert.month}
 { 't :=
-  t "l" change.case$ 'tt := 
+  t "l" change.case$ 'tt :=
+  % 数字の month も月名に直す
+  month.num.to.abbr
+
   tt "jan" =
     { "January" }
     { tt "feb" =
@@ -2831,7 +2887,7 @@ FUNCTION {convert.month}
 		{ tt "may" =
 		    { "May" }
 		    { tt "jun" =
-			{ "Jun" }
+			{ "June" }
 			{ tt "jul" =
 			    { "July" }
 			    { tt "aug" =
