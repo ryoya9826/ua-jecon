@@ -2626,6 +2626,20 @@ FUNCTION {format.year}
   if$
 }
 
+%%% 著者名の直後に year を出力する (bst.year.position が #0 のとき)。
+% 英語文献で year が空のときは、スタックに残っている直前のフィールド (著者名)
+% の後ろに空白を足し、著者名と題名がくっつかないようにする。
+FUNCTION {output.year.after.author}
+{ year empty$
+  is.kanji.entry not and
+  output.state before.all = not and
+    { format.year pop$
+      "empty year in " cite$ * warning$
+      " " * }
+    { format.year "year" output.check.nocomma }
+  if$
+}
+
 %%% book の page の処理
 FUNCTION {format.book.pages}
 { pages empty$
@@ -3931,7 +3945,7 @@ FUNCTION {article}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -3966,7 +3980,7 @@ FUNCTION {book}
     }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.book "title" output.check.nocomma
@@ -4021,7 +4035,7 @@ FUNCTION {inbook}
     }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.book "title" output.check.nocomma
@@ -4051,7 +4065,7 @@ FUNCTION {incollection}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4081,7 +4095,7 @@ FUNCTION {inproceedings}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4125,7 +4139,7 @@ FUNCTION {manual}
     { format.authors output.nonnull.nocomma }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.book "title" output.check.nocomma
@@ -4160,7 +4174,7 @@ FUNCTION {mastersthesis}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4187,7 +4201,7 @@ FUNCTION {misc}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.misc.title output.nocomma
@@ -4215,7 +4229,7 @@ FUNCTION {online}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.misc.title output.nocomma
@@ -4243,7 +4257,7 @@ FUNCTION {phdthesis}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4277,7 +4291,7 @@ FUNCTION {proceedings}
     { format.editors output.nonnull.nocomma }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.btitle remove.pre.comma.period "title" output.check.nocomma
@@ -4304,7 +4318,7 @@ FUNCTION {techreport}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4332,7 +4346,7 @@ FUNCTION {unpublished}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
