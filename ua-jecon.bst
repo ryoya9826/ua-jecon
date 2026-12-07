@@ -151,11 +151,12 @@ ENTRY
   % た値を持つ変数のこと．
 
   %% これは entry 別の整数型変数 (整数型エントリ変数)
-  { is.kanji.entry is.kanji.entry.two order.cited is.kanji.entry.author }
+  { is.kanji.entry is.kanji.entry.two order.cited is.kanji.entry.author
+    ams.explicit ams.pos }
 
   %% これは entry 別の文字列型変数 (文字列型エントリ変数)
   { cyear flabel alabel extra.label sort.label sort.label.abb
-    extra.label.bysame sort.name }
+    extra.label.bysame sort.name ams.base ams.suffix ams.order }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -3901,7 +3902,7 @@ FUNCTION {amsrefs.edit}
     { author amsrefs.names }
   if$
 label empty$
-  { year field.or.null #-1 #2 substring$ * extra.label * 'amsrefs.edited := }
+  { year field.or.null #-1 #2 substring$ * extra.label * ams.suffix * 'amsrefs.edited := }
   { pop$ label 'amsrefs.edited := }
 if$
 }
@@ -5930,6 +5931,118 @@ FUNCTION {forward.pass.two}
 }
 
 ITERATE {forward.pass.two}
+
+%%% amsrefs 式ラベルの衝突を解消する。
+%
+% 著者が違っても、姓の先頭3文字と年が同じなら同じラベルになる
+% (Bergman 1972 と Bertin 1972 がどちらも Ber72)。extra.label は著者と年が
+% 同じときにしか付かないので、ここで同じラベルのグループを見つけ、文献一覧の
+% 順に a, b, ... を付ける (Ber72a, Ber72b)。label フィールドで指定したラベル
+% には付けない。
+%
+% 手順:
+%   1. 最終の並び順の通し番号 ams.order と、自動ラベル ams.base を求める。
+%   2. sort.key$ を「ams.base + 通し番号」にして並べ替え、同じラベルを隣り合わせる。
+%   3. 前向きの走査で接尾辞を仮に付け、後ろ向きの走査で単独のものから外す。
+%   4. sort.key$ を通し番号に戻して並べ替え、元の並び順に戻す。
+INTEGERS { ams.seq ams.count ams.prev.explicit }
+STRINGS { ams.prev ams.next }
+
+FUNCTION {ams.init}
+{ #0 'ams.seq := }
+
+EXECUTE {ams.init}
+
+FUNCTION {ams.calc.base}
+{ ams.seq #1 + 'ams.seq :=
+  "000000" ams.seq int.to.str$ * #-1 #6 substring$ 'ams.order :=
+  "" 'ams.suffix :=
+  bst.amsrefs #0 =
+    { "" 'ams.base :=
+      #0 'ams.explicit :=
+    }
+    { label empty$
+	{ amsrefs.edit
+	  amsrefs.edited 'ams.base :=
+	  #0 'ams.explicit :=
+	}
+	{ label 'ams.base :=
+	  #1 'ams.explicit :=
+	}
+      if$
+    }
+  if$
+  ams.base " " * ams.order * 'sort.key$ :=
+}
+
+ITERATE {ams.calc.base}
+
+SORT
+
+FUNCTION {ams.reset}
+{ "" 'ams.prev :=
+  #0 'ams.count :=
+  #0 'ams.prev.explicit :=
+}
+
+EXECUTE {ams.reset}
+
+%%% グループの中での位置 ams.pos (1 から) を求める。
+FUNCTION {ams.forward.pos}
+{ ams.base ams.prev =
+    { ams.count #1 + 'ams.count := }
+    { #1 'ams.count := }
+  if$
+  ams.count 'ams.pos :=
+  ams.base 'ams.prev :=
+}
+
+%%% 自動ラベルのエントリーに、グループの中の順に a, b, ... を仮に付ける。
+% ams.prev.explicit は、グループの中に label フィールドで指定したものが既にあるか。
+FUNCTION {ams.forward.pass}
+{ ams.pos #1 =
+    { #0 'ams.count :=
+      #0 'ams.prev.explicit :=
+    }
+    'skip$
+  if$
+  ams.explicit
+    { ams.prev.explicit
+	{ "amsrefs label " ams.base * " is given by the label field more than once, in "
+	  * cite$ * warning$ }
+	'skip$
+      if$
+      #1 'ams.prev.explicit :=
+    }
+    { ams.count #1 + 'ams.count :=
+      ams.count #1 - "a" chr.to.int$ + int.to.chr$ 'ams.suffix :=
+    }
+  if$
+}
+
+FUNCTION {ams.reverse.reset}
+{ "" 'ams.next := }
+
+FUNCTION {ams.reverse.pass}
+{ ams.pos #1 =
+  ams.base ams.next = not and
+    { "" 'ams.suffix := }
+    'skip$
+  if$
+  ams.base 'ams.next :=
+}
+
+FUNCTION {ams.restore.order}
+{ ams.order 'sort.key$ := }
+
+ITERATE {ams.forward.pos}
+EXECUTE {ams.reset}
+ITERATE {ams.forward.pass}
+EXECUTE {ams.reverse.reset}
+REVERSE {ams.reverse.pass}
+ITERATE {ams.restore.order}
+
+SORT
 
 FUNCTION{punctuation}
 {
