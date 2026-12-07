@@ -1500,9 +1500,9 @@ INTEGERS { comma.period.a.p comma.period.b.p }
 STRINGS { pc }
 FUNCTION {period.comma.a.p}
 { 'pc :=
-  pc #-1 #1 substring$ "." = 
-  pc #-1 #1 substring$ "," = or
-  pc #-1 #2 substring$ ". " = or
+  % 単独の "." と ". " は見ない。略語のピリオド (Math. など) の後のカンマを
+  % 残すため。
+  pc #-1 #1 substring$ "," =
   pc #-1 #2 substring$ ", " = or
   pc #-1 #2 substring$ ".'" = or
   pc #-1 #2 substring$ ",'" = or
