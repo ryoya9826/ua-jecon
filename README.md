@@ -15,6 +15,8 @@ An extended BibTeX style for economics (`ua-jecon.bst`) and its wrapper package 
 that handles both Japanese and English references. It adds:
 
 - new fields `arxiv`, `etranslator` and `label`;
+- the fields `sortname` and `langid` (shared with biblatex) and other fixes
+  taken from later versions of `jecon.bst` (up to v6.6);
 - automatic `a`, `b`, ... suffixes for entries with the same author(s) and year;
 - amsrefs-like compressed labels (e.g. `[And26]`) written to the `.aux` file.
 
@@ -89,6 +91,8 @@ CTAN: [https://ctan.org/pkg/ua-jecon](https://ctan.org/pkg/ua-jecon)
   - `arxiv`: arXiv のプレプリント情報を扱うためのフィールドを追加.
   - `etranslator`: 翻訳者情報の追加フィールド（英語・日本語など複数言語対応時）．
   - `label`: ユーザー定義の引用ラベル．
+  - `sortname`: 並べ替えに使う読み．`yomi` より優先します（`jecon.bst` 6.4 から取り込み）．
+  - `langid`: 文献の言語．`language` より優先し，`japanese`・`chinese`・`korean` を日本語などの文献と判定します（`jecon.bst` 6.3 から取り込み）．
 3. 重複エントリへの添字付与:
   - 同一著者・同一年による重複エントリに対して，`a, b` などの接尾辞（`extra.label`）を自動的に付与します．
 4. `amsrefs` への対応:

@@ -61,6 +61,8 @@
   \item \texttt{arxiv}: arXiv のプレプリント情報を出力するためのフィールドを追加しました．
   \item \texttt{etranslator}: 翻訳者情報などを柔軟に扱うためのフィールドを追加しました．
   \item \texttt{label}: ユーザーが明示的に引用ラベルを指定できるフィールドを追加しました．
+  \item \texttt{sortname}: 並べ替えに使う読みです．\texttt{yomi} より優先します（\texttt{jecon.bst} 6.4 から取り込み）．
+  \item \texttt{langid}: 文献の言語です．\texttt{language} より優先し，\texttt{japanese}・\texttt{chinese}・\texttt{korean} を日本語などの文献と判定します（\texttt{jecon.bst} 6.3 から取り込み）．
   \end{itemize}
 \item \textbf{重複エントリへの対応:}
   同一著者・同一年のエントリが存在する場合に，自動で \texttt{a, b} などの接尾辞を付与する機能を追加しました．
