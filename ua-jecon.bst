@@ -4018,8 +4018,8 @@ FUNCTION {article}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4054,8 +4054,8 @@ FUNCTION {book}
     'skip$
   if$
   
-  format.url.doi output.nocomma
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   format.hoyakusho output.nocomma
@@ -4072,9 +4072,8 @@ FUNCTION {booklet}
   format.howpublished output.nocomma
   format.address output.nocomma
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4107,9 +4106,8 @@ FUNCTION {inbook}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4137,9 +4135,8 @@ FUNCTION {incollection}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4167,9 +4164,8 @@ FUNCTION {inproceedings}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4216,9 +4212,8 @@ FUNCTION {manual}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4243,9 +4238,8 @@ FUNCTION {mastersthesis}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4270,9 +4264,8 @@ FUNCTION {misc}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4298,9 +4291,8 @@ FUNCTION {online}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4330,9 +4322,8 @@ FUNCTION {phdthesis}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4360,9 +4351,8 @@ FUNCTION {proceedings}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4388,9 +4378,8 @@ FUNCTION {techreport}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4416,9 +4405,8 @@ FUNCTION {unpublished}
     }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
