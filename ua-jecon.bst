@@ -647,7 +647,7 @@ FUNCTION {bst.btitle.pre}
 % booktitle の後に付ける文字列 (英語文献用)
 %
 FUNCTION {bst.btitle.post}
-{ "}~" }	   % (default)
+{ "}" }	   % (default)
 
 % booktitle の前に付ける文字列 (日本語文献用)
 %
