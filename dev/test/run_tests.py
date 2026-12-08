@@ -12,7 +12,8 @@
     2. expectations.py に書いた、エントリーごとの期待を満たすこと
     3. 圧縮ラベルに重複がないこと
     4. 出力が基準の .bbl（expected/*.bbl）と一致すること
-    5. （--latex のとき）文書がエラーなく組め、未定義の引用がないこと
+    5. （--latex のとき）文書がエラーなく組め、未定義の引用がないこと。
+       pdftotext があれば、PDF のテキストに余計な文字列が出ていないこと
 
 必要なもの: Python 3.8 以上、upbibtex。--latex では uplatex・dvipdfmx・lualatex。
 """
@@ -130,6 +131,17 @@ def compare_snapshot(suite, bbl, res, update):
     res.check(not diff, f"[{suite}] 基準の .bbl と違う:\n" + "\n".join(diff[:60]))
 
 
+def check_pdf_text(engine, pdf, res):
+    """PDF のテキストに余計な文字列がないかを確かめる（pdftotext があるときだけ）。"""
+    if shutil.which("pdftotext") is None or not pdf.exists():
+        print(f"  {engine}: pdftotext がないので PDF のテキストの確認を省略")
+        return
+    text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True).stdout.decode("utf-8", "replace")
+    for s in expectations.FORBIDDEN_PDF:
+        bad = [line for line in text.splitlines() if s in line]
+        res.check(not bad, f"[latex:{engine}] PDF に「{s}」が出ている: {bad[:5]}")
+
+
 def run_latex(bst, res):
     """uplatex と lualatex で pitfalls.tex を組む。"""
     for engine in ["uplatex", "lualatex"]:
@@ -152,6 +164,7 @@ def run_latex(bst, res):
             undefined = re.findall(r"(?:Citation|Reference|ua-jecon).*undefined.*", log)
             res.check(not undefined, f"[latex:{engine}] 未定義: {undefined[:5]}")
             res.check((d / "pitfalls.pdf").exists(), f"[latex:{engine}] PDF ができない")
+            check_pdf_text(engine, d / "pitfalls.pdf", res)
             print(f"  {engine}: 終了コード {codes}")
 
 
