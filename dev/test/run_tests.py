@@ -10,7 +10,7 @@
 確かめること:
     1. upBibTeX がエラーなしで終わること
     2. expectations.py に書いた、エントリーごとの期待を満たすこと
-    3. 圧縮ラベルに重複がないこと
+    3. 圧縮ラベルに重複がないこと（DUP_ALLOWED に書いたものを除く）。BLG_HAS に書いた警告が出ること
     4. 出力が基準の .bbl（expected/*.bbl）と一致すること
     5. （--latex のとき）文書がエラーなく組め、未定義の引用がないこと。
        pdftotext があれば、PDF のテキストに余計な文字列が出ていないこと
@@ -31,7 +31,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import expectations  # noqa: E402
 
-SUITES = ["pitfalls", "labels"]
+SUITES = ["pitfalls", "labels", "collisions"]
 
 # 版ごとに変わる行は基準との比較から外す
 VOLATILE = re.compile(r"^%  (This bbl file is created by|\(a derived work of)")
@@ -108,8 +108,12 @@ def check_suite(suite, bbl, blg, code, res):
             res.check(s not in text, f"[{suite}] {key}: 全体で禁止している「{s}」が含まれている")
 
     labels = [amsrefs_label(t) for t in entries.values()]
-    dup = sorted({l for l in labels if l and labels.count(l) > 1})
+    allowed = expectations.DUP_ALLOWED.get(suite, [])
+    dup = sorted({l for l in labels if l and labels.count(l) > 1 and l not in allowed})
     res.check(not dup, f"[{suite}] 圧縮ラベルが重複: {dup}")
+
+    for s in expectations.BLG_HAS.get(suite, []):
+        res.check(s in blg, f"[{suite}] .blg に「{s}」が出ていない")
 
     order = expectations.ORDER.get(suite, [])
     keys = list(entries)
@@ -150,7 +154,7 @@ def run_latex(bst, res):
             continue
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
-            for f in ["pitfalls.tex", "pitfalls.bib", "labels.bib"]:
+            for f in ["pitfalls.tex", "pitfalls.bib", "labels.bib", "collisions.bib"]:
                 shutil.copy(HERE / f, d / f)
             shutil.copy(bst, d / "ua-jecon.bst")
             shutil.copy(ROOT / "ua-jecon.sty", d / "ua-jecon.sty")

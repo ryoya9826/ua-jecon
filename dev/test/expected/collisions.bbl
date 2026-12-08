@@ -1,0 +1,244 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  The latest ua-jecon is available at
+%  <https://ctan.org/pkg/ua-jecon>
+%  <https://github.com/ryoya9826/ua-jecon>
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Redefinition of \bibhang
+\ifx\undefined\bibhang
+\relax
+\else
+\setlength{\bibhang}{3.55em}
+\fi
+
+
+\makeatletter\@ifundefined{ifNAT@openbib}{\@latex@error{Package 'natbib' is not
+  loaded! Please load Package 'natbib' in your preamble.\MessageBreak
+  Additionally, if you use url field in your bib record entry, please also load
+  Package 'hyperref' or 'pxjahyper', 'url' package.}\@ehc}{}\relax\makeatother
+\begin{thebibliography}{xxx}
+
+\makeatletter\def\amsrefregist#1#2{\immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space
+  m@syu@ams@#1\string\endcsname{#2}}}
+
+\harvarditem[Ber72a]{Ber72a}{Ber72a}{dup_explicit}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{dup_explicit}{Ber72a}}%
+\makebox[3.05em][r]{[Ber72a]}\hskip0.5em Xavi Bergholm (1980) ``Explicit label
+  equal to an automatic one with a suffix'',  \textit{J. Test}.
+
+\harvarditem[Bertram]{Bertram}{1972}{dup_auto_a}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{dup_auto_a}{Ber72a}}%
+\makebox[3.05em][r]{[Ber72a]}\hskip0.5em Jose Bertram (1972) ``Automatic label
+  with a suffix, one'',  \textit{J. Test}.
+
+\harvarditem[Berwick]{Berwick}{1972}{dup_auto_b}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{dup_auto_b}{Ber72b}}%
+\makebox[3.05em][r]{[Ber72b]}\hskip0.5em George Berwick (1972) ``Automatic
+  label with a suffix, two'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020a}{many_01}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_01}{Wan20a}}%
+\makebox[3.05em][r]{[Wan20a]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 01'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020b}{many_02}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_02}{Wan20b}}%
+\makebox[3.05em][r]{[Wan20b]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 02'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020c}{many_03}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_03}{Wan20c}}%
+\makebox[3.05em][r]{[Wan20c]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 03'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020d}{many_04}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_04}{Wan20d}}%
+\makebox[3.05em][r]{[Wan20d]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 04'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020e}{many_05}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_05}{Wan20e}}%
+\makebox[3.05em][r]{[Wan20e]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 05'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020f}{many_06}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_06}{Wan20f}}%
+\makebox[3.05em][r]{[Wan20f]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 06'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020g}{many_07}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_07}{Wan20g}}%
+\makebox[3.05em][r]{[Wan20g]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 07'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020h}{many_08}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_08}{Wan20h}}%
+\makebox[3.05em][r]{[Wan20h]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 08'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020i}{many_09}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_09}{Wan20i}}%
+\makebox[3.05em][r]{[Wan20i]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 09'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020j}{many_10}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_10}{Wan20j}}%
+\makebox[3.05em][r]{[Wan20j]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 10'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020k}{many_11}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_11}{Wan20k}}%
+\makebox[3.05em][r]{[Wan20k]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 11'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020l}{many_12}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_12}{Wan20l}}%
+\makebox[3.05em][r]{[Wan20l]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 12'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020m}{many_13}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_13}{Wan20m}}%
+\makebox[3.05em][r]{[Wan20m]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 13'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020n}{many_14}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_14}{Wan20n}}%
+\makebox[3.05em][r]{[Wan20n]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 14'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020o}{many_15}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_15}{Wan20o}}%
+\makebox[3.05em][r]{[Wan20o]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 15'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020p}{many_16}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_16}{Wan20p}}%
+\makebox[3.05em][r]{[Wan20p]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 16'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020q}{many_17}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_17}{Wan20q}}%
+\makebox[3.05em][r]{[Wan20q]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 17'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020r}{many_18}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_18}{Wan20r}}%
+\makebox[3.05em][r]{[Wan20r]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 18'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020s}{many_19}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_19}{Wan20s}}%
+\makebox[3.05em][r]{[Wan20s]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 19'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020t}{many_20}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_20}{Wan20t}}%
+\makebox[3.05em][r]{[Wan20t]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 20'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020u}{many_21}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_21}{Wan20u}}%
+\makebox[3.05em][r]{[Wan20u]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 21'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020v}{many_22}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_22}{Wan20v}}%
+\makebox[3.05em][r]{[Wan20v]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 22'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020w}{many_23}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_23}{Wan20w}}%
+\makebox[3.05em][r]{[Wan20w]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 23'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020x}{many_24}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_24}{Wan20x}}%
+\makebox[3.05em][r]{[Wan20x]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 24'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020y}{many_25}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_25}{Wan20y}}%
+\makebox[3.05em][r]{[Wan20y]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 25'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020z}{many_26}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_26}{Wan20z}}%
+\makebox[3.05em][r]{[Wan20z]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 26'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020aa}{many_27}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_27}{Wan20aa}}%
+\makebox[3.05em][r]{[Wan20aa]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 27'',  \textit{J. Test}.
+
+\harvarditem[Wangsted]{Wangsted}{2020ab}{many_28}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_28}{Wan20ab}}%
+\makebox[3.05em][r]{[Wan20ab]}\hskip0.5em Lin Wangsted (2020) ``Many papers in
+  one year, 28'',  \textit{J. Test}.
+
+\end{thebibliography}
+
