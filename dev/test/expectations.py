@@ -15,6 +15,14 @@ FORBIDDEN = [
     "Contemp. Fict. Math. Contemp. Fict. Math.",  # 本家 6.6 の series の二重出力
 ]
 
+# --latex のとき、PDF のテキストに出てはいけない文字列
+FORBIDDEN_PDF = [
+    # #24 uplatex で、UTF-8 のアクセント付き文字で始まるラベルが「ΩÅstrup」のように余計に出る。
+    # PDF のテキストではオーム記号（U+2126）になるので、ギリシャ文字の Ω（U+03A9）とあわせて見る。
+    "\u2126",
+    "\u03a9",
+]
+
 # この順に並ぶべきキー（間にほかのエントリーがあってもよい）
 ORDER = {
     "pitfalls": [

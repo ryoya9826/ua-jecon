@@ -26,7 +26,7 @@ python3 dev/test/run_tests.py --latex
 
 - Python 3.8 以上（標準ライブラリだけを使います）
 - upBibTeX
-- `--latex` を付ける場合は uplatex、dvipdfmx、lualatex
+- `--latex` を付ける場合は uplatex、dvipdfmx、lualatex。PDF のテキストの確認には pdftotext（Poppler）も使います（なければ省略）
 
 ### 確かめること
 
@@ -81,9 +81,12 @@ python3 dev/test/run_tests.py --bst /tmp/old.bst
 | note と DOI・URL の順 | #17 |
 | 圧縮ラベルの衝突 | #18 |
 | 本家 jecon 6.3〜6.6 からの取り込み | #19 |
+| uplatex で余計な「Ω」の行が出る（`--latex` で確認） | #24 |
 
 `FORBIDDEN`（`expectations.py`）では、本家 jecon 6.6 で起きる不具合（series が二重に出るなど）がないことも確かめています。
 
-### 既知の問題
+### PDF のテキストの確認
 
-uplatex では、natbib のラベルが UTF-8 のアクセント付き文字（`Å`、`Ç`、`Ł` など）で始まる項目の前に、「Ω」と姓だけの余計な行が出ます。また、UTF-8 の `Ł` が `L` になります。lualatex では起きません。TeX 記法（`{\AA}`、`{\L}`）で書けば起きないので、このテストでは検出の対象にしていません。
+`--latex` のとき、`pdftotext` があれば PDF のテキストも確かめます。uplatex で、natbib のラベルが UTF-8 のアクセント付き文字（`Å`、`Ç`、`Ł` など）で始まる項目の前に「ΩÅstrup」のような余計な行が出ていないかを見ます（#24）。
+
+uplatex では、UTF-8 の `Ł` が PDF のテキストでは `L` として取り出されます。見た目は正しく `Ł` なので、不具合ではありません。
