@@ -40,7 +40,7 @@ python3 dev/test/run_tests.py --latex
 
 | ファイル | 内容 |
 |---|---|
-| `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（73件） |
+| `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（82件） |
 | `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（33件） |
 | `pitfalls.tex` | 実際に使っている文書と同じ構成のテスト用文書 |
 | `expectations.py` | エントリーごとに期待する出力 |
@@ -81,6 +81,7 @@ python3 dev/test/run_tests.py --bst /tmp/old.bst
 | note と DOI・URL の順 | #17 |
 | 圧縮ラベルの衝突 | #18 |
 | 本家 jecon 6.3〜6.6 からの取り込み | #19 |
+| 区切りの組み合わせ（ピリオドで終わるフィールドの後ろ） | #12、#17 |
 
 `FORBIDDEN`（`expectations.py`）では、本家 jecon 6.6 で起きる不具合（series が二重に出るなど）がないことも確かめています。
 

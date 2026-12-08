@@ -376,12 +376,29 @@
 \makebox[3.05em][r]{[Qua08]}\hskip0.5em Elsa Quaid (2008) ``Supplement page
   numbers'',  \textit{J. Test}, Vol. 3, pp. S1--S20.
 
+\harvarditem[Quenby]{Quenby}{2003}{punct_publisher_edition}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_publisher_edition}{Que03}}%
+\makebox[3.05em][r]{[Que03]}\hskip0.5em Cora Quenby (2003)  \textit{Publisher
+  abbreviation followed by the edition} : Imaginary Pub. Co., 2nd edition.
+
 \harvarditem[Rourke]{Rourke}{2009}{pages_single}
 
 {\let\protect\noexpand\let~\relax
 \amsrefregist{pages_single}{Rou09}}%
 \makebox[3.05em][r]{[Rou09]}\hskip0.5em Kit Rourke (2009) ``A single page'',
   \textit{J. Test}, Vol. 4, p.~5.
+
+\harvarditem[Rutledge]{Rutledge}{2018}{punct_note_abbr_doi}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_note_abbr_doi}{Rut18}}%
+\makebox[3.05em][r]{[Rut18]}\hskip0.5em Paz Rutledge (2018) ``Note ending with
+  an abbreviation, followed by a DOI'',  \textit{J. Fict. Algebra Appl.}, Vol.
+  17, No. 1, Paper No.~1850008, 15 pp.,
+  DOI:\href{http://dx.doi.org/10.9999/jfaa.1850008}{\urlstyle{rm}
+  \nolinkurl{10.9999/jfaa.1850008}}.
 
 \harvarditem[Sallis]{Sallis}{1962}{pages_book_count}
 
@@ -425,6 +442,24 @@
 \makebox[3.05em][r]{[Smi01d]}\hskip0.5em Jo~Smithson (2001) ``Same author and
   year, two'',  \textit{J. Test}.
 
+\harvarditem[Sorensen]{Sorensen}{2001}{punct_note_sentence_doi}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_note_sentence_doi}{Sor01}}%
+\makebox[3.05em][r]{[Sor01]}\hskip0.5em Ida Sorensen (2001) ``Note ending with
+  a full stop, followed by a DOI'',  \textit{J. Test}, Vol. 1, pp. 1--2,
+  Translated from the Imaginary.,
+  DOI:\href{http://dx.doi.org/10.9999/test.0001}{\urlstyle{rm}
+  \nolinkurl{10.9999/test.0001}}.
+
+\harvarditem[Talbot]{Talbot}{2002}{punct_note_sentence_url}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_note_sentence_url}{Tal02}}%
+\makebox[3.05em][r]{[Tal02]}\hskip0.5em Ugo Talbot (2002) ``Note ending with a
+  full stop, followed by a URL'',  Lecture notes., URL:
+  \url{https://example.org/talbot.pdf}.
+
 \harvarditem[Tanabe]{Tanabe}{2003}{langid_japanese}
 
 {\let\protect\noexpand\let~\relax
@@ -446,6 +481,13 @@
 \amsrefregist{no_year}{Und}}%
 \makebox[3.05em][r]{[Und]}\hskip0.5em Kaz Underhill ``Lectures on perfectoid
   fictional rings'',  Unpublished lecture notes.
+
+\harvarditem[Upshaw]{Upshaw}{2004}{punct_title_period}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_title_period}{Ups04}}%
+\makebox[3.05em][r]{[Ups04]}\hskip0.5em Lev Upshaw (2004) ``What is a fictional
+  ring.'',  \textit{J. Test}.
 
 \harvarditem[Varga]{Varga}{1972a}{month_zero_padded}
 
@@ -483,6 +525,13 @@
   ``\foreignlanguage{russian}{Проблема о проективных модулях над вымышленными кольцами}'',
    \textit{Izv. Fict. Akad. Nauk}, Vol. 40, pp. 993--1054.
 
+\harvarditem[Vickery]{Vickery}{2005}{punct_title_question}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_title_question}{Vic05}}%
+\makebox[3.05em][r]{[Vic05]}\hskip0.5em Noa Vickery (2005) ``What is a
+  fictional ring?'',  \textit{J. Test}.
+
 \harvarditem[Wexley]{Wexley}{2026}{month_phdthesis}
 
 {\let\protect\noexpand\let~\relax
@@ -490,6 +539,23 @@
 \makebox[3.05em][r]{[Wex26]}\hskip0.5em Ren Wexley (2026) ``A thesis with a
   numeric month'',  Ph.D. dissertation, University of Nowhere, URL:
   \url{https://example.org/thesis}.
+
+\harvarditem[Whitlow]{Whitlow}{2006}{punct_booktitle_abbr}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_booktitle_abbr}{Whi06}}%
+\makebox[3.05em][r]{[Whi06]}\hskip0.5em Oda Whitlow (2006) ``Booktitle ending
+  with an abbreviation'',  in  \textit{Proc. Fict. Conf.}, pp. 1--2 : Imaginary
+  Pub. Inc.
+
+\harvarditem[Yardley]{Yardley}{2008}{punct_address_publisher_doi}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_address_publisher_doi}{Yar08}}%
+\makebox[3.05em][r]{[Yar08]}\hskip0.5em Pia Yardley (2008)  \textit{Address
+  ending with an abbreviation}, St. Louis, Mo. : Fict. Univ. Press,
+  DOI:\href{http://dx.doi.org/10.9999/fup.2008}{\urlstyle{rm}
+  \nolinkurl{10.9999/fup.2008}}.
 
 \harvarditem[Yarrow]{Yarrow}{1980}{note_after_doi}
 
@@ -507,6 +573,14 @@
 \amsrefregist{note_and_url}{Zel20}}%
 \makebox[3.05em][r]{[Zel20]}\hskip0.5em Hanna Zeller (2020) ``Lecture notes
   with a URL'',  Version of 2020, URL: \url{https://example.org/notes.pdf}.
+
+\harvarditem[Zimmer]{Zimmer}{2009}{punct_volume_note}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{punct_volume_note}{Zim09}}%
+\makebox[3.05em][r]{[Zim09]}\hskip0.5em Ras Zimmer (2009) ``Note with an
+  abbreviation in the middle'',  \textit{J. Test}, Vol. 2, Erratum: ibid. 3
+  (2009).
 
 \harvarditem[青木・石川]{青木・石川}{2016}{ja_article}
 
