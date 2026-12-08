@@ -1,0 +1,579 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  The latest ua-jecon is available at
+%  <https://ctan.org/pkg/ua-jecon>
+%  <https://github.com/ryoya9826/ua-jecon>
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Redefinition of \bibhang
+\ifx\undefined\bibhang
+\relax
+\else
+\setlength{\bibhang}{3.55em}
+\fi
+
+
+\makeatletter\@ifundefined{ifNAT@openbib}{\@latex@error{Package 'natbib' is not
+  loaded! Please load Package 'natbib' in your preamble.\MessageBreak
+  Additionally, if you use url field in your bib record entry, please also load
+  Package 'hyperref' or 'pxjahyper', 'url' package.}\@ehc}{}\relax\makeatother
+\begin{thebibliography}{xxx}
+
+\makeatletter\def\amsrefregist#1#2{\immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space
+  m@syu@ams@#1\string\endcsname{#2}}}
+
+\harvarditem[Zylstra]{Zylstra}{2002}{sortname_first}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{sortname_first}{Zyl02}}%
+\makebox[3.05em][r]{[Zyl02]}\hskip0.5em Alma Zylstra (2002) ``Sorted by the
+  sortname field'',  \textit{J. Test}.
+
+\harvarditem[Abel et~al.]{Abel, Bede, Cade and Dace}{2019}{label_four_authors}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_four_authors}{ABC+19}}%
+\makebox[3.05em][r]{[ABC+19]}\hskip0.5em Ann Abel, Bob Bede, Cal Cade, and Dan
+  Dace (2019) ``Four authors'',  \textit{J. Test}.
+
+\harvarditem[Aranda~Ferrer et~al.]{Aranda~Ferrer, Bloom and
+  Croft}{2005}{label_compound_surname}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_compound_surname}{ABC05}}%
+\makebox[3.05em][r]{[ABC05]}\hskip0.5em Lidia Aranda~Ferrer, Otto Bloom, and
+  Nell Croft (2005) ``Three authors, the first with a compound surname'',
+  \textit{J. Test}.
+
+\harvarditem[Arnheim and Brodsky]{Arnheim and Brodsky}{2011}{basic_article}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_article}{AB11}}%
+\makebox[3.05em][r]{[AB11]}\hskip0.5em Pella Arnheim and Tamsin Brodsky (2011)
+  ``On flat modules over fictional rings'',  \textit{J. Fict. Algebra}, Vol.
+  12, No. 3, pp. 101--130,
+  DOI:\href{http://dx.doi.org/10.9999/jfa.2011.12.3.101}{\urlstyle{rm}
+  \nolinkurl{10.9999/jfa.2011.12.3.101}}.
+
+\harvarditem[Banner]{Banner}{1994}{title_nested_quotes}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{title_nested_quotes}{Ban94}}%
+\makebox[3.05em][r]{[Ban94]}\hskip0.5em Hal Banner (1994) ``A new proof that
+  `{K}rull implies {Z}orn''',  \textit{Math. Fict. Logic Quart.}, Vol. 40, pp.
+  359--365.
+
+\harvarditem[Ber72]{Ber72}{Ber72}{collide_explicit}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_explicit}{Ber72}}%
+\makebox[3.05em][r]{[Ber72]}\hskip0.5em Xavi Bergholm (1980) ``Explicit label
+  equal to an automatic one'',  \textit{J. Test}.
+
+\harvarditem[Bertram]{Bertram}{1972}{collide_author_b}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_author_b}{Ber72a}}%
+\makebox[3.05em][r]{[Ber72a]}\hskip0.5em Jose Bertram (1972) ``Collision
+  between different authors, two'',  \textit{J. Test}.
+
+\harvarditem[Berwick]{Berwick}{1972}{collide_author_a}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_author_a}{Ber72b}}%
+\makebox[3.05em][r]{[Ber72b]}\hskip0.5em George Berwick (1972) ``Collision
+  between different authors, one'',  \textit{J. Test}.
+
+\harvarditem[Caldwell]{Caldwell}{2003}{basic_book}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_book}{Cal03}}%
+\makebox[3.05em][r]{[Cal03]}\hskip0.5em Orrin Caldwell (2003)
+  \textit{Introduction to Imaginary Commutative Algebra}, Nowhere : Fictional
+  Univ. Press, 2nd edition.
+
+\harvarditem[Çetin]{Çetin}{1935}{label_cedilla}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_cedilla}{Çet35}}%
+\makebox[3.05em][r]{[Çet35]}\hskip0.5em Ayla Çetin (1935) ``Cedilla'',
+  \textit{J. Test}.
+
+\harvarditem[Cole]{Cole}{2018}{title_math}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{title_math}{Col18}}%
+\makebox[3.05em][r]{[Col18]}\hskip0.5em Ivy Cole (2018) ``Algebraic $K$-theory
+  of $p$-adic fictional rings'',  \textit{J. Test}.
+
+\harvarditem[Drew]{Drew}{2026}{title_braces}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{title_braces}{Dre26}}%
+\makebox[3.05em][r]{[Dre26]}\hskip0.5em Omar Drew (2026) ``Cohomological
+  {C}ohen--{M}acaulayness in non-{N}oetherian rings'',  \textit{J. Test}.
+
+\harvarditem[Dunmore and Ekwall]{Dunmore and Ekwall}{2000}{basic_book_editor}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_book_editor}{DE00}}%
+\makebox[3.05em][r]{[DE00]}\hskip0.5em Leda Dunmore and Soren Ekwall eds.
+  (2000)  \textit{Non-Existent Ring Theory}, Vol. 520 of Fictional Mathematics
+  and Its Applications : Imaginary Verlag.
+
+\harvarditem[Farrant]{Farrant}{2000}{basic_incollection}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_incollection}{Far00}}%
+\makebox[3.05em][r]{[Far00]}\hskip0.5em Wilmer Farrant (2000) ``Coherent rings
+  revisited'',  in Leda Dunmore and Soren Ekwall eds.   \textit{Non-Existent
+  Ring Theory}, pp. 251--269 : Imaginary Verlag.
+
+\harvarditem[{Fictional Research Council}]{{Fictional Research
+  Council}}{1954}{label_corporate}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_corporate}{Fic54}}%
+\makebox[3.05em][r]{[Fic54]}\hskip0.5em {Fictional Research Council} (1954)
+  ``Corporate author'',  \textit{J. Test}.
+
+\harvarditem[Galloway]{Galloway}{2015}{basic_inproceedings}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_inproceedings}{Gal15}}%
+\makebox[3.05em][r]{[Gal15]}\hskip0.5em Pim Galloway (2015) ``Proregular
+  sequences in practice'',  in  \textit{Proceedings of the Fictional Algebra
+  Symposium}, pp. 12--20.
+
+\harvarditem[Gro{\ss}mann]{Gro{\ss}mann}{1973}{label_sharp_s}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_sharp_s}{Gro73}}%
+\makebox[3.05em][r]{[Gro73]}\hskip0.5em Jan Gro{\ss}mann (1973) ``Beweis,
+  da{\ss} jede imagin\"are Menge wohlgeordnet ist'',  \textit{J. Test}.
+
+\harvarditem[EGI]{EGI}{EGI}{label_explicit_range}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_explicit_range}{EGI}}%
+\makebox[3.05em][r]{[EGI]}\hskip0.5em Ari Grothmann (1961--1967) ``\'El\'ements
+  de g\'eom\'etrie imaginaire'',  \textit{Publ. Math. Fict.}, Vol. 4, 8, 11,
+  17.
+
+\harvarditem[Gürtler]{Gürtler}{1931}{label_utf8_umlaut}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_utf8_umlaut}{Gür31}}%
+\makebox[3.05em][r]{[Gür31]}\hskip0.5em Kai Gürtler (1931) ``Accented surname
+  in UTF-8'',  \textit{J. Test}.
+
+\harvarditem[G{\"u}rtler]{G{\"u}rtler}{1939}{label_tex_umlaut}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_tex_umlaut}{G{\"u}r39}}%
+\makebox[3.05em][r]{[G{\"u}r39]}\hskip0.5em Kai G{\"u}rtler (1939) ``Accented
+  surname in TeX notation'',  \textit{J. Test}.
+
+\harvarditem[Hale et~al.]{Hale, Ibsen, Jett, Kahn, Lund and
+  Moss}{2019}{many_authors}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{many_authors}{HIJ+19}}%
+\makebox[3.05em][r]{[HIJ+19]}\hskip0.5em Ana Hale, Bo~Ibsen, Cy~Jett, Di~Kahn,
+  Ed~Lund, and Fay Moss (2019) ``Six authors'',  \textit{Results Fict. Math.}
+
+\harvarditem[Hallam et~al.]{Hallam, Pryce and Strand}{1997}{series_number_only}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{series_number_only}{HPS97}}%
+\makebox[3.05em][r]{[HPS97]}\hskip0.5em Mark Hallam, Joan Pryce, and Neil
+  Strand (1997)  \textit{Axiomatic stable fictional theory} in Mem. Fict. Math.
+  Soc., No. 610 : Fict. Math. Soc.
+
+\harvarditem[Herrero and Łazar Nowicki]{Herrero and Łazar
+  Nowicki}{2011}{label_utf8_compound}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_utf8_compound}{HŁ11}}%
+\makebox[3.05em][r]{[HŁ11]}\hskip0.5em Pia Herrero and Jan Łazar Nowicki
+  (2011) ``UTF-8 letter at the start of a compound surname'',  \textit{J.
+  Test}.
+
+\harvarditem[Hollis]{Hollis}{2008}{basic_phdthesis}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_phdthesis}{Hol08}}%
+\makebox[3.05em][r]{[Hol08]}\hskip0.5em Bram Hollis (2008) ``A Theory of
+  Imaginary {G}orenstein Rings'',  Ph.D. dissertation, University of Nowhere.
+
+\harvarditem[Ingram]{Ingram}{2025}{basic_article_arxiv}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_article_arxiv}{Ing25}}%
+\makebox[3.05em][r]{[Ing25]}\hskip0.5em Tova Ingram (2025) ``Torsion-free
+  modules over fictional rings'',  \textit{Imag. J. Math.}, Vol. 49, No. 1, pp.
+  177--187, DOI:\href{http://dx.doi.org/10.9999/ijm.2025.49.177}{\urlstyle{rm}
+  \nolinkurl{10.9999/ijm.2025.49.177}},
+  arXiv:\href{https://arxiv.org/abs/2501.00002}{2501.00002}.
+
+\harvarditem[Ingram]{Ingram}{2026}{basic_misc_arxiv}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_misc_arxiv}{Ing26}}%
+\makebox[3.05em][r]{[Ing26]}\hskip0.5em Tova Ingram (2026) ``Polynomial
+  extensions of fictional rings'',
+  arXiv:\href{https://arxiv.org/abs/2601.00001}{2601.00001}.
+
+\harvarditem[Ivers]{Ivers}{1971}{series_volume}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{series_volume}{Ive71}}%
+\makebox[3.05em][r]{[Ive71]}\hskip0.5em Tom Ivers (1971)  \textit{Fictional
+  Galois Theory}, Vol. 2 of Fictional Lectures in Mathematics : Imaginary
+  Press.
+
+\harvarditem[Jarrow]{Jarrow}{1962}{series_only}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{series_only}{Jar62}}%
+\makebox[3.05em][r]{[Jar62]}\hskip0.5em Ned Jarrow (1962)  \textit{Local
+  imaginary rings}, Interscience Fictional Tracts : Imaginary Publishers.
+
+\harvarditem[Jessup]{Jessup}{2019}{basic_unpublished}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_unpublished}{Jes19}}%
+\makebox[3.05em][r]{[Jes19]}\hskip0.5em Arlo Jessup (2019) ``Notes on imaginary
+  duality'',  Lecture notes.
+
+\harvarditem[Kendrick]{Kendrick}{2021}{basic_misc_url}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_misc_url}{Ken21}}%
+\makebox[3.05em][r]{[Ken21]}\hskip0.5em Mae Kendrick (2021) ``Seminar slides on
+  fictional rings'',  Online, URL: \url{https://example.org/slides.pdf}.
+
+\harvarditem[Kessel]{Kessel}{1984}{series_volume_incollection}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{series_volume_incollection}{Kes84}}%
+\makebox[3.05em][r]{[Kes84]}\hskip0.5em Ari Kessel (1984) ``Prime ideals of
+  fictional rings'',  in  \textit{Fictional Algebra and Geometry}, Vol. 31 of
+  Contemp. Fict. Math., pp. 31--33 : Fict. Math. Soc.
+
+\harvarditem[Larkspur]{Larkspur}{1986}{basic_book_etranslator}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_book_etranslator}{Lar86}}%
+\makebox[3.05em][r]{[Lar86]}\hskip0.5em Hideo Larkspur (1986)
+  \textit{Fictional Ring Theory}, translated by M.~Quill, Vol. 8 of Fictional
+  Studies in Advanced Mathematics : Imaginary Univ. Press.
+
+\harvarditem[Łazar]{Łazar}{1934}{label_utf8_l_stroke}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_utf8_l_stroke}{Łaz34}}%
+\makebox[3.05em][r]{[Łaz34]}\hskip0.5em Jerzy Łazar (1934) ``Polish letter in
+  UTF-8'',  \textit{J. Test}.
+
+\harvarditem[{\L}a{\'z}ar]{{\L}a{\'z}ar}{1957}{label_tex_l_stroke}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_tex_l_stroke}{{\L}a{\'z}57}}%
+\makebox[3.05em][r]{[{\L}a{\'z}57]}\hskip0.5em Jerzy {\L}a{\'z}ar (1957)
+  ``Polish letters in TeX notation'',  \textit{J. Test}.
+
+\harvarditem[Lomax]{Lomax}{1998}{abbr_series_pages}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{abbr_series_pages}{Lom98}}%
+\makebox[3.05em][r]{[Lom98]}\hskip0.5em Ruth Lomax (1998) ``Finite resolutions
+  over imaginary rings'',  in  \textit{Six Lectures on Fictional Algebra
+  (Nowhere, 1996)}, Vol. 166 of Progr. Fict. Math., pp. 1--118 : Imaginary
+  Verlag.
+
+\harvarditem[Łukasik]{Łukasik}{2001}{sort_utf8_fold}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{sort_utf8_fold}{Łuk01}}%
+\makebox[3.05em][r]{[Łuk01]}\hskip0.5em Ewa Łukasik (2001) ``Sorted under L,
+  not after Z'',  \textit{J. Test}.
+
+\harvarditem[Mercer]{Mercer}{1996}{abbr_publisher_doi}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{abbr_publisher_doi}{Mer96}}%
+\makebox[3.05em][r]{[Mer96]}\hskip0.5em Doug Mercer (1996)  \textit{Tight
+  Closure of Fictional Rings}, Vol. 88 of Fict. Regional Conference Series :
+  Fict. Math. Soc., DOI:\href{http://dx.doi.org/10.9999/frcs.088}{\urlstyle{rm}
+  \nolinkurl{10.9999/frcs.088}}.
+
+\harvarditem[Merriweather and Norcross]{Merriweather and
+  Norcross}{1969}{basic_book_translated}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{basic_book_translated}{MN69}}%
+\makebox[3.05em][r]{[MN69]}\hskip0.5em Abel Merriweather and Ivo Norcross
+  (1969)  \textit{Introduction to Fictional Algebra} : Imaginary--Wesley,
+  （架空訳者訳，『架空代数入門』，空想出版，2006年）.
+
+\harvarditem[van~der Molen]{van~der Molen}{1930}{label_von_single}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_von_single}{Mol30}}%
+\makebox[3.05em][r]{[Mol30]}\hskip0.5em Bas van~der Molen (1930) ``Von part,
+  single author'',  \textit{J. Test}.
+
+\harvarditem[van~der Molen et~al.]{van~der Molen, Dray, Esk and
+  Fenn}{1931}{label_von_etal}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_von_etal}{MDE+31}}%
+\makebox[3.05em][r]{[MDE+31]}\hskip0.5em Bas van~der Molen, Ina Dray, Ole Esk,
+  and Una Fenn (1931) ``Von part with et al.'',  \textit{J. Test}.
+
+\harvarditem[Nadler]{Nadler}{2016}{pages_article_number}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{pages_article_number}{Nad16}}%
+\makebox[3.05em][r]{[Nad16]}\hskip0.5em Ivo Nadler (2016) ``Article number
+  instead of pages'',  \textit{Res. Fict. Theory}, Vol. 2, Art. 18.
+
+\harvarditem[O'Dell]{O'Dell}{1955}{label_apostrophe}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_apostrophe}{O'D55}}%
+\makebox[3.05em][r]{[O'D55]}\hskip0.5em Brin O'Dell (1955) ``Apostrophe in
+  surname'',  \textit{J. Test}.
+
+\harvarditem[Oh]{Oh}{1953}{label_short_surname}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_short_surname}{Oh53}}%
+\makebox[3.05em][r]{[Oh53]}\hskip0.5em Bin Oh (1953) ``Surname shorter than
+  three letters'',  \textit{J. Test}.
+
+\harvarditem[Ostrander]{Ostrander}{2019}{pages_paper_number}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{pages_paper_number}{Ost19}}%
+\makebox[3.05em][r]{[Ost19]}\hskip0.5em Lia Ostrander (2019) ``Paper number
+  with page count'',  \textit{Results Fict. Math.}, Vol. 74, No. 1, Paper
+  No.~14, 33 pp.
+
+\harvarditem[Pell]{Pell}{2007}{pages_roman}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{pages_roman}{Pel07}}%
+\makebox[3.05em][r]{[Pel07]}\hskip0.5em Rory Pell (2007) ``Roman page
+  numbers'',  \textit{J. Test}, Vol. 1, pp. xi--xx.
+
+\harvarditem[Quaid]{Quaid}{2008}{pages_supplement}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{pages_supplement}{Qua08}}%
+\makebox[3.05em][r]{[Qua08]}\hskip0.5em Elsa Quaid (2008) ``Supplement page
+  numbers'',  \textit{J. Test}, Vol. 3, pp. S1--S20.
+
+\harvarditem[Rourke]{Rourke}{2009}{pages_single}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{pages_single}{Rou09}}%
+\makebox[3.05em][r]{[Rou09]}\hskip0.5em Kit Rourke (2009) ``A single page'',
+  \textit{J. Test}, Vol. 4, p.~5.
+
+\harvarditem[Sallis]{Sallis}{1962}{pages_book_count}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{pages_book_count}{Sal62}}%
+\makebox[3.05em][r]{[Sal62]}\hskip0.5em Ben Sallis (1962)  \textit{Book with a
+  page count} : Imaginary Publishers.
+
+\harvarditem[Smale et~al.]{Smale, Doran et~al.}{2022}{label_others}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{label_others}{SD+22}}%
+\makebox[3.05em][r]{[SD+22]}\hskip0.5em Jory Smale, Jeni Doran et~al. (2022)
+  ``Author list ending with others'',  \textit{J. Test}.
+
+\harvarditem[Smirnova]{Smirnova}{2001a}{collide_other_a}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_other_a}{Smi01a}}%
+\makebox[3.05em][r]{[Smi01a]}\hskip0.5em Asya Smirnova (2001) ``Another author
+  with the same label, one'',  \textit{J. Test}.
+
+\harvarditem[Smirnova]{Smirnova}{2001b}{collide_other_b}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_other_b}{Smi01b}}%
+\makebox[3.05em][r]{[Smi01b]}\hskip0.5em Asya Smirnova (2001) ``Another author
+  with the same label, two'',  \textit{J. Test}.
+
+\harvarditem[Smithson]{Smithson}{2001a}{collide_same_a}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_same_a}{Smi01c}}%
+\makebox[3.05em][r]{[Smi01c]}\hskip0.5em Jo~Smithson (2001) ``Same author and
+  year, one'',  \textit{J. Test}.
+
+\harvarditem[Smithson]{Smithson}{2001b}{collide_same_b}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{collide_same_b}{Smi01d}}%
+\makebox[3.05em][r]{[Smi01d]}\hskip0.5em Jo~Smithson (2001) ``Same author and
+  year, two'',  \textit{J. Test}.
+
+\harvarditem[Tanabe]{Tanabe}{2003}{langid_japanese}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{langid_japanese}{Tan03}}%
+\makebox[3.05em][r]{[Tan03]}\hskip0.5em Taro Tanabe (2003) 「Langid makes this
+  a Japanese-style entry」，『J. Test』．
+
+\harvarditem[Thorne]{Thorne}{2004}{booktitle_volume}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{booktitle_volume}{Tho04}}%
+\makebox[3.05em][r]{[Tho04]}\hskip0.5em Ada Thorne (2004) ``Homological methods
+  for fictional rings'',  in  \textit{Proceedings of the Imaginary Conference},
+  Vol. 236 of Lecture Notes in Fict. Math., pp. 365--377 : Imaginary Verlag.
+
+\harvarditem[Underhill]{Underhill}{}{no_year}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{no_year}{Und}}%
+\makebox[3.05em][r]{[Und]}\hskip0.5em Kaz Underhill ``Lectures on perfectoid
+  fictional rings'',  Unpublished lecture notes.
+
+\harvarditem[Varga]{Varga}{1972a}{month_zero_padded}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{month_zero_padded}{Var72a}}%
+\makebox[3.05em][r]{[Var72a]}\hskip0.5em Imre Varga (1972) ``Zero-padded
+  numeric month'',  \textit{Amer. Fict. Monthly}, Vol. 79, pp. 901--902, March.
+
+\harvarditem[Varga]{Varga}{1972b}{month_macro_jun}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{month_macro_jun}{Var72b}}%
+\makebox[3.05em][r]{[Var72b]}\hskip0.5em Imre Varga (1972) ``Month given by the
+  jun macro'',  \textit{Amer. Fict. Monthly}, Vol. 79, pp. 903--904, June.
+
+\harvarditem[Varga]{Varga}{1972c}{month_string_jun}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{month_string_jun}{Var72c}}%
+\makebox[3.05em][r]{[Var72c]}\hskip0.5em Imre Varga (1972) ``Month given by the
+  string jun'',  \textit{Amer. Fict. Monthly}, Vol. 79, pp. 905--906, June.
+
+\harvarditem[Varga]{Varga}{1972d}{month_numeric}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{month_numeric}{Var72d}}%
+\makebox[3.05em][r]{[Var72d]}\hskip0.5em Imre Varga (1972) ``Numeric month'',
+  \textit{Amer. Fict. Monthly}, Vol. 79, No. 8, pp. 827--866, October.
+
+\harvarditem[Vasilenko and Sudakov]{Vasilenko and Sudakov}{1976}{title_russian}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{title_russian}{VS76}}%
+\makebox[3.05em][r]{[VS76]}\hskip0.5em L.~N. Vasilenko and A.~A. Sudakov (1976)
+  ``\foreignlanguage{russian}{Проблема о проективных модулях над вымышленными кольцами}'',
+   \textit{Izv. Fict. Akad. Nauk}, Vol. 40, pp. 993--1054.
+
+\harvarditem[Wexley]{Wexley}{2026}{month_phdthesis}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{month_phdthesis}{Wex26}}%
+\makebox[3.05em][r]{[Wex26]}\hskip0.5em Ren Wexley (2026) ``A thesis with a
+  numeric month'',  Ph.D. dissertation, University of Nowhere, URL:
+  \url{https://example.org/thesis}.
+
+\harvarditem[Yarrow]{Yarrow}{1980}{note_after_doi}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{note_after_doi}{Yar80}}%
+\makebox[3.05em][r]{[Yar80]}\hskip0.5em Dmitri Yarrow (1980) ``Classification
+  of imaginary representations'',  \textit{Mat. Fict.}, Vol. 113(155), pp.
+  56--87, English translation: Fict. Math. Sbornik, 41, No. 1, 139--148 (1982),
+  DOI:\href{http://dx.doi.org/10.9999/mf.1980.113}{\urlstyle{rm}
+  \nolinkurl{10.9999/mf.1980.113}}.
+
+\harvarditem[Zeller]{Zeller}{2020}{note_and_url}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{note_and_url}{Zel20}}%
+\makebox[3.05em][r]{[Zel20]}\hskip0.5em Hanna Zeller (2020) ``Lecture notes
+  with a URL'',  Version of 2020, URL: \url{https://example.org/notes.pdf}.
+
+\harvarditem[青木・石川]{青木・石川}{2016}{ja_article}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_article}{青木・石川16}}%
+\makebox[3.05em][r]{[青木・石川16]}\hskip0.5em
+  青木一郎・石川花子 (2016)
+  「架空の環上の平坦加群について」，『空想数学』，第12巻，第2号，1--10頁．
+
+\harvarditem[上田]{上田}{2007}{ja_book}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_book}{上田07}}%
+\makebox[3.05em][r]{[上田07]}\hskip0.5em 上田健 (2007)
+  『架空可換環論入門』，空想書房．
+
+\harvarditem[江藤]{江藤}{2025}{ja_incollection}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_incollection}{江藤25}}%
+\makebox[3.05em][r]{[江藤25]}\hskip0.5em 江藤誠 (2025)
+  「半遺伝環と捩れのない加群」，『第21回 架空数学若手研究集会 報告集』，101--158頁，URL：\url{https://example.org/ja_incollection.pdf}．
+
+\harvarditem[大野]{大野}{2020}{ja_inproceedings}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_inproceedings}{大野20}}%
+\makebox[3.05em][r]{[大野20]}\hskip0.5em 大野俊輔 (2020)
+  「可換環論における問題設定」，『空想科学（2020年10月号）』，14--20頁，空想社．
+
+\harvarditem[加藤・木村]{加藤・木村}{2012}{ja_book_editors}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_book_editors}{加藤・木村12}}%
+\makebox[3.05em][r]{[加藤・木村12]}\hskip0.5em
+  加藤太郎・木村次郎（編） (2012)
+  『架空代数学の展望』，空想書房．
+
+\harvarditem[久保他]{久保他}{2024}{ja_others}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_others}{久保他24}}%
+\makebox[3.05em][r]{[久保他24]}\hskip0.5em 久保三郎他 (2024)
+  「著者が多い和文論文」，『空想数学』．
+
+\harvarditem[小林・van~der Linde]{小林・van~der
+  Linde}{2023}{ja_mixed_von}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_mixed_von}{小林・Linde23}}%
+\makebox[3.05em][r]{[小林・Linde23]}\hskip0.5em 小林四郎・Hugo van~der
+  Linde (2023)
+  「和文と欧文の著者が混ざる論文」，『空想数学』．
+
+\harvarditem[佐々木]{佐々木}{}{no_year_ja}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{no_year_ja}{佐々木}}%
+\makebox[3.05em][r]{[佐々木]}\hskip0.5em
+  佐々木五郎「年のない和文の講義録」．
+
+\harvarditem[中島]{中島}{2004}{ja_one_char_given}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_one_char_given}{中島04}}%
+\makebox[3.05em][r]{[中島04]}\hskip0.5em 中島啓 (2004)
+  『名が一文字の著者』，空想書房．
+
+\end{thebibliography}
+

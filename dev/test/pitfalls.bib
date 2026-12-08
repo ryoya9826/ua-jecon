@@ -1,0 +1,653 @@
+@comment{
+  ua-jecon 回帰テスト用の文献データベース。
+  これまで不具合の原因になった書き方を、架空の著者名・題名に置き換えて集めたもの。
+  実在の文献ではない。キーは「区分_内容」の形にしている。
+  各エントリーの期待する出力は expectations.py に書く。
+}
+
+@comment{==================== 1. 基本の型（英語文献） ====================}
+
+@article{basic_article,
+	author  = {Arnheim, Pella and Brodsky, Tamsin},
+	title   = {On flat modules over fictional rings},
+	journal = {J. Fict. Algebra},
+	volume  = {12},
+	number  = {3},
+	pages   = {101--130},
+	year    = {2011},
+	doi     = {10.9999/jfa.2011.12.3.101}
+}
+
+@book{basic_book,
+	author    = {Caldwell, Orrin},
+	title     = {Introduction to Imaginary Commutative Algebra},
+	publisher = {Fictional Univ. Press},
+	address   = {Nowhere},
+	edition   = {2nd},
+	year      = {2003}
+}
+
+@book{basic_book_editor,
+	editor    = {Dunmore, Leda and Ekwall, Soren},
+	title     = {Non-Existent Ring Theory},
+	publisher = {Imaginary Verlag},
+	series    = {Fictional Mathematics and Its Applications},
+	volume    = {520},
+	year      = {2000}
+}
+
+@incollection{basic_incollection,
+	author    = {Farrant, Wilmer},
+	title     = {Coherent rings revisited},
+	booktitle = {Non-Existent Ring Theory},
+	editor    = {Dunmore, Leda and Ekwall, Soren},
+	publisher = {Imaginary Verlag},
+	pages     = {251--269},
+	year      = {2000}
+}
+
+@inproceedings{basic_inproceedings,
+	author    = {Galloway, Pim},
+	title     = {Proregular sequences in practice},
+	booktitle = {Proceedings of the Fictional Algebra Symposium},
+	pages     = {12--20},
+	year      = {2015}
+}
+
+@phdthesis{basic_phdthesis,
+	author = {Hollis, Bram},
+	title  = {A Theory of Imaginary {G}orenstein Rings},
+	school = {University of Nowhere},
+	year   = {2008}
+}
+
+@misc{basic_misc_arxiv,
+	author = {Ingram, Tova},
+	title  = {Polynomial extensions of fictional rings},
+	year   = {2026},
+	arxiv  = {2601.00001}
+}
+
+@unpublished{basic_unpublished,
+	author = {Jessup, Arlo},
+	title  = {Notes on imaginary duality},
+	note   = {Lecture notes},
+	year   = {2019}
+}
+
+@misc{basic_misc_url,
+	author       = {Kendrick, Mae},
+	title        = {Seminar slides on fictional rings},
+	howpublished = {Online},
+	url          = {https://example.org/slides.pdf},
+	year         = {2021}
+}
+
+@article{basic_article_arxiv,
+	author  = {Ingram, Tova},
+	title   = {Torsion-free modules over fictional rings},
+	journal = {Imag. J. Math.},
+	volume  = {49},
+	number  = {1},
+	pages   = {177--187},
+	year    = {2025},
+	doi     = {10.9999/ijm.2025.49.177},
+	arxiv   = {2501.00002}
+}
+
+@book{basic_book_etranslator,
+	author      = {Larkspur, Hideo},
+	title       = {Fictional Ring Theory},
+	publisher   = {Imaginary Univ. Press},
+	series      = {Fictional Studies in Advanced Mathematics},
+	volume      = {8},
+	etranslator = {M. Quill},
+	year        = {1986}
+}
+
+@book{basic_book_translated,
+	author     = {Merriweather, Abel and Norcross, Ivo},
+	title      = {Introduction to Fictional Algebra},
+	publisher  = {Imaginary--Wesley},
+	year       = {1969},
+	jauthor    = {架空,訳者},
+	jtitle     = {架空代数入門},
+	jpublisher = {空想出版},
+	jyear      = {2006}
+}
+
+@comment{==================== 2. 日本語文献（language=ja が必要） ====================}
+
+@article{ja_article,
+	author   = {青木,一郎 and 石川,花子},
+	title    = {架空の環上の平坦加群について},
+	journal  = {空想数学},
+	volume   = {12},
+	number   = {2},
+	pages    = {1--10},
+	year     = {2016},
+	language = {ja},
+	yomi     = {あおき,いちろう and いしかわ,はなこ}
+}
+
+@book{ja_book,
+	author    = {上田,健},
+	title     = {架空可換環論入門},
+	publisher = {空想書房},
+	year      = {2007},
+	language  = {ja},
+	yomi      = {うえだ,けん}
+}
+
+@incollection{ja_incollection,
+	author    = {江藤,誠},
+	title     = {半遺伝環と捩れのない加群},
+	booktitle = {第21回 架空数学若手研究集会 報告集},
+	pages     = {101--158},
+	year      = {2025},
+	url       = {https://example.org/ja_incollection.pdf},
+	language  = {ja},
+	yomi      = {えとう,まこと}
+}
+
+@inproceedings{ja_inproceedings,
+	author    = {大野,俊輔},
+	title     = {可換環論における問題設定},
+	booktitle = {空想科学（2020年10月号）},
+	publisher = {空想社},
+	pages     = {14--20},
+	year      = {2020},
+	language  = {ja},
+	yomi      = {おおの,しゅんすけ}
+}
+
+@book{ja_book_editors,
+	editor    = {加藤,太郎 and 木村,次郎},
+	title     = {架空代数学の展望},
+	publisher = {空想書房},
+	year      = {2012},
+	language  = {ja},
+	yomi      = {かとう,たろう and きむら,じろう}
+}
+
+@article{ja_others,
+	author   = {久保,三郎 and others},
+	title    = {著者が多い和文論文},
+	journal  = {空想数学},
+	year     = {2024},
+	language = {ja},
+	yomi     = {くぼ,さぶろう}
+}
+
+@article{ja_mixed_von,
+	author   = {小林,四郎 and van der Linde, Hugo},
+	title    = {和文と欧文の著者が混ざる論文},
+	journal  = {空想数学},
+	year     = {2023},
+	language = {ja},
+	yomi     = {こばやし,しろう}
+}
+
+@comment{==================== 3. 圧縮ラベル：アクセント付き文字（#5） ====================}
+
+@article{label_utf8_umlaut,
+	author  = {Gürtler, Kai},
+	title   = {Accented surname in UTF-8},
+	journal = {J. Test},
+	year    = {1931}
+}
+
+@article{label_tex_umlaut,
+	author  = {G{\"u}rtler, Kai},
+	title   = {Accented surname in TeX notation},
+	journal = {J. Test},
+	year    = {1939}
+}
+
+@article{label_utf8_l_stroke,
+	author  = {Łazar, Jerzy},
+	title   = {Polish letter in UTF-8},
+	journal = {J. Test},
+	year    = {1934}
+}
+
+@article{label_tex_l_stroke,
+	author  = {{\L}a{\'z}ar, Jerzy},
+	title   = {Polish letters in TeX notation},
+	journal = {J. Test},
+	year    = {1957}
+}
+
+@article{label_cedilla,
+	author  = {Çetin, Ayla},
+	title   = {Cedilla},
+	journal = {J. Test},
+	year    = {1935}
+}
+
+@article{label_sharp_s,
+	author  = {Gro{\ss}mann, Jan},
+	title   = {Beweis, da{\ss} jede imagin\"are Menge wohlgeordnet ist},
+	journal = {J. Test},
+	year    = {1973}
+}
+
+@article{label_short_surname,
+	author  = {Oh, Bin},
+	title   = {Surname shorter than three letters},
+	journal = {J. Test},
+	year    = {1953}
+}
+
+@article{label_apostrophe,
+	author  = {O'Dell, Brin},
+	title   = {Apostrophe in surname},
+	journal = {J. Test},
+	year    = {1955}
+}
+
+@article{label_corporate,
+	author  = {{Fictional Research Council}},
+	title   = {Corporate author},
+	journal = {J. Test},
+	year    = {1954}
+}
+
+@comment{==================== 4. 圧縮ラベル：複合姓・von 部・others（#9） ====================}
+
+@article{label_compound_surname,
+	author  = {Aranda Ferrer, Lidia and Bloom, Otto and Croft, Nell},
+	title   = {Three authors, the first with a compound surname},
+	journal = {J. Test},
+	year    = {2005}
+}
+
+@article{label_von_single,
+	author  = {van der Molen, Bas},
+	title   = {Von part, single author},
+	journal = {J. Test},
+	year    = {1930}
+}
+
+@article{label_von_etal,
+	author  = {van der Molen, Bas and Dray, Ina and Esk, Ole and Fenn, Una},
+	title   = {Von part with et al.},
+	journal = {J. Test},
+	year    = {1931}
+}
+
+@article{label_others,
+	author  = {Smale, Jory and Doran, Jeni and others},
+	title   = {Author list ending with others},
+	journal = {J. Test},
+	year    = {2022}
+}
+
+@article{label_four_authors,
+	author  = {Abel, Ann and Bede, Bob and Cade, Cal and Dace, Dan},
+	title   = {Four authors},
+	journal = {J. Test},
+	year    = {2019}
+}
+
+@article{label_utf8_compound,
+	author  = {Herrero, Pia and Łazar Nowicki, Jan},
+	title   = {UTF-8 letter at the start of a compound surname},
+	journal = {J. Test},
+	year    = {2011}
+}
+
+@article{sort_utf8_fold,
+	author  = {Łukasik, Ewa},
+	title   = {Sorted under L, not after Z},
+	journal = {J. Test},
+	year    = {2001}
+}
+
+@comment{==================== 5. 圧縮ラベルの衝突（#18） ====================}
+
+@article{collide_author_a,
+	author  = {Berwick, George},
+	title   = {Collision between different authors, one},
+	journal = {J. Test},
+	year    = {1972}
+}
+
+@article{collide_author_b,
+	author  = {Bertram, Jose},
+	title   = {Collision between different authors, two},
+	journal = {J. Test},
+	year    = {1972}
+}
+
+@article{collide_same_a,
+	author  = {Smithson, Jo},
+	title   = {Same author and year, one},
+	journal = {J. Test},
+	year    = {2001}
+}
+
+@article{collide_same_b,
+	author  = {Smithson, Jo},
+	title   = {Same author and year, two},
+	journal = {J. Test},
+	year    = {2001}
+}
+
+@article{collide_other_a,
+	author  = {Smirnova, Asya},
+	title   = {Another author with the same label, one},
+	journal = {J. Test},
+	year    = {2001}
+}
+
+@article{collide_other_b,
+	author  = {Smirnova, Asya},
+	title   = {Another author with the same label, two},
+	journal = {J. Test},
+	year    = {2001}
+}
+
+@article{collide_explicit,
+	author  = {Bergholm, Xavi},
+	title   = {Explicit label equal to an automatic one},
+	journal = {J. Test},
+	year    = {1980},
+	label   = {Ber72}
+}
+
+@article{label_explicit_range,
+	author    = {Grothmann, Ari},
+	title     = {\'El\'ements de g\'eom\'etrie imaginaire},
+	journal   = {Publ. Math. Fict.},
+	volume    = {4, 8, 11, 17},
+	year      = {1961--1967},
+	label     = {EGI}
+}
+
+@comment{==================== 6. 書誌の書式：series・volume・number（#11、本家 6.6 の不具合） ====================}
+
+@book{series_number_only,
+	author    = {Hallam, Mark and Pryce, Joan and Strand, Neil},
+	title     = {Axiomatic stable fictional theory},
+	series    = {Mem. Fict. Math. Soc.},
+	number    = {610},
+	publisher = {Fict. Math. Soc.},
+	year      = {1997}
+}
+
+@book{series_volume,
+	author    = {Ivers, Tom},
+	title     = {Fictional Galois Theory},
+	series    = {Fictional Lectures in Mathematics},
+	volume    = {2},
+	publisher = {Imaginary Press},
+	year      = {1971}
+}
+
+@book{series_only,
+	author    = {Jarrow, Ned},
+	title     = {Local imaginary rings},
+	series    = {Interscience Fictional Tracts},
+	publisher = {Imaginary Publishers},
+	year      = {1962}
+}
+
+@incollection{series_volume_incollection,
+	author    = {Kessel, Ari},
+	title     = {Prime ideals of fictional rings},
+	booktitle = {Fictional Algebra and Geometry},
+	series    = {Contemp. Fict. Math.},
+	volume    = {31},
+	pages     = {31--33},
+	publisher = {Fict. Math. Soc.},
+	year      = {1984}
+}
+
+@comment{==================== 7. 略語のピリオドの後のカンマ（#12） ====================}
+
+@incollection{abbr_series_pages,
+	author    = {Lomax, Ruth},
+	title     = {Finite resolutions over imaginary rings},
+	booktitle = {Six Lectures on Fictional Algebra (Nowhere, 1996)},
+	series    = {Progr. Fict. Math.},
+	volume    = {166},
+	pages     = {1--118},
+	publisher = {Imaginary Verlag},
+	year      = {1998}
+}
+
+@book{abbr_publisher_doi,
+	author    = {Mercer, Doug},
+	title     = {Tight Closure of Fictional Rings},
+	series    = {Fict. Regional Conference Series},
+	volume    = {88},
+	publisher = {Fict. Math. Soc.},
+	doi       = {10.9999/frcs.088},
+	year      = {1996}
+}
+
+@comment{==================== 8. pages（#13） ====================}
+
+@article{pages_article_number,
+	author  = {Nadler, Ivo},
+	title   = {Article number instead of pages},
+	journal = {Res. Fict. Theory},
+	volume  = {2},
+	pages   = {Art. 18},
+	year    = {2016}
+}
+
+@article{pages_paper_number,
+	author  = {Ostrander, Lia},
+	title   = {Paper number with page count},
+	journal = {Results Fict. Math.},
+	volume  = {74},
+	number  = {1},
+	pages   = {Paper No.~14, 33 pp.},
+	year    = {2019}
+}
+
+@article{pages_roman,
+	author  = {Pell, Rory},
+	title   = {Roman page numbers},
+	journal = {J. Test},
+	volume  = {1},
+	pages   = {xi--xx},
+	year    = {2007}
+}
+
+@article{pages_supplement,
+	author  = {Quaid, Elsa},
+	title   = {Supplement page numbers},
+	journal = {J. Test},
+	volume  = {3},
+	pages   = {S1--S20},
+	year    = {2008}
+}
+
+@article{pages_single,
+	author  = {Rourke, Kit},
+	title   = {A single page},
+	journal = {J. Test},
+	volume  = {4},
+	pages   = {5},
+	year    = {2009}
+}
+
+@book{pages_book_count,
+	author    = {Sallis, Ben},
+	title     = {Book with a page count},
+	publisher = {Imaginary Publishers},
+	pages     = {xiii+234},
+	year      = {1962}
+}
+
+@comment{==================== 9. booktitle の後ろ（#14） ====================}
+
+@incollection{booktitle_volume,
+	author    = {Thorne, Ada},
+	title     = {Homological methods for fictional rings},
+	booktitle = {Proceedings of the Imaginary Conference},
+	series    = {Lecture Notes in Fict. Math.},
+	volume    = {236},
+	pages     = {365--377},
+	publisher = {Imaginary Verlag},
+	year      = {2004}
+}
+
+@comment{==================== 10. year がない（#15。本家 jecon はエラーで止まる） ====================}
+
+@misc{no_year,
+	author = {Underhill, Kaz},
+	title  = {Lectures on perfectoid fictional rings},
+	note   = {Unpublished lecture notes}
+}
+
+@misc{no_year_ja,
+	author   = {佐々木,五郎},
+	title    = {年のない和文の講義録},
+	language = {ja},
+	yomi     = {ささき,ごろう}
+}
+
+@comment{==================== 11. month（#16、本家 PR #20） ====================}
+
+@article{month_numeric,
+	author  = {Varga, Imre},
+	title   = {Numeric month},
+	journal = {Amer. Fict. Monthly},
+	volume  = {79},
+	number  = {8},
+	pages   = {827--866},
+	month   = {10},
+	year    = {1972}
+}
+
+@article{month_zero_padded,
+	author  = {Varga, Imre},
+	title   = {Zero-padded numeric month},
+	journal = {Amer. Fict. Monthly},
+	volume  = {79},
+	pages   = {901--902},
+	month   = {03},
+	year    = {1972}
+}
+
+@article{month_macro_jun,
+	author  = {Varga, Imre},
+	title   = {Month given by the jun macro},
+	journal = {Amer. Fict. Monthly},
+	volume  = {79},
+	pages   = {903--904},
+	month   = jun,
+	year    = {1972}
+}
+
+@article{month_string_jun,
+	author  = {Varga, Imre},
+	title   = {Month given by the string jun},
+	journal = {Amer. Fict. Monthly},
+	volume  = {79},
+	pages   = {905--906},
+	month   = {jun},
+	year    = {1972}
+}
+
+@phdthesis{month_phdthesis,
+	author = {Wexley, Ren},
+	title  = {A thesis with a numeric month},
+	school = {University of Nowhere},
+	month  = {3},
+	url    = {https://example.org/thesis},
+	year   = {2026}
+}
+
+@comment{==================== 12. note と DOI・URL の順（#17） ====================}
+
+@article{note_after_doi,
+	author  = {Yarrow, Dmitri},
+	title   = {Classification of imaginary representations},
+	journal = {Mat. Fict.},
+	volume  = {113(155)},
+	pages   = {56--87},
+	doi     = {10.9999/mf.1980.113},
+	note    = {English translation: Fict. Math. Sbornik, 41, No. 1, 139--148 (1982)},
+	year    = {1980}
+}
+
+@misc{note_and_url,
+	author = {Zeller, Hanna},
+	title  = {Lecture notes with a URL},
+	url    = {https://example.org/notes.pdf},
+	note   = {Version of 2020},
+	year   = {2020}
+}
+
+@comment{==================== 13. 本家 6.3〜6.6 からの取り込み（#19） ====================}
+
+@article{sortname_first,
+	author   = {Zylstra, Alma},
+	sortname = {Aaaa, Alma},
+	title    = {Sorted by the sortname field},
+	journal  = {J. Test},
+	year     = {2002}
+}
+
+@article{langid_japanese,
+	author  = {Tanabe, Taro},
+	langid  = {japanese},
+	title   = {Langid makes this a Japanese-style entry},
+	journal = {J. Test},
+	year    = {2003}
+}
+
+@book{ja_one_char_given,
+	author    = {中島,啓},
+	title     = {名が一文字の著者},
+	publisher = {空想書房},
+	language  = {ja},
+	yomi      = {なかじま,ひらく},
+	year      = {2004}
+}
+
+@comment{==================== 14. 題名の書き方（bibdata.bib で使っているもの） ====================}
+
+@article{title_russian,
+	author  = {Vasilenko, L. N. and Sudakov, A. A.},
+	title   = {\foreignlanguage{russian}{Проблема о проективных модулях над вымышленными кольцами}},
+	journal = {Izv. Fict. Akad. Nauk},
+	volume  = {40},
+	pages   = {993--1054},
+	year    = {1976}
+}
+
+@article{title_nested_quotes,
+	author  = {Banner, Hal},
+	title   = {A new proof that `{K}rull implies {Z}orn'},
+	journal = {Math. Fict. Logic Quart.},
+	volume  = {40},
+	pages   = {359--365},
+	year    = {1994}
+}
+
+@article{title_math,
+	author  = {Cole, Ivy},
+	title   = {Algebraic $K$-theory of $p$-adic fictional rings},
+	journal = {J. Test},
+	year    = {2018}
+}
+
+@article{title_braces,
+	author  = {Drew, Omar},
+	title   = {Cohomological {C}ohen--{M}acaulayness in non-{N}oetherian rings},
+	journal = {J. Test},
+	year    = {2026}
+}
+
+@article{many_authors,
+	author  = {Hale, Ana and Ibsen, Bo and Jett, Cy and Kahn, Di and Lund, Ed and Moss, Fay},
+	title   = {Six authors},
+	journal = {Results Fict. Math.},
+	year    = {2019}
+}

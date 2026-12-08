@@ -147,6 +147,18 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 
 ---
 
+## 開発者向け：回帰テスト
+
+`dev/test/` に回帰テストがあります。`ua-jecon.bst` を変更したら，次のコマンドで出力が変わっていないことを確かめてください。詳しくは [`dev/README.md`](dev/README.md) をご参照ください．
+
+```bash
+python3 dev/test/run_tests.py
+```
+
+`dev/` は開発用のディレクトリで，CTAN のパッケージには含めません．
+
+---
+
 ## 変更履歴
 
 - Version 0.8.0 (2026-12-07): 本家 `jecon.bst` 6.3〜6.6 の修正を取り込み（`sortname`・`langid` フィールド，並べ替えでの月の扱い，upBibTeX で名が1文字の和名の判定，`\textit{` の直後の余分な空白の削除，book の総ページ数を出さない）．出力の不具合を修正：series と number だけの本で `in ,` と出る，略語のピリオドの後のカンマが消える（`Progr. Math., pp.`），語で始まる pages に `p.` が付く（`Art. 18`），書名の後ろに余分な `~` が入る，year が空のとき著者名と題名がくっつく，数字の month がそのまま出る（`10` → `October`）・`jun` が `Jun` になる，note が DOI の後ろに出る．著者違いでぶつかる圧縮ラベルに `a`, `b` を付けて区別（`Bergman 1972` と `Bertin 1972` → `[Ber72a]`, `[Ber72b]`）．
