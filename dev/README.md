@@ -32,7 +32,7 @@ python3 dev/test/run_tests.py --latex
 
 1. upBibTeX がエラーなしで終わること
 2. `expectations.py` に書いた、エントリーごとの期待を満たすこと
-3. 圧縮ラベルに重複がないこと
+3. 圧縮ラベルに重複がないこと（`expectations.py` の `DUP_ALLOWED` に書いた、意図した重複を除く）。`BLG_HAS` に書いた警告が .blg に出ること
 4. 出力が基準の .bbl（`expected/*.bbl`）と一致すること
 5. `--latex` のとき、文書がエラーなく組め、未定義の引用がないこと
 
@@ -42,6 +42,7 @@ python3 dev/test/run_tests.py --latex
 |---|---|
 | `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（82件） |
 | `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（36件） |
+| `collisions.bib` | 接尾辞が `z` を超えるときと、ラベルが重なるときの警告を確かめる bib（31件） |
 | `pitfalls.tex` | 実際に使っている文書と同じ構成のテスト用文書 |
 | `expectations.py` | エントリーごとに期待する出力 |
 | `run_tests.py` | テストを実行するスクリプト |
@@ -72,6 +73,7 @@ python3 dev/test/run_tests.py --bst /tmp/old.bst
 |---|---|
 | アクセント付き文字のラベル | #5 |
 | 空白を含むアクセントの書き方（`{\c C}`、`labels.bib` の e1〜e3） | #26 |
+| 接尾辞が `z` を超える・ラベルの重なりの警告（`collisions.bib`） | #30 |
 | 複合姓・von 部・others | #9 |
 | series・volume・number | #11 |
 | 略語のピリオドの後のカンマ | #12 |
