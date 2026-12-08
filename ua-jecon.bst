@@ -136,13 +136,15 @@ ENTRY
   %%% 文献フィールドの宣言
   { access address author booktitle chapter doi edition editor howpublished
     institution journal key month note number organization pages publisher
-    school series title type url volume year yomi language
+    school series title type url volume year yomi language langid
 
     % 以下は普通の bst ファイルでは利用されないフィールド
     jauthor jkanyaku jtitle jpublisher jyear jnote
     order absorder translator kanyaku nameorder
     %a-拡張により追加
     arxiv etranslator label
+    % jecon 6.3/6.4 から取り込み
+    sortname
   }
 
   % 以下，エントリー変数の定義．エントリー変数とは，文献エントリー別に異なっ
@@ -153,7 +155,7 @@ ENTRY
 
   %% これは entry 別の文字列型変数 (文字列型エントリ変数)
   { cyear flabel alabel extra.label sort.label sort.label.abb
-    extra.label.bysame }
+    extra.label.bysame sort.name }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -617,7 +619,7 @@ FUNCTION {bst.title.post.jp}
 % book の title 前に付ける文字列 (英語文献用)
 %
 FUNCTION {bst.book.pre}
-{ " \textit{ " }    % (default)
+{ " \textit{" }    % (default)
 
 % book の title 後に付ける文字列 (英語文献用)
 %
@@ -640,7 +642,7 @@ FUNCTION {bst.book.post.jp}
 % booktitle の前に付ける文字列 (英語文献用)
 %
 FUNCTION {bst.btitle.pre}
-{ " \textit{ " }    % (default)
+{ " \textit{" }    % (default)
 
 % booktitle の後に付ける文字列 (英語文献用)
 %
@@ -663,7 +665,7 @@ FUNCTION {bst.btitle.post.jp}
 % journal name の前に付ける文字列 (英語文献用)
 %
 FUNCTION {bst.journal.pre}
-{ " \textit{ " }    % (default)
+{ " \textit{" }    % (default)
 
 % journal name の後に付ける文字列 (英語文献用)
 %
@@ -1814,7 +1816,14 @@ FUNCTION {set.alphabet.in.author}
 % 日本語の場合 1 文字が 2 文字と判断されることに注意。
 FUNCTION {count.number.of.letters}
 { 'sss :=
-   sss text.length$ #2 =
+   % upbibtex (bst.use.unicode が非ゼロ) では UTF-8 の 1 文字が 3 バイトになる
+   % (jecon 6.5.1 から取り込み)。
+   sss text.length$
+   bst.use.unicode #0 =
+     { #2 }
+     { #3 }
+   if$
+   =
       % 一文字のケースでは "1" を返す。
       { "1" }
       % 一文字以外のケースでは "0" を返す。
@@ -3928,7 +3937,7 @@ FUNCTION {book}
   output.publisher.address
 
   format.edition output.nocomma
-  format.book.pages output.nocomma
+  % book の pages（総ページ数）は出力しない (jecon 6.6 から取り込み)
 
   bst.year.position #0 = not
     { format.year "year" output.check.nocomma }
@@ -4358,9 +4367,14 @@ FUNCTION {set.is.kanji.entry.auto}
 %%% エントリーが日本語文献か判断するための関数。language フィールドに「ja」が入っ
 %%% ていれば日本語文献。
 FUNCTION {set.is.kanji.entry.manual}
-{ language empty$
+{ langid empty$
+  language empty$ and
     { #0 'is.kanji.entry := }
-    { language "l" change.case$ 'templang :=
+    { % langid（biblatex と共通のフィールド）を language より優先する（jecon 6.3）
+      langid empty$
+	{ language "l" change.case$ 'templang := }
+	{ langid "l" change.case$ 'templang := }
+      if$
       templang "chn" =
       templang "cn" = or
       templang "kor" = or
@@ -4368,6 +4382,9 @@ FUNCTION {set.is.kanji.entry.manual}
       templang "ja" = or
       templang "jpn" = or
       templang "日本語" = or
+      templang "japanese" = or
+      templang "chinese" = or
+      templang "korean" = or
        { #1 'is.kanji.entry := }
        { #0 'is.kanji.entry := }
       if$
@@ -4393,6 +4410,7 @@ FUNCTION {set.is.kanji.entry.two}
   booktitle field.or.null is.kanji.str$ or
   series    field.or.null is.kanji.str$ or
   yomi	    field.or.null is.kanji.str$ or
+  sortname  field.or.null is.kanji.str$ or
   'is.kanji.entry.two :=
 }
 
@@ -4400,6 +4418,21 @@ FUNCTION {set.is.kanji.entry.two}
 ITERATE {set.is.kanji.entry.author}
 ITERATE {set.is.kanji.entry}
 ITERATE {set.is.kanji.entry.two}
+
+%%% 並べ替えに使う読みを sort.name に入れる (jecon 6.4 から取り込み)。
+% sortname（biblatex と共通のフィールド）を yomi より優先する。
+FUNCTION {set.sort.name}
+{ sortname empty$ not
+    { sortname 'sort.name := }
+    { yomi empty$ not
+	{ yomi 'sort.name := }
+	{ "" 'sort.name := }
+      if$
+    }
+  if$
+}
+
+ITERATE {set.sort.name}
 
 %%% 引用順を保持する変数
 INTEGERS { order.num }
@@ -4764,9 +4797,9 @@ FUNCTION {chop.word}
 %%% ソート用に名前を加工
 FUNCTION {sort.format.names}
 { 's :=
-  yomi empty$
+  sort.name empty$
      'skip$
-     { yomi 's := }
+     { sort.name 's := }
   if$
   #1 'nameptr :=
   ""
@@ -4806,9 +4839,9 @@ FUNCTION {sort.format.names}
 %%% ソート用に名前を加工
 FUNCTION {sort.format.names.abb}
 { 's :=
-  yomi empty$
+  sort.name empty$
      'skip$
-     { yomi 's := }
+     { sort.name 's := }
   if$
   s num.names$ 'numnames :=
   numnames bst.and.others.num <
@@ -4984,22 +5017,22 @@ FUNCTION {author.editor.key.label.sort}
     { key #3 text.prefix$ }
   if$
 }
-{ yomi empty$
+{ sort.name empty$
    { editor sort.format.names }
    { bst.mixed.order #0 = 
       { editor sort.format.names }
-      { yomi sort.format.names }
+      { sort.name sort.format.names }
 if$
   }
   if$
 }
       if$
     }
-    { yomi empty$
+    { sort.name empty$
        { author sort.format.names }
        { bst.mixed.order #0 = 
   { author sort.format.names }
-  { yomi sort.format.names }
+  { sort.name sort.format.names }
 if$
       }
       if$
@@ -5163,7 +5196,7 @@ FUNCTION {convert.year}
 %%% cyear を計算． cyear は引用部分で表示される年を保持する変数．reference 部
 %%% 分の表示には関係ない．また同時にここで sort.label を計算している．
 %%% sort.label は文献の sort のために利用される author (editor) 名を保持する変
-%%% 数．yomi field がある場合には結局 sort.label の中身は使われない．
+%%% 数．sortname か yomi の field がある場合には結局 sort.label の中身は使われない．
 FUNCTION {calc.cyear}
 { type$ "book" =
   type$ "inbook" =
@@ -5195,7 +5228,7 @@ FUNCTION {calc.cyear}
 }
 
 FUNCTION {calc.sort.label.abb}
-{ yomi empty$
+{ sort.name empty$
     { author empty$
 { editor empty$
    { "" }
@@ -5205,7 +5238,7 @@ FUNCTION {calc.sort.label.abb}
 { author 's := }
       if$
     }
-    { yomi 's := }
+    { sort.name 's := }
   if$
   s sort.format.names.abb 't := 
   t sortify " " * year field.or.null convert.year * 'sort.label.abb :=
@@ -5498,7 +5531,7 @@ FUNCTION {presort.one}
   { month add.zero.to.number "000" =
      % 000 のときは /// (これは数字よりは前)
      { * month add.zero.to.number * "/// " * }
-     { * month add.zero.to.number * " " * }
+     { * month convert.month convert.month.kanji add.zero.to.number * " " * }
     if$
   }
  if$
@@ -5604,7 +5637,7 @@ FUNCTION {presort.two}
   { month add.zero.to.number "000" =
      % 000 のときは /// (これは数字よりは前)
      { * month add.zero.to.number * "/// " * }
-     { * month add.zero.to.number * " " * }
+     { * month convert.month convert.month.kanji add.zero.to.number * " " * }
     if$
   }
  if$
@@ -5688,7 +5721,7 @@ ITERATE {presort.one}
 
 % これは仮の並び順を決めるためのもので，最終的にはもう一度並べ替えをおこなう．
 % 二回並び替えをするのは bst.mixed.order で指定する "同じ年に同じ著者の英語、
-% 日本語文献の両方があり、かつ日本語文献の yomi に英語文献の著者と同じものが指
+% 日本語文献の両方があり、かつ日本語文献の yomi（sortname）に英語文献の著者と同じものが指
 % 定してあるときに、両者を混ぜて表示する"に対応するため．
 
 SORT
