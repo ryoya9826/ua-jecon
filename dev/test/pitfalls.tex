@@ -1,0 +1,31 @@
+% ua-jecon 回帰テスト用の文書。
+% 実際に使っている文書（uplatex と lualatex の両方、babel の russian）と同じ構成にしている。
+% run_tests.py --latex で、両方のエンジンでエラーなく組めるかを確かめる。
+\RequirePackage{iftex}
+\ifluatex
+	\documentclass[lualatex,ja=standard,japaram={units}]{bxjsarticle}
+	\ltjsetparameter{jacharrange={-2,-3}}
+\else
+	\RequirePackage{plautopatch}
+	\documentclass[uplatex,dvipdfmx,ja=standard,japaram={units}]{bxjsarticle}
+	\usepackage[ccv3,japanesevar]{pxcjkcat}
+\fi
+\usepackage{amsfonts}
+\usepackage{hyperref}
+\usepackage[russian,japanese]{babel}
+\usepackage{ua-jecon}
+
+\begin{document}
+
+\section*{\texttt{\textbackslash acite} の確認}
+
+% 著者違いでぶつかるラベル（#18）、アクセント付きの姓（#5）、和文（#9）、追記つき。
+衝突するラベル\acite{collide_author_a}と\acite{collide_author_b}，
+同じ著者の\acite{collide_same_a}と別の著者の\acite{collide_other_a}，
+UTF-8 の\acite{label_utf8_l_stroke}と \TeX{} 記法の\acite{label_tex_l_stroke}，
+和文の\acite{ja_article}，追記つきの\acite{basic_article}*{Thm.~1}．
+
+\cite{*}
+\bibliography{pitfalls,labels}
+
+\end{document}

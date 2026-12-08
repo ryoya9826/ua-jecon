@@ -1,0 +1,242 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  The latest ua-jecon is available at
+%  <https://ctan.org/pkg/ua-jecon>
+%  <https://github.com/ryoya9826/ua-jecon>
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Redefinition of \bibhang
+\ifx\undefined\bibhang
+\relax
+\else
+\setlength{\bibhang}{3.55em}
+\fi
+
+
+\makeatletter\@ifundefined{ifNAT@openbib}{\@latex@error{Package 'natbib' is not
+  loaded! Please load Package 'natbib' in your preamble.\MessageBreak
+  Additionally, if you use url field in your bib record entry, please also load
+  Package 'hyperref' or 'pxjahyper', 'url' package.}\@ehc}{}\relax\makeatother
+\begin{thebibliography}{xxx}
+
+\makeatletter\def\amsrefregist#1#2{\immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space
+  m@syu@ams@#1\string\endcsname{#2}}}
+
+\harvarditem[Ab\ss]{Ab\ss}{1975}{d5}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{d5}{Ab\ss{}75}}%
+\makebox[3.05em][r]{[Ab\ss{}75]}\hskip0.5em J.~Ab\ss (1975) ``T'',  \textit{J}.
+
+\harvarditem[Åstrup]{Åstrup}{1945}{a15}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a15}{Åst45}}%
+\makebox[3.05em][r]{[Åst45]}\hskip0.5em A.~Åstrup (1945) ``T'',  \textit{J}.
+
+\harvarditem[{\AA}strup]{{\AA}strup}{1963}{c3}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{c3}{{\AA}st63}}%
+\makebox[3.05em][r]{[{\AA}st63]}\hskip0.5em J.~{\AA}strup (1963) ``T'',
+  \textit{J}.
+
+\harvarditem[Çelikay]{Çelikay}{1935}{a5}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a5}{Çel35}}%
+\makebox[3.05em][r]{[Çel35]}\hskip0.5em A.~Çelikay (1935) ``T'',  \textit{J}.
+
+\harvarditem[Erdővári]{Erdővári}{1933}{a3}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a3}{Erd33}}%
+\makebox[3.05em][r]{[Erd33]}\hskip0.5em Pal Erdővári (1933) ``T'',
+  \textit{J}.
+
+\harvarditem[G\"o]{G\"o}{1974}{d4}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{d4}{G\"o74}}%
+\makebox[3.05em][r]{[G\"o74]}\hskip0.5em J.~G\"o (1974) ``T'',  \textit{J}.
+
+\harvarditem[Gödrik]{Gödrik}{1931}{a1}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a1}{Göd31}}%
+\makebox[3.05em][r]{[Göd31]}\hskip0.5em Kai Gödrik (1931) ``T'',  \textit{J}.
+
+\harvarditem[G{\"o}drik]{G{\"o}drik}{1939}{a9}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a9}{G{\"o}d39}}%
+\makebox[3.05em][r]{[G{\"o}d39]}\hskip0.5em Kai G{\"o}drik (1939) ``T'',
+  \textit{J}.
+
+\harvarditem[Lê]{Lê}{1943}{a13}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a13}{Lê43}}%
+\makebox[3.05em][r]{[Lê43]}\hskip0.5em A.~Lê (1943) ``T'',  \textit{J}.
+
+\harvarditem[Li{\'e}n]{Li{\'e}n}{1962}{c2}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{c2}{Li{\'e}62}}%
+\makebox[3.05em][r]{[Li{\'e}62]}\hskip0.5em J.~Li{\'e}n (1962) ``T'',
+  \textit{J}.
+
+\harvarditem[\L{}o\'sko]{\L{}o\'sko}{1957}{b7}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b7}{\L{}o\'s57}}%
+\makebox[3.05em][r]{[\L{}o\'s57]}\hskip0.5em J.~\L{}o\'sko (1957) ``T'',
+  \textit{J}.
+
+\harvarditem[Łośko]{Łośko}{1934}{a4}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a4}{Łoś34}}%
+\makebox[3.05em][r]{[Łoś34]}\hskip0.5em Jerzy Łośko (1934) ``T'',
+  \textit{J}.
+
+\harvarditem[Lu]{Lu}{1953}{b3}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b3}{Lu53}}%
+\makebox[3.05em][r]{[Lu53]}\hskip0.5em B.~Lu (1953) ``T'',  \textit{J}.
+
+\harvarditem[Mülbach]{Mülbach}{1932}{a2}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a2}{Mül32}}%
+\makebox[3.05em][r]{[Mül32]}\hskip0.5em Hans Mülbach (1932) ``T'',
+  \textit{J}.
+
+\harvarditem[Nuñora]{Nuñora}{1937}{a7}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a7}{Nuñ37}}%
+\makebox[3.05em][r]{[Nuñ37]}\hskip0.5em P.~Nuñora (1937) ``T'',  \textit{J}.
+
+\harvarditem[Økstad]{Økstad}{1936}{a6}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a6}{Øks36}}%
+\makebox[3.05em][r]{[Øks36]}\hskip0.5em Bernt Økstad (1936) ``T'',
+  \textit{J}.
+
+\harvarditem[O'Nolan]{O'Nolan}{1955}{b5}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b5}{O'N55}}%
+\makebox[3.05em][r]{[O'N55]}\hskip0.5em B.~O'Nolan (1955) ``T'',  \textit{J}.
+
+\harvarditem[\"Oz]{\"Oz}{1971}{d1}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{d1}{\"Oz71}}%
+\makebox[3.05em][r]{[\"Oz71]}\hskip0.5em J.~\"Oz (1971) ``T'',  \textit{J}.
+
+\harvarditem[{\"O}zkan and {\"U}nver]{{\"O}zkan and {\"U}nver}{1951}{b1}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b1}{{\"O}{\"U}51}}%
+\makebox[3.05em][r]{[{\"O}{\"U}51]}\hskip0.5em A.~{\"O}zkan and B.~{\"U}nver
+  (1951) ``T'',  \textit{J}.
+
+\harvarditem[Özkan et~al.]{Özkan, Ünver and Łośko}{1941}{a11}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a11}{ÖÜŁ41}}%
+\makebox[3.05em][r]{[ÖÜŁ41]}\hskip0.5em A.~Özkan, B.~Ünver, and J.~Łośko
+  (1941) ``T'',  \textit{J}.
+
+\harvarditem[\"{O}ztan]{\"{O}ztan}{1972}{d2}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{d2}{\"{O}zt72}}%
+\makebox[3.05em][r]{[\"{O}zt72]}\hskip0.5em J.~\"{O}ztan (1972) ``T'',
+  \textit{J}.
+
+\harvarditem[Šć]{Šć}{1964}{c4}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{c4}{Šć64}}%
+\makebox[3.05em][r]{[Šć64]}\hskip0.5em B.~Šć ed.  (1964)  \textit{T} : J.
+
+\harvarditem[Šćepan]{Šćepan}{1956}{b6}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b6}{Šće56}}%
+\makebox[3.05em][r]{[Šće56]}\hskip0.5em B.~Šćepan ed.  (1956)  \textit{T} :
+  J.
+
+\harvarditem[Schröm]{Schröm}{1938}{a8}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a8}{Sch38}}%
+\makebox[3.05em][r]{[Sch38]}\hskip0.5em Erwin Schröm (1938) ``T'',
+  \textit{J}.
+
+\harvarditem[Smit]{Smit}{1940}{a10}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a10}{Smi40}}%
+\makebox[3.05em][r]{[Smi40]}\hskip0.5em Jon Smit (1940) ``T'',  \textit{J}.
+
+\harvarditem[Smit]{Smit}{1946}{a16}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a16}{Smi46}}%
+\makebox[3.05em][r]{[Smi46]}\hskip0.5em Jon Smit (1946) ``T2'',  \textit{J}.
+
+\harvarditem[Smyrl]{Smyrl}{1948}{a18}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a18}{Smy48}}%
+\makebox[3.05em][r]{[Smy48]}\hskip0.5em Jon Smyrl (1948) ``T2'',  \textit{J}.
+
+\harvarditem[{\ss}ab{\'e}r]{{\ss}ab{\'e}r}{1961}{c1}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{c1}{{\ss}ab61}}%
+\makebox[3.05em][r]{[{\ss}ab61]}\hskip0.5em J.~{\ss}ab{\'e}r (1961) ``T'',
+  \textit{J}.
+
+\harvarditem[Stra\ss~mann]{Stra\ss~mann}{1973}{d3}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{d3}{Str73}}%
+\makebox[3.05em][r]{[Str73]}\hskip0.5em J.~Stra\ss~mann (1973) ``T'',
+  \textit{J}.
+
+\harvarditem[van~der Waal]{van~der Waal}{1952}{b2}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b2}{Waa52}}%
+\makebox[3.05em][r]{[Waa52]}\hskip0.5em B.~van~der Waal (1952) ``T'',
+  \textit{J}.
+
+\harvarditem[Weißner]{Weißner}{1942}{a12}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a12}{Wei42}}%
+\makebox[3.05em][r]{[Wei42]}\hskip0.5em A.~Weißner (1942) ``T'',  \textit{J}.
+
+\harvarditem[{Worldwide Fund}]{{Worldwide Fund}}{1954}{b4}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{b4}{Wor54}}%
+\makebox[3.05em][r]{[Wor54]}\hskip0.5em {Worldwide Fund} (1954) ``T'',
+  \textit{J}.
+
+\harvarditem[Żukowa]{Żukowa}{1947}{a17}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{a17}{Żuk47}}%
+\makebox[3.05em][r]{[Żuk47]}\hskip0.5em A.~Żukowa (1947) ``T'',  \textit{J}.
+
+\end{thebibliography}
+

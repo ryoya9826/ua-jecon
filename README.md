@@ -137,6 +137,8 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 \end{document}
 ```
 
+> Note: `note` フィールドの末尾には，文末のピリオドを付けないでください．`ua-jecon.bst` は `Math.` や `15 pp.` のような略語のピリオドと文末のピリオドを区別できないため，`note` の後ろに DOI や URL が続くと `Translated from the Russian., DOI:` のようになります（略語で終わる場合は `15 pp., DOI:` と正しく出ます）．文献の末尾のピリオドは自動で付きます．
+
 > Note: `.bib` ファイルの具体的な書き方（日本語著者名のフォーマットや特殊なフィールドの使い方など）に関する細かな要件は，ベースとなった[オリジナルの `jecon.bst` のドキュメント（`jecon-example.pdf` 等）](https://github.com/ShiroTakeda/jecon-bst)をご参照ください．
 
 詳細な仕様や出力例については，`ua-jecon-doc.tex`（およびコンパイル後の PDF）をご参照ください．
@@ -144,6 +146,18 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 本文では，`natbib` 標準の `\cite` に加え、`amsrefs`風の圧縮ラベル（例：`[And26]`）を出力する `\acite` が利用できます（`\acite{キー}*{Thm.~1}` で追記も可能）。圧縮ラベルは自動生成されて `.aux` に書き込まれるため、ユーザーが手動でラベル定義をする必要はありません。
 
 著者（または編者）が1人のときは姓の先頭3文字，複数のときは各人の姓の先頭1文字を並べ，発行年の下2桁を続けます。著者が4人以上のときは，先頭3人の頭文字に `+` を続けます。姓は文献リストの並べ替えと同じく `van der` などの von 部を除いた部分で，複数の語からなる姓も1つの姓として扱います（`van der Waerden` → `[Wae30]`，`Angeleri H\"ugel and Herbera and Trlifaj` → `[AHT05]`）。非 ASCII の文字で始まる語は von 部に含めないので，`Łoś Nowak` も波括弧で囲まずに書けます（`Herbera and Łoś Nowak` → `[HŁ11]`）。著者リストが `and others` で終わるときも `+` を続けます（`Smith and Doe and others` → `[SD+22]`，和文は `[山田他24]`）。アクセント付き文字は UTF-8 で直接書いても（`Łoś` → `[Łoś34]`），TeX 記法で書いても（`G{\"o}del` → `[Göd31]`）1文字として数えます。著者が違っても同じラベルになるときは，文献一覧の順に `a`, `b` を付けて区別します（`Bergman 1972` と `Bertin 1972` → `[Ber72a]`，`[Ber72b]`）。同じ著者・同じ年の文献もこのグループに含めて通しで振るので，`Smith 2001` が2件と `Smirnov 2001` が2件なら `[Smi01a]`〜`[Smi01d]` になります（`\cite` の `2001a` などとは文字が一致しないことがあります）。`label` フィールドで指定したラベルには付けません。
+
+---
+
+## 開発者向け：回帰テスト
+
+`dev/test/` に回帰テストがあります。`ua-jecon.bst` を変更したら，次のコマンドで出力が変わっていないことを確かめてください。詳しくは [`dev/README.md`](dev/README.md) をご参照ください．
+
+```bash
+python3 dev/test/run_tests.py
+```
+
+`dev/` は開発用のディレクトリで，CTAN のパッケージには含めません．
 
 ---
 
