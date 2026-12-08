@@ -137,6 +137,8 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 \end{document}
 ```
 
+> Note: `note` フィールドの末尾には，文末のピリオドを付けないでください．`ua-jecon.bst` は `Math.` や `15 pp.` のような略語のピリオドと文末のピリオドを区別できないため，`note` の後ろに DOI や URL が続くと `Translated from the Russian., DOI:` のようになります（略語で終わる場合は `15 pp., DOI:` と正しく出ます）．文献の末尾のピリオドは自動で付きます．
+
 > Note: `.bib` ファイルの具体的な書き方（日本語著者名のフォーマットや特殊なフィールドの使い方など）に関する細かな要件は，ベースとなった[オリジナルの `jecon.bst` のドキュメント（`jecon-example.pdf` 等）](https://github.com/ShiroTakeda/jecon-bst)をご参照ください．
 
 詳細な仕様や出力例については，`ua-jecon-doc.tex`（およびコンパイル後の PDF）をご参照ください．

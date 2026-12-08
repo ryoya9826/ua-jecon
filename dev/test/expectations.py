@@ -144,6 +144,21 @@ ENTRIES = {
         "title_math": {"has": ["``Algebraic $K$-theory of $p$-adic fictional rings''"]},
         "title_braces": {"has": ["Cohomological {C}ohen--{M}acaulayness in non-{N}oetherian rings"]},
         "many_authors": {"has": ["and Fay Moss (2019)"], "label": "HIJ+19"},
+
+        # ---- 15. 区切りの組み合わせ（#12、#17） ----
+        # bst は略語のピリオド（Co. や pp.）と文末のピリオドを区別できない。
+        # 後ろにフィールドが続けば、どちらの場合もピリオドの後ろにカンマを付ける。
+        "punct_publisher_edition": {"has": [": Imaginary Pub. Co., 2nd edition."], "not": ["Co. 2nd"]},
+        "punct_note_abbr_doi": {"has": ["Paper No.~1850008, 15 pp., DOI:"], "not": ["pp. DOI", "pp, DOI"]},
+        # 文末のピリオドで終わる note は「., DOI」になる。note の末尾に文末のピリオドを
+        # 付けない、という書き方の決まりで避ける（README 参照）。動きを固定するためのテスト。
+        "punct_note_sentence_doi": {"has": ["pp. 1--2, Translated from the Imaginary., DOI:"]},
+        "punct_note_sentence_url": {"has": ["Lecture notes., URL: \\url{https://example.org/talbot.pdf}."]},
+        "punct_title_period": {"has": ["``What is a fictional ring.'', \\textit{J. Test}."]},
+        "punct_title_question": {"has": ["``What is a fictional ring?'', \\textit{J. Test}."]},
+        "punct_booktitle_abbr": {"has": ["in \\textit{Proc. Fict. Conf.}, pp. 1--2 : Imaginary Pub. Inc."]},
+        "punct_address_publisher_doi": {"has": ["St. Louis, Mo. : Fict. Univ. Press, DOI:"]},
+        "punct_volume_note": {"has": ["Vol. 2, Erratum: ibid. 3 (2009)."]},
     },
 
     # 圧縮ラベルの文字の取り出し（#5、#9）
