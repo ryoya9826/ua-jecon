@@ -9,3 +9,6 @@
 *.synctex.gz
 out/
 .DS_Store
+# 回帰テストの基準の出力は管理する
+!dev/test/expected/*.bbl
+__pycache__/

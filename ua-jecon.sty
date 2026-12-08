@@ -36,10 +36,22 @@
 % ----------------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ua-jecon}[2026/12/01 v0.7.3 Wrapper package for ua-jecon.bst]
+\ProvidesPackage{ua-jecon}[2026/12/07 v0.8.0 Wrapper package for ua-jecon.bst]
 
 % 必須パッケージの読み込み
 \RequirePackage{natbib}
+
+% natbib の \harvarditem は短いラベルが空かを \if\relax#1\relax で判定する。
+% upLaTeX では UTF-8 の Å などが和文文字として読まれて判定を誤り、
+% 「ΩÅstrup」のような余計な行が出るので、\ifx で判定するように定義し直す。
+\renewcommand\harvarditem[4][]{%
+  \def\m@syu@hi@label{#1}%
+  \ifx\m@syu@hi@label\@empty
+    \bibitem[#2(#3)]{#4}%
+  \else
+    \bibitem[#1(#3)#2]{#4}%
+  \fi
+}
 
 % \acite{key} / \acite{key}*{note}
 % ua-jecon.bst が .aux に書き出した \m@syu@ams@<key> を参照して圧縮ラベルを出力する
