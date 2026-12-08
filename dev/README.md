@@ -41,7 +41,7 @@ python3 dev/test/run_tests.py --latex
 | ファイル | 内容 |
 |---|---|
 | `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（82件） |
-| `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（33件） |
+| `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（36件） |
 | `pitfalls.tex` | 実際に使っている文書と同じ構成のテスト用文書 |
 | `expectations.py` | エントリーごとに期待する出力 |
 | `run_tests.py` | テストを実行するスクリプト |
@@ -71,6 +71,7 @@ python3 dev/test/run_tests.py --bst /tmp/old.bst
 | 区分（`pitfalls.bib` の見出し） | Issue |
 |---|---|
 | アクセント付き文字のラベル | #5 |
+| 空白を含むアクセントの書き方（`{\c C}`、`labels.bib` の e1〜e3） | #26 |
 | 複合姓・von 部・others | #9 |
 | series・volume・number | #11 |
 | 略語のピリオドの後のカンマ | #12 |

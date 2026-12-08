@@ -48,6 +48,21 @@
 \amsrefregist{a5}{Çel35}}%
 \makebox[3.05em][r]{[Çel35]}\hskip0.5em A.~Çelikay (1935) ``T'',  \textit{J}.
 
+\harvarditem[{\c C}elvan]{{\c C}elvan}{1981}{e1}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{e1}{{\c C}el81}}%
+\makebox[3.05em][r]{[{\c C}el81]}\hskip0.5em J.~{\c C}elvan (1981) ``T'',
+  \textit{J}.
+
+\harvarditem[{\c C}elvan and {\v S}orvik]{{\c C}elvan and {\v
+  S}orvik}{1983}{e3}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{e3}{{\c C}{\v S}83}}%
+\makebox[3.05em][r]{[{\c C}{\v S}83]}\hskip0.5em J.~{\c C}elvan and K.~{\v
+  S}orvik (1983) ``T'',  \textit{J}.
+
 \harvarditem[Erdővári]{Erdővári}{1933}{a3}
 
 {\let\protect\noexpand\let~\relax
@@ -197,6 +212,13 @@
 {\let\protect\noexpand\let~\relax
 \amsrefregist{a18}{Smy48}}%
 \makebox[3.05em][r]{[Smy48]}\hskip0.5em Jon Smyrl (1948) ``T2'',  \textit{J}.
+
+\harvarditem[{\v S}orvik]{{\v S}orvik}{1982}{e2}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{e2}{{\v S}or82}}%
+\makebox[3.05em][r]{[{\v S}or82]}\hskip0.5em J.~{\v S}orvik (1982) ``T'',
+  \textit{J}.
 
 \harvarditem[{\ss}ab{\'e}r]{{\ss}ab{\'e}r}{1961}{c1}
 

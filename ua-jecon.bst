@@ -60,6 +60,8 @@
 %   (Bergman 1972 and Bertin 1972 -> Ber72a, Ber72b). The letters run through all entries
 %   with the same label, instead of extra.label (two by Smith and two by Smirnov in 2001
 %   -> Smi01a--Smi01d, not Smi01aa, Smi01ab, ...).
+%   Keep the whole group in amsrefs-like labels for accents written with a space, such as
+%   {\c C}etin -> {\c C}et (the label was cut to {\c and broke the document).
 % - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
 %   author's whole last name (without the von part) for amsrefs-like labels, so that a
 %   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
@@ -3633,10 +3635,12 @@ FUNCTION {amsrefs.pre.advance}
 
 % {\"o} のような特殊文字（"{\" で始まる波括弧グループ）を，対応する "}" まで
 % まとめて1文字として amsrefs.pre.out に追加する．
+% {\c C} のようにグループの中に空白があることもある．empty$ は空白だけの文字列も
+% 空とみなすので，終端の判定には "" = を使う．
 FUNCTION {amsrefs.pre.special}
 { #0 'amsrefs.pre.depth :=
   { amsrefs.pre.peek
-    amsrefs.pre.c empty$
+    amsrefs.pre.c "" =
       { #0 }
       { amsrefs.pre.c "{" =
           { amsrefs.pre.depth #1 + 'amsrefs.pre.depth := }
