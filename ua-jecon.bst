@@ -38,9 +38,28 @@
 %     format.lab.names.abb (keep the von part before "et al."),
 %     sort.format.names, sort.format.names.abb (ua.name),
 %     format.names, format.lab.names.full (keep the von part of Western names in lists
-%     with Japanese names), sortify (ua.fold)
+%     with Japanese names), sortify (ua.fold),
+%     format.number.series, period.comma.a.p, format.pages (pages.is.word),
+%     bst.btitle.post, output.year.after.author, convert.month (month.num.to.abbr),
+%     the order of note and url/doi in every entry type, ams.* (amsrefs label collisions)
+% - Taken from later versions of jecon.bst (6.3--6.6): sortname and langid fields,
+%     month in sort keys, one-letter Japanese given names, no space after \textit{,
+%     no pages for book entries
 %
 % [History of ua-jecon.bst]
+% - v0.8.0 (2026/12/07): Take fixes from jecon.bst 6.3--6.6: the sortname field (sorted before
+%   yomi), the langid field (before language; japanese, chinese and korean are Japanese-style
+%   entries), month in sort keys, one-letter Japanese given names under upbibtex, no space
+%   after \textit{, and no pages for book entries.
+%   Fix output: no comma after " in " for a book with series and number only; keep the comma
+%   after a field that ends with an abbreviation (Progr. Math., pp.); no p. or pp. for pages
+%   that start with a word (Art. 18); bst.btitle.post is "}" (was "}~"); a space between the
+%   author and the title when year is empty; numeric months (10 -> October) and jun -> June;
+%   note before url/doi.
+%   Add a, b, ... to amsrefs-like labels that collide between different authors
+%   (Bergman 1972 and Bertin 1972 -> Ber72a, Ber72b). The letters run through all entries
+%   with the same label, instead of extra.label (two by Smith and two by Smirnov in 2001
+%   -> Smi01a--Smi01d, not Smi01aa, Smi01ab, ...).
 % - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
 %   author's whole last name (without the von part) for amsrefs-like labels, so that a
 %   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
@@ -114,7 +133,7 @@
 
 % version 指定
 FUNCTION {jecon.version} { "6.2.1" }
-FUNCTION {ua-jecon.version} { "0.7.3" }
+FUNCTION {ua-jecon.version} { "0.8.0" }
 
 % Debug mode．0 以外を指定すると様々な情報を表示させることが可能．
 FUNCTION {jecon.debug}
@@ -151,11 +170,12 @@ ENTRY
   % た値を持つ変数のこと．
 
   %% これは entry 別の整数型変数 (整数型エントリ変数)
-  { is.kanji.entry is.kanji.entry.two order.cited is.kanji.entry.author }
+  { is.kanji.entry is.kanji.entry.two order.cited is.kanji.entry.author
+    ams.explicit ams.pos }
 
   %% これは entry 別の文字列型変数 (文字列型エントリ変数)
   { cyear flabel alabel extra.label sort.label sort.label.abb
-    extra.label.bysame sort.name }
+    extra.label.bysame sort.name ams.base ams.suffix ams.order }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -647,7 +667,7 @@ FUNCTION {bst.btitle.pre}
 % booktitle の後に付ける文字列 (英語文献用)
 %
 FUNCTION {bst.btitle.post}
-{ "}~" }	   % (default)
+{ "}" }	   % (default)
 
 % booktitle の前に付ける文字列 (日本語文献用)
 %
@@ -1500,9 +1520,9 @@ INTEGERS { comma.period.a.p comma.period.b.p }
 STRINGS { pc }
 FUNCTION {period.comma.a.p}
 { 'pc :=
-  pc #-1 #1 substring$ "." = 
-  pc #-1 #1 substring$ "," = or
-  pc #-1 #2 substring$ ". " = or
+  % 単独の "." と ". " は見ない。略語のピリオド (Math. など) の後のカンマを
+  % 残すため。
+  pc #-1 #1 substring$ "," =
   pc #-1 #2 substring$ ", " = or
   pc #-1 #2 substring$ ".'" = or
   pc #-1 #2 substring$ ",'" = or
@@ -2626,6 +2646,20 @@ FUNCTION {format.year}
   if$
 }
 
+%%% 著者名の直後に year を出力する (bst.year.position が #0 のとき)。
+% 英語文献で year が空のときは、スタックに残っている直前のフィールド (著者名)
+% の後ろに空白を足し、著者名と題名がくっつかないようにする。
+FUNCTION {output.year.after.author}
+{ year empty$
+  is.kanji.entry not and
+  output.state before.all = not and
+    { format.year pop$
+      "empty year in " cite$ * warning$
+      " " * }
+    { format.year "year" output.check.nocomma }
+  if$
+}
+
 %%% book の page の処理
 FUNCTION {format.book.pages}
 { pages empty$
@@ -2710,7 +2744,8 @@ FUNCTION {format.number.series}
 	    { is.kanji.entry
 		{ bst.series.pre.jp series convert.num * bst.series.post.jp *
 		  bst.number.pre.jp * number convert.num * bst.number.post.jp * }
-		{ bst.in bst.series.pre * series * bst.series.post *
+		{ % bst.in の直後には bst.series.pre（", "）を付けない
+		  bst.in series * bst.series.post *
 		  bst.number.pre * number * bst.number.post * }
 	      if$
 	    }
@@ -2802,9 +2837,65 @@ FUNCTION {convert.edition}
 }
 
 % jan -> January というような変換
+%%% 数字の month (1--12, 01--09) を jan--dec に直す。結果は tt に入る。
+FUNCTION {month.num.to.abbr}
+{
+  tt "1" = tt "01" = or
+    { "jan" 'tt := }
+    'skip$
+  if$
+  tt "2" = tt "02" = or
+    { "feb" 'tt := }
+    'skip$
+  if$
+  tt "3" = tt "03" = or
+    { "mar" 'tt := }
+    'skip$
+  if$
+  tt "4" = tt "04" = or
+    { "apr" 'tt := }
+    'skip$
+  if$
+  tt "5" = tt "05" = or
+    { "may" 'tt := }
+    'skip$
+  if$
+  tt "6" = tt "06" = or
+    { "jun" 'tt := }
+    'skip$
+  if$
+  tt "7" = tt "07" = or
+    { "jul" 'tt := }
+    'skip$
+  if$
+  tt "8" = tt "08" = or
+    { "aug" 'tt := }
+    'skip$
+  if$
+  tt "9" = tt "09" = or
+    { "sep" 'tt := }
+    'skip$
+  if$
+  tt "10" =
+    { "oct" 'tt := }
+    'skip$
+  if$
+  tt "11" =
+    { "nov" 'tt := }
+    'skip$
+  if$
+  tt "12" =
+    { "dec" 'tt := }
+    'skip$
+  if$
+}
+
 FUNCTION {convert.month}
 { 't :=
-  t "l" change.case$ 'tt := 
+  t "l" change.case$ 'tt :=
+  % 数字の month も月名に直す
+  month.num.to.abbr
+
   tt "jan" =
     { "January" }
     { tt "feb" =
@@ -2816,7 +2907,7 @@ FUNCTION {convert.month}
 		{ tt "may" =
 		    { "May" }
 		    { tt "jun" =
-			{ "Jun" }
+			{ "June" }
 			{ tt "jul" =
 			    { "July" }
 			    { tt "aug" =
@@ -2969,10 +3060,47 @@ FUNCTION { multi.page.check }
   multiresult
 }
 
+%%% pages が「Art. 18」「Paper No. 24」のような語で始まるかを判断する。
+% 先頭が大文字で、2文字目が小文字なら語とみなす。S1--S20 のような
+% 記号付きのページや xi--xx のようなローマ数字は、ページ番号として扱う。
+STRINGS { pw.one pw.two }
+INTEGERS { pw.result }
+
+% c が lo 以上 hi 以下の ASCII 文字なら #1 を返す。使い方: c lo hi char.in.range
+STRINGS { cr.c cr.lo cr.hi }
+FUNCTION {char.in.range}
+{ 'cr.hi := 'cr.lo := 'cr.c :=
+  cr.c chr.to.int$ cr.lo chr.to.int$ < not
+  cr.c chr.to.int$ cr.hi chr.to.int$ > not and
+}
+
+FUNCTION {pages.is.word}
+{ #0 'pw.result :=
+  is.kanji.entry not
+  pages text.length$ #1 > and
+    { pages #1 #1 substring$ 'pw.one :=
+      pages #2 #1 substring$ 'pw.two :=
+      pw.one "A" "Z" char.in.range
+	{ pw.two "a" "z" char.in.range
+	    { #1 'pw.result := }
+	    'skip$
+	  if$
+	}
+	'skip$
+      if$
+    }
+    'skip$
+  if$
+  pw.result
+}
+
 %%% pages の整形。
 FUNCTION {format.pages}
 { pages empty$
     { "" }
+    { pages.is.word
+    % 語で始まる pages には p. や pp. を付けない。
+    { ", " pages * }
     { is.kanji.entry
 	{ pages multi.page.check
 	  { bst.page.pre.jp pages n.dashify convert.num.pages * bst.page.post.jp * }
@@ -2985,6 +3113,8 @@ FUNCTION {format.pages}
 	 if$
 	}
        if$
+    }
+    if$
    }
  if$
 }
@@ -3791,7 +3921,8 @@ FUNCTION {amsrefs.edit}
     { author amsrefs.names }
   if$
 label empty$
-  { year field.or.null #-1 #2 substring$ * extra.label * 'amsrefs.edited := }
+  { % extra.label は使わず、ams.* で付けた接尾辞だけを付ける
+    year field.or.null #-1 #2 substring$ * ams.suffix * 'amsrefs.edited := }
   { pop$ label 'amsrefs.edited := }
 if$
 }
@@ -3891,7 +4022,7 @@ FUNCTION {article}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -3908,8 +4039,8 @@ FUNCTION {article}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -3926,7 +4057,7 @@ FUNCTION {book}
     }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.book "title" output.check.nocomma
@@ -3944,8 +4075,8 @@ FUNCTION {book}
     'skip$
   if$
   
-  format.url.doi output.nocomma
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   format.hoyakusho output.nocomma
@@ -3962,9 +4093,8 @@ FUNCTION {booklet}
   format.howpublished output.nocomma
   format.address output.nocomma
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -3981,7 +4111,7 @@ FUNCTION {inbook}
     }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.book "title" output.check.nocomma
@@ -3997,9 +4127,8 @@ FUNCTION {inbook}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4011,7 +4140,7 @@ FUNCTION {incollection}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4027,9 +4156,8 @@ FUNCTION {incollection}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4041,7 +4169,7 @@ FUNCTION {inproceedings}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4057,9 +4185,8 @@ FUNCTION {inproceedings}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4085,7 +4212,7 @@ FUNCTION {manual}
     { format.authors output.nonnull.nocomma }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.book "title" output.check.nocomma
@@ -4106,9 +4233,8 @@ FUNCTION {manual}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4120,7 +4246,7 @@ FUNCTION {mastersthesis}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4133,9 +4259,8 @@ FUNCTION {mastersthesis}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4147,7 +4272,7 @@ FUNCTION {misc}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.misc.title output.nocomma
@@ -4160,9 +4285,8 @@ FUNCTION {misc}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4175,7 +4299,7 @@ FUNCTION {online}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.misc.title output.nocomma
@@ -4188,9 +4312,8 @@ FUNCTION {online}
     { format.month output.nocomma }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4203,7 +4326,7 @@ FUNCTION {phdthesis}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4220,9 +4343,8 @@ FUNCTION {phdthesis}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4237,7 +4359,7 @@ FUNCTION {proceedings}
     { format.editors output.nonnull.nocomma }
   if$
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.btitle remove.pre.comma.period "title" output.check.nocomma
@@ -4250,9 +4372,8 @@ FUNCTION {proceedings}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4264,7 +4385,7 @@ FUNCTION {techreport}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4278,9 +4399,8 @@ FUNCTION {techreport}
     'skip$
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -4292,7 +4412,7 @@ FUNCTION {unpublished}
 { output.bibitem
   format.authors "author" output.check.nocomma
   bst.year.position #0 =
-    { format.year "year" output.check.nocomma }
+    { output.year.after.author }
     'skip$
   if$
   format.title "title" output.check.nocomma
@@ -4306,9 +4426,8 @@ FUNCTION {unpublished}
     }
   if$
 
-  format.url.doi output.nocomma
-
   format.note output.nocomma
+  format.url.doi output.nocomma
   format.arxiv output.nocomma
   
   fin.entry
@@ -5832,6 +5951,119 @@ FUNCTION {forward.pass.two}
 }
 
 ITERATE {forward.pass.two}
+
+%%% amsrefs 式ラベルの衝突を解消する。
+%
+% 著者が違っても、姓の先頭3文字と年が同じなら同じラベルになる
+% (Bergman 1972 と Bertin 1972 がどちらも Ber72)。extra.label は著者と年が
+% 同じときにしか付かないので、圧縮ラベルでは extra.label を使わず、
+% 接尾辞なしのラベルが同じグループ全体に、文献一覧の順に a, b, ... を付ける
+% (Ber72a, Ber72b。Smith 2001 が2件と Smirnov 2001 が2件なら Smi01a--Smi01d)。
+% label フィールドで指定したラベルには付けない。
+%
+% 手順:
+%   1. 最終の並び順の通し番号 ams.order と、自動ラベル ams.base を求める。
+%   2. sort.key$ を「ams.base + 通し番号」にして並べ替え、同じラベルを隣り合わせる。
+%   3. 前向きの走査で接尾辞を仮に付け、後ろ向きの走査で単独のものから外す。
+%   4. sort.key$ を通し番号に戻して並べ替え、元の並び順に戻す。
+INTEGERS { ams.seq ams.count ams.prev.explicit }
+STRINGS { ams.prev ams.next }
+
+FUNCTION {ams.init}
+{ #0 'ams.seq := }
+
+EXECUTE {ams.init}
+
+FUNCTION {ams.calc.base}
+{ ams.seq #1 + 'ams.seq :=
+  "000000" ams.seq int.to.str$ * #-1 #6 substring$ 'ams.order :=
+  "" 'ams.suffix :=
+  bst.amsrefs #0 =
+    { "" 'ams.base :=
+      #0 'ams.explicit :=
+    }
+    { label empty$
+	{ amsrefs.edit
+	  amsrefs.edited 'ams.base :=
+	  #0 'ams.explicit :=
+	}
+	{ label 'ams.base :=
+	  #1 'ams.explicit :=
+	}
+      if$
+    }
+  if$
+  ams.base " " * ams.order * 'sort.key$ :=
+}
+
+ITERATE {ams.calc.base}
+
+SORT
+
+FUNCTION {ams.reset}
+{ "" 'ams.prev :=
+  #0 'ams.count :=
+  #0 'ams.prev.explicit :=
+}
+
+EXECUTE {ams.reset}
+
+%%% グループの中での位置 ams.pos (1 から) を求める。
+FUNCTION {ams.forward.pos}
+{ ams.base ams.prev =
+    { ams.count #1 + 'ams.count := }
+    { #1 'ams.count := }
+  if$
+  ams.count 'ams.pos :=
+  ams.base 'ams.prev :=
+}
+
+%%% 自動ラベルのエントリーに、グループの中の順に a, b, ... を仮に付ける。
+% ams.prev.explicit は、グループの中に label フィールドで指定したものが既にあるか。
+FUNCTION {ams.forward.pass}
+{ ams.pos #1 =
+    { #0 'ams.count :=
+      #0 'ams.prev.explicit :=
+    }
+    'skip$
+  if$
+  ams.explicit
+    { ams.prev.explicit
+	{ "amsrefs label " ams.base * " is given by the label field more than once, in "
+	  * cite$ * warning$ }
+	'skip$
+      if$
+      #1 'ams.prev.explicit :=
+    }
+    { ams.count #1 + 'ams.count :=
+      ams.count #1 - "a" chr.to.int$ + int.to.chr$ 'ams.suffix :=
+    }
+  if$
+}
+
+FUNCTION {ams.reverse.reset}
+{ "" 'ams.next := }
+
+FUNCTION {ams.reverse.pass}
+{ ams.pos #1 =
+  ams.base ams.next = not and
+    { "" 'ams.suffix := }
+    'skip$
+  if$
+  ams.base 'ams.next :=
+}
+
+FUNCTION {ams.restore.order}
+{ ams.order 'sort.key$ := }
+
+ITERATE {ams.forward.pos}
+EXECUTE {ams.reset}
+ITERATE {ams.forward.pass}
+EXECUTE {ams.reverse.reset}
+REVERSE {ams.reverse.pass}
+ITERATE {ams.restore.order}
+
+SORT
 
 FUNCTION{punctuation}
 {
