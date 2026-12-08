@@ -41,7 +41,8 @@
 %     with Japanese names), sortify (ua.fold),
 %     format.number.series, period.comma.a.p, format.pages (pages.is.word),
 %     bst.btitle.post, output.year.after.author, convert.month (month.num.to.abbr),
-%     the order of note and url/doi in every entry type, ams.* (amsrefs label collisions)
+%     the order of note and url/doi in every entry type, ams.* (amsrefs label collisions),
+%     forward.pass (int.to.alpha: letters after z)
 % - Taken from later versions of jecon.bst (6.3--6.6): sortname and langid fields,
 %     month in sort keys, one-letter Japanese given names, no space after \textit{,
 %     no pages for book entries
@@ -62,6 +63,9 @@
 %   -> Smi01a--Smi01d, not Smi01aa, Smi01ab, ...).
 %   Keep the whole group in amsrefs-like labels for accents written with a space, such as
 %   {\c C}etin -> {\c C}et (the label was cut to {\c and broke the document).
+%   After z, the letters go on as aa, ab, ..., both in amsrefs-like labels and after the
+%   year (the 27th letter was "{" and broke the document). Warn when a label given by the
+%   label field equals another label.
 % - v0.7.3 (2026/12/01): For entries with several authors, take the first character of each
 %   author's whole last name (without the von part) for amsrefs-like labels, so that a
 %   last name of several words counts as one name (Angeleri H\"ugel, Herbera, Trlifaj -> AHT,
@@ -1375,6 +1379,32 @@ INTEGERS { multiresult }
 INTEGERS { index }
 INTEGERS { len }
 INTEGERS { last.extra.num }
+
+%%% 1 以上の整数 n を a, ..., z, aa, ..., az, ba, ..., zz の文字列に直す。
+% 年やラベルに付ける接尾辞に使う。BibTeX には割り算がないので、26 を引いて
+% 繰り上がりを数える。702 (zz) を超えたら警告を出して "" を返す
+% (int.to.chr$ で { や | のような文字になり、文書が組めなくなるのを防ぐ)。
+INTEGERS { ia.n ia.hi }
+FUNCTION {int.to.alpha}
+{ 'ia.n :=
+  ia.n #702 >
+    { "too many entries with the same label, no letter added to " cite$ * warning$
+      ""
+    }
+    { #0 'ia.hi :=
+      { ia.n #26 > }
+	{ ia.n #26 - 'ia.n :=
+	  ia.hi #1 + 'ia.hi :=
+	}
+      while$
+      ia.hi #0 =
+	{ "" }
+	{ ia.hi #1 - "a" chr.to.int$ + int.to.chr$ }
+      if$
+      ia.n #1 - "a" chr.to.int$ + int.to.chr$ *
+    }
+  if$
+}
 INTEGERS { output.state before.all mid.sentence after.sentence after.block int }
 INTEGERS { last.period.comma }
 INTEGERS { len1.jecon len2.jecon i.jecon }
@@ -5853,9 +5883,10 @@ SORT
 FUNCTION {forward.pass}
 { last.sort.label sort.label.abb =
     { last.extra.num #1 + 'last.extra.num :=
-      last.extra.num int.to.chr$ 'extra.label :=
+      % 2 件目から b, c, ... (1 件目の a は reverse.pass で付ける)。z の次は aa
+      last.extra.num int.to.alpha 'extra.label :=
     }
-    { "a" chr.to.int$ 'last.extra.num :=
+    { #1 'last.extra.num :=
      "" 'extra.label :=
       sort.label.abb 'last.sort.label :=
     }
@@ -5964,14 +5995,18 @@ ITERATE {forward.pass.two}
 % 接尾辞なしのラベルが同じグループ全体に、文献一覧の順に a, b, ... を付ける
 % (Ber72a, Ber72b。Smith 2001 が2件と Smirnov 2001 が2件なら Smi01a--Smi01d)。
 % label フィールドで指定したラベルには付けない。
+% z の次は aa, ab, ..., az, ba, ... と2文字に進める (natbib の extra.label と同じ並び)。
+% 最終的なラベルが重なったとき (label フィールドの指定どうし、または指定と自動の
+% ラベル) は警告を出す。bst.amsrefs が #0 のときは接尾辞を計算しない。
 %
 % 手順:
 %   1. 最終の並び順の通し番号 ams.order と、自動ラベル ams.base を求める。
 %   2. sort.key$ を「ams.base + 通し番号」にして並べ替え、同じラベルを隣り合わせる。
 %   3. 前向きの走査で接尾辞を仮に付け、後ろ向きの走査で単独のものから外す。
-%   4. sort.key$ を通し番号に戻して並べ替え、元の並び順に戻す。
-INTEGERS { ams.seq ams.count ams.prev.explicit }
-STRINGS { ams.prev ams.next }
+%   4. sort.key$ を「最終ラベル + 通し番号」にして並べ替え、重なりを警告する。
+%   5. sort.key$ を通し番号に戻して並べ替え、元の並び順に戻す。
+INTEGERS { ams.seq ams.count }
+STRINGS { ams.prev ams.next ams.cur }
 
 FUNCTION {ams.init}
 { #0 'ams.seq := }
@@ -6007,7 +6042,6 @@ SORT
 FUNCTION {ams.reset}
 { "" 'ams.prev :=
   #0 'ams.count :=
-  #0 'ams.prev.explicit :=
 }
 
 EXECUTE {ams.reset}
@@ -6022,26 +6056,22 @@ FUNCTION {ams.forward.pos}
   ams.base 'ams.prev :=
 }
 
+%%% グループの中で次の接尾辞を ams.suffix に入れる (z の次は aa。int.to.alpha 参照)。
+FUNCTION {ams.next.suffix}
+{ ams.count #1 + 'ams.count :=
+  ams.count int.to.alpha 'ams.suffix :=
+}
+
 %%% 自動ラベルのエントリーに、グループの中の順に a, b, ... を仮に付ける。
-% ams.prev.explicit は、グループの中に label フィールドで指定したものが既にあるか。
 FUNCTION {ams.forward.pass}
 { ams.pos #1 =
-    { #0 'ams.count :=
-      #0 'ams.prev.explicit :=
-    }
+    { #0 'ams.count := }
     'skip$
   if$
-  ams.explicit
-    { ams.prev.explicit
-	{ "amsrefs label " ams.base * " is given by the label field more than once, in "
-	  * cite$ * warning$ }
-	'skip$
-      if$
-      #1 'ams.prev.explicit :=
-    }
-    { ams.count #1 + 'ams.count :=
-      ams.count #1 - "a" chr.to.int$ + int.to.chr$ 'ams.suffix :=
-    }
+  bst.amsrefs #0 =
+  ams.explicit or
+    'skip$
+    { ams.next.suffix }
   if$
 }
 
@@ -6057,6 +6087,32 @@ FUNCTION {ams.reverse.pass}
   ams.base 'ams.next :=
 }
 
+%%% 最終的な圧縮ラベル (label フィールドの指定か、自動ラベル + 接尾辞)。
+FUNCTION {ams.final.label}
+{ ams.explicit
+    { ams.base }
+    { ams.base ams.suffix * }
+  if$
+}
+
+FUNCTION {ams.dup.key}
+{ ams.final.label " " * ams.order * 'sort.key$ := }
+
+%%% 隣り合うエントリーと最終ラベルが同じなら警告する。
+FUNCTION {ams.dup.check}
+{ bst.amsrefs #0 =
+    'skip$
+    { ams.final.label 'ams.cur :=
+      ams.cur "" = not
+      ams.cur ams.prev = and
+	{ "amsrefs label " ams.cur * " is used more than once, in " * cite$ * warning$ }
+	'skip$
+      if$
+      ams.cur 'ams.prev :=
+    }
+  if$
+}
+
 FUNCTION {ams.restore.order}
 { ams.order 'sort.key$ := }
 
@@ -6065,6 +6121,10 @@ EXECUTE {ams.reset}
 ITERATE {ams.forward.pass}
 EXECUTE {ams.reverse.reset}
 REVERSE {ams.reverse.pass}
+ITERATE {ams.dup.key}
+SORT
+EXECUTE {ams.reset}
+ITERATE {ams.dup.check}
 ITERATE {ams.restore.order}
 
 SORT

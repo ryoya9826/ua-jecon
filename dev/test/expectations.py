@@ -180,4 +180,27 @@ ENTRIES = {
         "e1": {"label": "{\\c C}el81"}, "e2": {"label": "{\\v S}or82"},
         "e3": {"label": "{\\c C}{\\v S}83"},
     },
+    # #30: 接尾辞が z を超えたら aa, ab と2文字に進む（圧縮ラベルと年の両方）。label の指定と自動ラベルの重なり
+    "collisions": {
+        "many_01": {"label": "Wan20a"}, "many_02": {"label": "Wan20b"}, "many_03": {"label": "Wan20c"}, "many_04": {"label": "Wan20d"},
+        "many_05": {"label": "Wan20e"}, "many_06": {"label": "Wan20f"}, "many_07": {"label": "Wan20g"}, "many_08": {"label": "Wan20h"},
+        "many_09": {"label": "Wan20i"}, "many_10": {"label": "Wan20j"}, "many_11": {"label": "Wan20k"}, "many_12": {"label": "Wan20l"},
+        "many_13": {"label": "Wan20m"}, "many_14": {"label": "Wan20n"}, "many_15": {"label": "Wan20o"}, "many_16": {"label": "Wan20p"},
+        "many_17": {"label": "Wan20q"}, "many_18": {"label": "Wan20r"}, "many_19": {"label": "Wan20s"}, "many_20": {"label": "Wan20t"},
+        "many_21": {"label": "Wan20u"}, "many_22": {"label": "Wan20v"}, "many_23": {"label": "Wan20w"}, "many_24": {"label": "Wan20x"},
+        "many_25": {"label": "Wan20y"}, "many_26": {"label": "Wan20z", "has": ["{Wangsted}{2020z}"]}, "many_27": {"label": "Wan20aa", "has": ["{Wangsted}{2020aa}"]}, "many_28": {"label": "Wan20ab", "has": ["{Wangsted}{2020ab}"]},
+        "dup_explicit": {"label": "Ber72a"},
+        "dup_auto_a": {"label": "Ber72a"},
+        "dup_auto_b": {"label": "Ber72b"},
+    },
+}
+
+# 意図して重ねている圧縮ラベル（重複のチェックから外す）
+DUP_ALLOWED = {
+    "collisions": ["Ber72a"],   # #30 label の指定と自動ラベルが重なる。警告で知らせる
+}
+
+# .blg に出るべき文字列（警告など）
+BLG_HAS = {
+    "collisions": ["Warning--amsrefs label Ber72a is used more than once"],
 }
