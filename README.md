@@ -15,6 +15,7 @@ An extended BibTeX style for economics (`ua-jecon.bst`) and its wrapper package 
 that handles both Japanese and English references. It adds:
 
 - new fields `arxiv`, `etranslator` and `label`;
+- the field `mrnumber` (MathSciNet MR number, as in the AMS styles), printed as a link;
 - the fields `sortname` and `langid` (shared with biblatex) and other fixes
   taken from later versions of `jecon.bst` (up to v6.6);
 - automatic `a`, `b`, ... suffixes for entries with the same author(s) and year;
@@ -93,6 +94,7 @@ Shiro Takeda does not provide support for `ua-jecon`; please report issues to
    - `arxiv`：arXiv のプレプリントの情報．
    - `etranslator`：翻訳者の情報（英語・日本語など，複数の言語に対応するとき）．
    - `label`：ユーザーが決める引用ラベル．
+   - `mrnumber`：MathSciNet の MR 番号．AMS の文献スタイルと同じフィールド名です．`MR1251956` のように，MathSciNet へのリンクを付けて出します．`1251956 (95h:13020)` のような古い形式でも，最初の番号だけを使います．`bst.show.mrnumber` を `#0` にすると出しません．
    - `sortname`：並べ替えに使う読み．`yomi` より優先します（`jecon.bst` 6.4 から取り込み）．
    - `langid`：文献の言語．`language` より優先します．`japanese`・`chinese`・`korean` を日本語などの文献と判定します（`jecon.bst` 6.3 から取り込み）．
 3. 同じ著者・同じ年の文献への接尾辞
@@ -209,6 +211,10 @@ python3 dev/test/run_tests.py
 ---
 
 ## 変更履歴
+
+### 未リリース
+
+- `mrnumber` フィールドを追加し，MathSciNet の MR 番号をリンク付きで出力（DOI・arXiv の後ろ）
 
 ### Version 0.8.0（2026-12-07）
 
