@@ -49,10 +49,9 @@
 %     no pages for book entries
 %
 % [History of ua-jecon.bst]
-% - Unreleased: Add the mrnumber field (MathSciNet MR number), printed after the DOI and
-%   arXiv with a link to the MathSciNet article page (mathscinet/article?mr=). Only the
-%   first number is used for the old format "1251956 (95h:13020)". Set bst.show.mrnumber
-%   to #0 to hide it.
+% - Unreleased: Add the mrnumber field (MathSciNet MR number), printed with a link to
+%   MathSciNet after the DOI and arXiv. Only the first number is used for the old format
+%   "1251956 (95h:13020)". Set bst.show.mrnumber to #0 to hide it.
 %   Ignore apostrophes written in UTF-8 (’ ‘ ʼ) in sort keys, as with the ASCII ', so that
 %   O’Neill sorts with O'Neill, not after Ozawa (as in jecon.bst, PR #25 upstream).
 % - v0.8.0 (2026/12/07): Take fixes from jecon.bst 6.3--6.6: the sortname field (sorted before
@@ -1243,7 +1242,7 @@ FUNCTION {bst.show.mrnumber}
 
 % MR 番号の前に付ける文字列（英語文献用）．mr.id に番号だけが入る．
 FUNCTION {bst.mrnumber.pre}
-{ ", MR\href{https://mathscinet.ams.org/mathscinet/article?mr=" mr.id * "}{" * } % (default)
+{ ", MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=" mr.id * "}{" * } % (default)
 
 % MR 番号の後に付ける文字列（英語文献用）
 FUNCTION {bst.mrnumber.post}
@@ -1251,7 +1250,7 @@ FUNCTION {bst.mrnumber.post}
 
 % MR 番号の前に付ける文字列（日本語文献用）
 FUNCTION {bst.mrnumber.pre.jp}
-{ "，MR\href{https://mathscinet.ams.org/mathscinet/article?mr=" mr.id * "}{" * } % (default)
+{ "，MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=" mr.id * "}{" * } % (default)
 
 % MR 番号の後に付ける文字列（日本語文献用）
 FUNCTION {bst.mrnumber.post.jp}
