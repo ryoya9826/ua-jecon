@@ -35,6 +35,11 @@ ORDER = {
         "month_string_jun",
         "month_numeric",
     ],
+    "labels": [
+        "f2",                      # O’Nesti（UTF-8 の右引用符）は ’ を除いて onesti として並ぶ（#32）
+        "f1",                      # O'Nevin（ASCII）
+        "f3",                      # Ozwald より前
+    ],
 }
 
 ENTRIES = {
@@ -184,6 +189,8 @@ ENTRIES = {
         # #26: {\c C} のように空白を含むアクセントの書き方
         "e1": {"label": "{\\c C}el81"}, "e2": {"label": "{\\v S}or82"},
         "e3": {"label": "{\\c C}{\\v S}83"},
+        # #32: UTF-8 の右引用符。ラベルは ’ のまま（O'N と揃えない）
+        "f1": {"label": "O'N91"}, "f2": {"label": "O’N92"}, "f3": {"label": "Ozw93"},
     },
     # #30: 接尾辞が z を超えたら aa, ab と2文字に進む（圧縮ラベルと年の両方）。label の指定と自動ラベルの重なり
     "collisions": {

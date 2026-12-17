@@ -41,7 +41,7 @@ python3 dev/test/run_tests.py --latex
 | ファイル | 内容 |
 |---|---|
 | `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（86件） |
-| `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（36件） |
+| `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（39件） |
 | `collisions.bib` | 接尾辞が `z` を超えるときと、ラベルが重なるときの警告を確かめる bib（31件） |
 | `pitfalls.tex` | 実際に使っている文書と同じ構成のテスト用文書 |
 | `expectations.py` | エントリーごとに期待する出力 |
@@ -74,6 +74,7 @@ python3 dev/test/run_tests.py --bst /tmp/old.bst
 | アクセント付き文字のラベル | #5 |
 | 空白を含むアクセントの書き方（`{\c C}`、`labels.bib` の e1〜e3） | #26 |
 | 接尾辞が `z` を超える・ラベルの重なりの警告（`collisions.bib`） | #30 |
+| UTF-8 の右引用符で書いたアポストロフィの並び順（`labels.bib` の f1〜f3） | #32 |
 | MR 番号（`mrnumber`） | #33 |
 | 複合姓・von 部・others | #9 |
 | series・volume・number | #11 |

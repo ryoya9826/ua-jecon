@@ -52,6 +52,8 @@
 % - Unreleased: Add the mrnumber field (MathSciNet MR number), printed with a link to
 %   MathSciNet after the DOI and arXiv. Only the first number is used for the old format
 %   "1251956 (95h:13020)". Set bst.show.mrnumber to #0 to hide it.
+%   Ignore apostrophes written in UTF-8 (’ ‘ ʼ) in sort keys, as with the ASCII ', so that
+%   O’Neill sorts with O'Neill, not after Ozawa (as in jecon.bst, PR #25 upstream).
 % - v0.8.0 (2026/12/07): Take fixes from jecon.bst 6.3--6.6: the sortname field (sorted before
 %   yomi), the langid field (before language; japanese, chinese and korean are Japanese-style
 %   entries), month in sort keys, one-letter Japanese given names under upbibtex, no space
@@ -3877,13 +3879,15 @@ INTEGERS { ua.n.k ua.n.i ua.n.len ua.n.depth }
 STRINGS { ua.n.s ua.n.von ua.n.tok ua.n.pre ua.n.post ua.n.c ua.n.rest ua.n.new }
 
 % 語 t が非 ASCII の文字（和文を除く）で始まるなら 1，そうでなければ 0 を返す．
+% upbibtex の substring$ は1文字分を返し，text.length$ はそのバイト数を返すので，
+% バイト数が 2 以上なら非 ASCII の文字と判断する（chr.to.int$ は使わない．本家と同じ）．
 FUNCTION {ua.nonascii.initial}
 { #1 #1 substring$ 'ua.n.c :=
   ua.n.c empty$
     { #0 }
     { ua.n.c is.kanji.str$
         { #0 }
-        { ua.n.c chr.to.int$ #127 > }
+        { ua.n.c text.length$ #1 > }
       if$
     }
   if$
@@ -4691,7 +4695,7 @@ ITERATE {set.order.cited}
 % ua.fold は1文字ずつ走査し，マルチバイト文字のうち下表のラテン文字を ASCII に置き換える．
 % 置き換え方は TeX 記法を purify$ に通したときに合わせる（Ł -> l, Å -> a, ß -> ss, Æ -> ae）．
 % 表に無い文字（和文，ギリシア文字，キリル文字など）はそのまま残す．
-% 対象: U+00C0-U+017F，Ơ ơ Ư ư Ș ș Ț ț，U+1EA0-U+1EF9（ベトナム語）．
+% 対象: U+00C0-U+017F，Ơ ơ Ư ư Ș ș Ț ț，U+1EA0-U+1EF9（ベトナム語），’ ‘ ʼ．
 % 表は Python の unicodedata.normalize("NFD", c) の先頭の文字を小文字にして作り，
 % 分解できない文字（Ł, Ø, Đ, Þ, ß, Æ, Œ など）は個別に定めた．
 STRINGS { ua.f.c ua.f.out ua.f.s ua.f.res }
@@ -4987,6 +4991,10 @@ FUNCTION {ua.fold.char}
   ua.f.c "ỷ" = { "y" 'ua.f.out := } 'skip$ if$
   ua.f.c "Ỹ" = { "y" 'ua.f.out := } 'skip$ if$
   ua.f.c "ỹ" = { "y" 'ua.f.out := } 'skip$ if$
+  % 右引用符などのアポストロフィは，ASCII の ' と同じく取り除く（O’Neill -> oneill）
+  ua.f.c "’" = { "" 'ua.f.out := } 'skip$ if$
+  ua.f.c "‘" = { "" 'ua.f.out := } 'skip$ if$
+  ua.f.c "ʼ" = { "" 'ua.f.out := } 'skip$ if$
   ua.f.out
 }
 

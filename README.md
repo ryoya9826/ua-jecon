@@ -215,6 +215,7 @@ python3 dev/test/run_tests.py
 ### 未リリース
 
 - `mrnumber` フィールドを追加し，MathSciNet の MR 番号をリンク付きで出力（DOI・arXiv の後ろ）
+- UTF-8 の右引用符で書いた `O’Neill` が，並べ替えで `Ozawa` より後ろに並ぶ不具合を修正（`’`，`‘`，`ʼ` を ASCII の `'` と同じく無視する）
 
 ### Version 0.8.0（2026-12-07）
 

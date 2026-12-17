@@ -142,6 +142,19 @@
 \makebox[3.05em][r]{[Øks36]}\hskip0.5em Bernt Økstad (1936) ``T'',
   \textit{J}.
 
+\harvarditem[O’Nesti]{O’Nesti}{1992}{f2}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{f2}{O’N92}}%
+\makebox[3.05em][r]{[O’N92]}\hskip0.5em J.~O’Nesti (1992) ``T'',
+  \textit{J}.
+
+\harvarditem[O'Nevin]{O'Nevin}{1991}{f1}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{f1}{O'N91}}%
+\makebox[3.05em][r]{[O'N91]}\hskip0.5em J.~O'Nevin (1991) ``T'',  \textit{J}.
+
 \harvarditem[O'Nolan]{O'Nolan}{1955}{b5}
 
 {\let\protect\noexpand\let~\relax
@@ -174,6 +187,12 @@
 \amsrefregist{d2}{\"{O}zt72}}%
 \makebox[3.05em][r]{[\"{O}zt72]}\hskip0.5em J.~\"{O}ztan (1972) ``T'',
   \textit{J}.
+
+\harvarditem[Ozwald]{Ozwald}{1993}{f3}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{f3}{Ozw93}}%
+\makebox[3.05em][r]{[Ozw93]}\hskip0.5em J.~Ozwald (1993) ``T'',  \textit{J}.
 
 \harvarditem[Šć]{Šć}{1964}{c4}
 
