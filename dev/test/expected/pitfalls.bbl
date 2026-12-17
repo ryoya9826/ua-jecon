@@ -383,6 +383,24 @@
 \makebox[3.05em][r]{[Que03]}\hskip0.5em Cora Quenby (2003)  \textit{Publisher
   abbreviation followed by the edition} : Imaginary Pub. Co., 2nd edition.
 
+\harvarditem[Quillfeld]{Quillfeld}{2010}{mr_article_doi}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{mr_article_doi}{Qui10}}%
+\makebox[3.05em][r]{[Qui10]}\hskip0.5em Ana Quillfeld (2010) ``Article with a
+  DOI and an MR number'',  \textit{J. Test}, Vol. 3, pp. 1--9,
+  DOI:\href{http://dx.doi.org/10.9999/jt.2010}{\urlstyle{rm}
+  \nolinkurl{10.9999/jt.2010}},
+  MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2600001}{2600001}.
+
+\harvarditem[Rasmund]{Rasmund}{1993}{mr_book_old_format}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{mr_book_old_format}{Ras93}}%
+\makebox[3.05em][r]{[Ras93]}\hskip0.5em Bo~Rasmund (1993)  \textit{Book with an
+  old-format MR number} : Imaginary Pub. Co.,
+  MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=1251000}{1251000}.
+
 \harvarditem[Rourke]{Rourke}{2009}{pages_single}
 
 {\let\protect\noexpand\let~\relax
@@ -406,6 +424,15 @@
 \amsrefregist{pages_book_count}{Sal62}}%
 \makebox[3.05em][r]{[Sal62]}\hskip0.5em Ben Sallis (1962)  \textit{Book with a
   page count} : Imaginary Publishers.
+
+\harvarditem[Sallow]{Sallow}{2011}{mr_misc_arxiv}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{mr_misc_arxiv}{Sal11}}%
+\makebox[3.05em][r]{[Sal11]}\hskip0.5em Cy~Sallow (2011) ``Preprint with arXiv
+  and an MR number'',
+  arXiv:\href{https://arxiv.org/abs/1101.00001}{1101.00001},
+  MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2800001}{2800001}.
 
 \harvarditem[Smale et~al.]{Smale, Doran et~al.}{2022}{label_others}
 
@@ -596,6 +623,13 @@
 \amsrefregist{ja_book}{上田07}}%
 \makebox[3.05em][r]{[上田07]}\hskip0.5em 上田健 (2007)
   『架空可換環論入門』，空想書房．
+
+\harvarditem[上田]{上田}{2012}{mr_ja_article}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{mr_ja_article}{上田12}}%
+\makebox[3.05em][r]{[上田12]}\hskip0.5em 上田三郎 (2012) 「架空の MR
+  番号付きの論文」，『空想数学』，第13巻，11--20頁，MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2900001}{2900001}．
 
 \harvarditem[江藤]{江藤}{2025}{ja_incollection}
 

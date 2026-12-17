@@ -26,13 +26,14 @@
 % The Current Maintainer of this work (ua-jecon.bst) is Ryoya Ando.
 %
 % [Changes from jecon.bst]
-% - Added fields: arxiv, etranslator, label
+% - Added fields: arxiv, etranslator, label, mrnumber
 % - Added amsrefs compatibility (writing amsrefs-like data to .aux)
 % - Added duplicate entry resolution using extra.label (e.g. 2024a, 2024b)
 % - Changed default settings: bysame=#0, authorname=#2, number.index=#1, unicode=#1
 % - Modified macros/functions for UA extensions:
 %     ENTRY declarations, bst.amsrefs, bst.arxiv.pre/post,
 %     bst.etranslator.pre.jp/post.jp, format.translator, format.arxiv,
+%     bst.show.mrnumber, bst.mrnumber.pre/post(.jp), format.mrnumber,
 %     amsrefs.*, output.number.index (amsrefs branch),
 %     bst.thebibliography.begin (\amsrefregist), punctuation (.bbl footer),
 %     format.lab.names.abb (keep the von part before "et al."),
@@ -48,6 +49,9 @@
 %     no pages for book entries
 %
 % [History of ua-jecon.bst]
+% - Unreleased: Add the mrnumber field (MathSciNet MR number), printed with a link to
+%   MathSciNet after the DOI and arXiv. Only the first number is used for the old format
+%   "1251956 (95h:13020)". Set bst.show.mrnumber to #0 to hide it.
 % - v0.8.0 (2026/12/07): Take fixes from jecon.bst 6.3--6.6: the sortname field (sorted before
 %   yomi), the langid field (before language; japanese, chinese and korean are Japanese-style
 %   entries), month in sort keys, one-letter Japanese given names under upbibtex, no space
@@ -168,6 +172,8 @@ ENTRY
     order absorder translator kanyaku nameorder
     %a-拡張により追加
     arxiv etranslator label
+    % MathSciNet の MR 番号（AMS の文献スタイルと同じフィールド名）
+    mrnumber
     % jecon 6.3/6.4 から取り込み
     sortname
   }
@@ -1222,6 +1228,31 @@ FUNCTION {bst.arxiv.pre}
 
 FUNCTION {bst.arxiv.post} % (default)
 { "}" }	   
+
+%　MathSciNet の MR 番号（mrnumber フィールド）
+% mr.id には，mrnumber から取り出した番号だけが入る（format.mrnumber で設定する）．
+INTEGERS { mr.i mr.len }
+STRINGS { mr.id }
+% 非ゼロなら MR 番号を表示．ゼロなら非表示．
+FUNCTION {bst.show.mrnumber}
+{ #1 }	  % non-#0 -> Show MR number (default)
+% { #0 }    % #0 -> Not show MR number.
+
+% MR 番号の前に付ける文字列（英語文献用）．mr.id に番号だけが入る．
+FUNCTION {bst.mrnumber.pre}
+{ ", MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=" mr.id * "}{" * } % (default)
+
+% MR 番号の後に付ける文字列（英語文献用）
+FUNCTION {bst.mrnumber.post}
+{ "}" }	   % (default)
+
+% MR 番号の前に付ける文字列（日本語文献用）
+FUNCTION {bst.mrnumber.pre.jp}
+{ "，MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=" mr.id * "}{" * } % (default)
+
+% MR 番号の後に付ける文字列（日本語文献用）
+FUNCTION {bst.mrnumber.post.jp}
+{ "}" }	   % (default)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %	\thebibliography環境の定義
@@ -3631,6 +3662,40 @@ FUNCTION {format.arxiv}
 	{ bst.arxiv.pre arxiv * bst.arxiv.post * }
   if$
 }
+
+% mrnumber から MR 番号だけを取り出して mr.id に入れる．
+% MathSciNet の古い形式「1251956 (95h:13020)」のように，番号の後ろに空白と
+% 括弧書きが続く場合は，最初の空白より前だけを使う．先頭の「MR」も外す．
+FUNCTION {set.mr.id}
+{ "" 'mr.id :=
+  mrnumber text.length$ 'mr.len :=
+  #1 'mr.i :=
+  { mr.i mr.len > not
+    { mrnumber mr.i #1 substring$ " " = not }
+    { #0 }
+    if$
+  }
+  { mr.id mrnumber mr.i #1 substring$ * 'mr.id :=
+    mr.i #1 + 'mr.i :=
+  }
+  while$
+  mr.id #1 #2 substring$ "MR" =
+    { mr.id #3 global.max$ substring$ 'mr.id := }
+    'skip$
+  if$
+}
+
+FUNCTION {format.mrnumber}
+{ mrnumber empty$ bst.show.mrnumber not or
+	{ "" }
+	{ set.mr.id
+	  is.kanji.entry
+	    { bst.mrnumber.pre.jp mr.id * bst.mrnumber.post.jp * }
+	    { bst.mrnumber.pre mr.id * bst.mrnumber.post * }
+	  if$
+	}
+  if$
+}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %	 \havarditem の出力．
 %%% amsrefsのための拡張
@@ -4076,6 +4141,7 @@ FUNCTION {article}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4112,6 +4178,7 @@ FUNCTION {book}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   format.hoyakusho output.nocomma
   fin.entry
@@ -4130,6 +4197,7 @@ FUNCTION {booklet}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4164,6 +4232,7 @@ FUNCTION {inbook}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4193,6 +4262,7 @@ FUNCTION {incollection}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4222,6 +4292,7 @@ FUNCTION {inproceedings}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4270,6 +4341,7 @@ FUNCTION {manual}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4296,6 +4368,7 @@ FUNCTION {mastersthesis}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4322,6 +4395,7 @@ FUNCTION {misc}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
   empty.misc.check
@@ -4349,6 +4423,7 @@ FUNCTION {online}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
   empty.misc.check
@@ -4380,6 +4455,7 @@ FUNCTION {phdthesis}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4409,6 +4485,7 @@ FUNCTION {proceedings}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4436,6 +4513,7 @@ FUNCTION {techreport}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
@@ -4463,6 +4541,7 @@ FUNCTION {unpublished}
   format.note output.nocomma
   format.url.doi output.nocomma
   format.arxiv output.nocomma
+  format.mrnumber output.nocomma
   
   fin.entry
 }
