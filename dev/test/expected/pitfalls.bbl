@@ -391,7 +391,7 @@
   DOI and an MR number'',  \textit{J. Test}, Vol. 3, pp. 1--9,
   DOI:\href{http://dx.doi.org/10.9999/jt.2010}{\urlstyle{rm}
   \nolinkurl{10.9999/jt.2010}},
-  MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2600001}{2600001}.
+  MR\href{https://mathscinet.ams.org/mathscinet/article?mr=2600001}{2600001}.
 
 \harvarditem[Rasmund]{Rasmund}{1993}{mr_book_old_format}
 
@@ -399,7 +399,7 @@
 \amsrefregist{mr_book_old_format}{Ras93}}%
 \makebox[3.05em][r]{[Ras93]}\hskip0.5em Bo~Rasmund (1993)  \textit{Book with an
   old-format MR number} : Imaginary Pub. Co.,
-  MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=1251000}{1251000}.
+  MR\href{https://mathscinet.ams.org/mathscinet/article?mr=1251000}{1251000}.
 
 \harvarditem[Rourke]{Rourke}{2009}{pages_single}
 
@@ -432,7 +432,7 @@
 \makebox[3.05em][r]{[Sal11]}\hskip0.5em Cy~Sallow (2011) ``Preprint with arXiv
   and an MR number'',
   arXiv:\href{https://arxiv.org/abs/1101.00001}{1101.00001},
-  MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2800001}{2800001}.
+  MR\href{https://mathscinet.ams.org/mathscinet/article?mr=2800001}{2800001}.
 
 \harvarditem[Smale et~al.]{Smale, Doran et~al.}{2022}{label_others}
 
@@ -629,7 +629,7 @@
 {\let\protect\noexpand\let~\relax
 \amsrefregist{mr_ja_article}{上田12}}%
 \makebox[3.05em][r]{[上田12]}\hskip0.5em 上田三郎 (2012) 「架空の MR
-  番号付きの論文」，『空想数学』，第13巻，11--20頁，MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2900001}{2900001}．
+  番号付きの論文」，『空想数学』，第13巻，11--20頁，MR\href{https://mathscinet.ams.org/mathscinet/article?mr=2900001}{2900001}．
 
 \harvarditem[江藤]{江藤}{2025}{ja_incollection}
 

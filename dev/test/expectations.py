@@ -165,10 +165,10 @@ ENTRIES = {
         "punct_address_publisher_doi": {"has": ["St. Louis, Mo. : Fict. Univ. Press, DOI:"]},
         "punct_volume_note": {"has": ["Vol. 2, Erratum: ibid. 3 (2009)."]},
         # MR 番号（#33）：DOI・arXiv の後ろに出す。古い形式の括弧書きと先頭の MR は外す
-        "mr_article_doi": {"has": ["{10.9999/jt.2010}}, MR\\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2600001}{2600001}."]},
+        "mr_article_doi": {"has": ["{10.9999/jt.2010}}, MR\\href{https://mathscinet.ams.org/mathscinet/article?mr=2600001}{2600001}."]},
         "mr_book_old_format": {"has": ["mr=1251000}{1251000}."], "not": ["95h", "(95h"]},
-        "mr_misc_arxiv": {"has": ["{1101.00001}, MR\\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2800001}{2800001}."], "not": ["mr=MR"]},
-        "mr_ja_article": {"has": ["，MR\\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2900001}{2900001}．"]},
+        "mr_misc_arxiv": {"has": ["{1101.00001}, MR\\href{https://mathscinet.ams.org/mathscinet/article?mr=2800001}{2800001}."], "not": ["mr=MR"]},
+        "mr_ja_article": {"has": ["，MR\\href{https://mathscinet.ams.org/mathscinet/article?mr=2900001}{2900001}．"]},
     },
 
     # 圧縮ラベルの文字の取り出し（#5、#9）
