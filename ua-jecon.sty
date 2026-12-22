@@ -71,8 +71,34 @@
 }
 \def\m@syu@acite@opt@#1[#2]{\m@syu@acite{#1}{#2}}
 % #1: 前置き，#2: 補足，#3: キー（コンマ区切り）
+% 後ろに * が続くかを調べる．\@ifstar は後ろの空白を読み捨てて「[Label]word」と
+% 詰まってしまうので使わず，* がなければ読んだ空白を \space で戻す
 \def\m@syu@acite#1#2#3{%
-  \@ifstar{\m@syu@acite@star{#1}{#2}{#3}}{\m@syu@acite@print{#1}{#2}{#3}}%
+  \def\m@syu@acite@yes*{\m@syu@acite@star{#1}{#2}{#3}}%
+  \def\m@syu@acite@no{\m@syu@acite@print{#1}{#2}{#3}}%
+  \futurelet\m@syu@acite@next\m@syu@acite@check
+}
+\def\m@syu@acite@check{%
+  \ifx\m@syu@acite@next*%
+    \let\m@syu@acite@do\m@syu@acite@yes
+  \else\ifx\m@syu@acite@next\@sptoken
+    \let\m@syu@acite@do\m@syu@acite@gobble
+  \else
+    \let\m@syu@acite@do\m@syu@acite@no
+  \fi\fi
+  \m@syu@acite@do
+}
+% 空白を1つ読み，その次が * かどうかを見る
+\@firstofone{\def\m@syu@acite@gobble} {%
+  \futurelet\m@syu@acite@next\m@syu@acite@check@space
+}
+\def\m@syu@acite@check@space{%
+  \ifx\m@syu@acite@next*%
+    \let\m@syu@acite@do\m@syu@acite@yes
+  \else
+    \def\m@syu@acite@do{\m@syu@acite@no\space}%
+  \fi
+  \m@syu@acite@do
 }
 % [補足] と *{補足} の両方があれば，コンマで区切って並べる
 \def\m@syu@acite@star#1#2#3#4{%

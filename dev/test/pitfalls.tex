@@ -42,7 +42,12 @@ UTF-8 の\acite{label_utf8_l_stroke}と \TeX{} 記法の\acite{label_tex_l_strok
   \checkcite{\acite[Thm.~1]{e3}}{[\lab{e3}, Thm.~1]}
   \checkcite{\acite[cf.][Thm.~1]{e3}}{[cf. \lab{e3}, Thm.~1]}
   \checkcite{\acite{e3,basic_article}*{Thm.~1}}{[\lab{e3}, \lab{basic_article}, Thm.~1]}
+  % 後ろの空白を残す。* の前の空白は無視する
+  \checkcite{\acite{e3} x}{[\lab{e3}] x}
+  \checkcite{\acite[see \acite{e3}]{e3} x}{[\lab{e3}, see [\lab{e3}]] x}
+  \checkcite{\acite{e3} *{Thm.~1} x}{[\lab{e3}, Thm.~1] x}
   \citechange
+  \checkcite{\cite{e3} x}{[\lab{e3}] x}
   \checkcite{\cite{e3,basic_article}}{[\lab{e3}, \lab{basic_article}]}
   \checkcite{\cite{e3}*{Thm.~1}}{[\lab{e3}, Thm.~1]}
 }
