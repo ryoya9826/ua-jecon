@@ -32,7 +32,9 @@
 % Usage:
 % \usepackage{ua-jecon}
 % \acite{key}         -> [Label]
+% \acite{key1,key2}   -> [Label1, Label2]
 % \acite{key}*{note}  -> [Label, note]
+% \acite[note]{key}   -> [Label, note]
 % ----------------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}
@@ -53,23 +55,81 @@
   \fi
 }
 
-% \acite{key} / \acite{key}*{note}
+% \acite{key}            -> [Label]
+% \acite{key1,key2}      -> [Label1, Label2]
+% \acite{key}*{note}     -> [Label, note]
+% \acite[note]{key}      -> [Label, note]
+% \acite[pre][note]{key} -> [pre Label, note]
 % ua-jecon.bst が .aux に書き出した \m@syu@ams@<key> を参照して圧縮ラベルを出力する
-\newcommand{\acite}[1]{%
-  \nocite{#1}%
-  \gdef\m@syu@cite@temp{#1}%
-  \@ifstar\m@syu@cite@\m@syu@cite
+\newcommand\acite{}% 定義済みならエラーにする
+\DeclareRobustCommand\acite{%
+  \@ifnextchar[{\m@syu@acite@opt}{\m@syu@acite{}{}}%
+}
+\def\m@syu@acite@opt[#1]{%
+  \@ifnextchar[{\m@syu@acite@opt@{#1}}{\m@syu@acite{}{#1}}%
+}
+\def\m@syu@acite@opt@#1[#2]{\m@syu@acite{#1}{#2}}
+% #1: 前置き，#2: 補足，#3: キー（コンマ区切り）
+% 後ろに * が続くかを調べる．\@ifstar は後ろの空白を読み捨てて「[Label]word」と
+% 詰まってしまうので使わず，* がなければ読んだ空白を \space で戻す
+\def\m@syu@acite#1#2#3{%
+  \def\m@syu@acite@yes*{\m@syu@acite@star{#1}{#2}{#3}}%
+  \def\m@syu@acite@no{\m@syu@acite@print{#1}{#2}{#3}}%
+  \futurelet\m@syu@acite@next\m@syu@acite@check
+}
+\def\m@syu@acite@check{%
+  \ifx\m@syu@acite@next*%
+    \let\m@syu@acite@do\m@syu@acite@yes
+  \else\ifx\m@syu@acite@next\@sptoken
+    \let\m@syu@acite@do\m@syu@acite@gobble
+  \else
+    \let\m@syu@acite@do\m@syu@acite@no
+  \fi\fi
+  \m@syu@acite@do
+}
+% 空白を1つ読み，その次が * かどうかを見る
+\@firstofone{\def\m@syu@acite@gobble} {%
+  \futurelet\m@syu@acite@next\m@syu@acite@check@space
+}
+\def\m@syu@acite@check@space{%
+  \ifx\m@syu@acite@next*%
+    \let\m@syu@acite@do\m@syu@acite@yes
+  \else
+    \def\m@syu@acite@do{\m@syu@acite@no\space}%
+  \fi
+  \m@syu@acite@do
+}
+% [補足] と *{補足} の両方があれば，コンマで区切って並べる
+\def\m@syu@acite@star#1#2#3#4{%
+  \if\relax\detokenize{#2}\relax
+    \m@syu@acite@print{#1}{#4}{#3}%
+  \else
+    \m@syu@acite@print{#1}{#2, #4}{#3}%
+  \fi
+}
+\def\m@syu@acite@print#1#2#3{%
+  [\if\relax\detokenize{#1}\relax\else#1 \fi
+  \let\m@syu@acite@sep\@empty
+  \edef\m@syu@acite@keys{\zap@space#3 \@empty}% キーの前後の空白を除く
+  \@for\m@syu@cite@temp:=\m@syu@acite@keys\do{%
+    \if@filesw
+      \immediate\write\@auxout{\string\citation{\m@syu@cite@temp}}%
+    \fi
+    \m@syu@acite@sep
+    \m@syu@cite@label
+    \def\m@syu@acite@sep{, }%
+  }%
+  \if\relax\detokenize{#2}\relax\else, #2\fi]%
 }
 % ラベル本体を出力する（未定義なら ?? を出して警告する）
 \def\m@syu@cite@label{%
   \@ifundefined{m@syu@ams@\m@syu@cite@temp}%
     {\textbf{??}%
+     \G@refundefinedtrue
      \PackageWarning{ua-jecon}{Compressed label for `\m@syu@cite@temp'
        undefined.\MessageBreak Run (up)BibTeX and LaTeX again}}%
     {\csname m@syu@ams@\m@syu@cite@temp\endcsname}%
 }
-\def\m@syu@cite@#1{[\m@syu@cite@label, #1]}
-\def\m@syu@cite{[\m@syu@cite@label]}
 
 % デフォルトのスタイルとして ua-jecon を指定
 \bibliographystyle{ua-jecon}
