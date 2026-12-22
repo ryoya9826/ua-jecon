@@ -96,3 +96,7 @@ python3 dev/test/run_tests.py --bst /tmp/old.bst
 `--latex` のとき、`pdftotext` があれば PDF のテキストも確かめます。uplatex で、natbib のラベルが UTF-8 のアクセント付き文字（`Å`、`Ç`、`Ł` など）で始まる項目の前に「ΩÅstrup」のような余計な行が出ていないかを見ます（#24）。
 
 uplatex では、UTF-8 の `Ł` が PDF のテキストでは `L` として取り出されます。見た目は正しく `Ł` なので、不具合ではありません。
+
+## 設計メモ
+
+- [複合姓の圧縮ラベルの規則](compound-surname-labels.md): alpha.bst・amsrefs との違いと、BibTeX の作者への問い合わせの記録
