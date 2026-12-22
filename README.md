@@ -217,7 +217,7 @@ python3 dev/test/run_tests.py
 ### 未リリース
 
 - `\acite` で複数の文献をまとめて引用できるように変更．`\acite[補足]{キー}` の書き方にも対応
-- `\cite` を `\acite` と同じ動作にする `\citechange` を追加（`askw.sty` から移した）
+- `\cite` を `\acite` と同じ動作にする `\citechange` を追加
 
 ### Version 0.9.0（2026-12-22）
 
