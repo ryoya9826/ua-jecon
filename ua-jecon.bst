@@ -51,7 +51,7 @@
 %     no pages for book entries
 %
 % [History of ua-jecon.bst]
-% - Unreleased: Add the mrnumber field (MathSciNet MR number), printed with a link to
+% - v0.9.0 (2026/12/22): Add the mrnumber field (MathSciNet MR number), printed with a link to
 %   MathSciNet after the DOI and arXiv. Only the first number is used for the old format
 %   "1251956 (95h:13020)". Set bst.show.mrnumber to #0 to hide it.
 %   Ignore apostrophes written in UTF-8 (’ ‘ ʼ) in sort keys, as with the ASCII ', so that
@@ -151,7 +151,7 @@
 
 % version 指定
 FUNCTION {jecon.version} { "6.2.1" }
-FUNCTION {ua-jecon.version} { "0.8.0" }
+FUNCTION {ua-jecon.version} { "0.9.0" }
 
 % Debug mode．0 以外を指定すると様々な情報を表示させることが可能．
 FUNCTION {jecon.debug}

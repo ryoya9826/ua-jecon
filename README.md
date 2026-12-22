@@ -3,7 +3,7 @@
 An extended BibTeX style for economics (`ua-jecon.bst`) and its wrapper package (`ua-jecon.sty`).
 
 - Author / Maintainer: Ryoya Ando — <https://ryoya9826.github.io/>
-- Version: 0.8.0 (2026-12-07)
+- Version: 0.9.0 (2026-12-22)
 - License: LaTeX Project Public License (LPPL), version 1.3c or later
 - CTAN: <https://ctan.org/pkg/ua-jecon>
 - Repository: <https://github.com/ryoya9826/ua-jecon>
@@ -212,7 +212,7 @@ python3 dev/test/run_tests.py
 
 ## 変更履歴
 
-### 未リリース
+### Version 0.9.0（2026-12-22）
 
 - `mrnumber` フィールドを追加し，MathSciNet の MR 番号をリンク付きで出力（DOI・arXiv の後ろ）
 - UTF-8 の右引用符で書いた `O’Neill` が，並べ替えで `Ozawa` より後ろに並ぶ不具合を修正（`’`，`‘`，`ʼ` を ASCII の `'` と同じく無視する）
