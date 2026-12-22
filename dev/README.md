@@ -44,6 +44,7 @@ python3 dev/test/run_tests.py --latex
 | `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（39件） |
 | `collisions.bib` | 接尾辞が `z` を超えるときと、ラベルが重なるときの警告を確かめる bib（31件） |
 | `pitfalls.tex` | 実際に使っている文書と同じ構成のテスト用文書 |
+| `acite.tex`、`acite.bib` | `\let\cite\acite` としたときの挙動を確かめる文書（柱、hyperref、babel の french、後ろの `*`） |
 | `expectations.py` | エントリーごとに期待する出力 |
 | `run_tests.py` | テストを実行するスクリプト |
 | `expected/*.bbl` | 基準の出力 |

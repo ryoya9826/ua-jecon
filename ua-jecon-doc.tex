@@ -122,7 +122,10 @@ Also you can use \acite{example_key}.
 本文中でこの圧縮ラベルを出力するには，\texttt{ua-jecon.sty} で標準提供されている \verb|\acite| コマンドを使用します．
 （\verb|\acite{キー}*{Thm.~1}| または \verb|\acite[Thm.~1]{キー}| のように記述することで，定理番号などの追記も可能です）
 \verb|\acite{キー1,キー2}| のように，複数の文献をまとめて引用することもできます．
-本文の \verb|\cite| をまとめて圧縮ラベルに切り替えたいときは，プリアンブルの \verb|\usepackage{ua-jecon}| より後に \verb|\let\cite\acite| と書きます（\verb|\cite*| は使えなくなります）．
+本文の \verb|\cite| をまとめて圧縮ラベルに切り替えたいときは，プリアンブルの \verb|\usepackage{ua-jecon}| より後に \verb|\let\cite\acite| と書きます．
+このとき，\verb|\cite*| は \verb|\cite| と同じ出力になります．\verb|\citet| や \verb|\citep| などは変わりません．\verb|\setcitestyle| による括弧や区切りの指定と，\texttt{natbib} の \texttt{sort}, \texttt{compress} は効かず，文献は書いた順に並びます．
+
+\texttt{hyperref} を読み込むと，圧縮ラベルが文献へのリンクになります．
 
 \section{出力例}
 

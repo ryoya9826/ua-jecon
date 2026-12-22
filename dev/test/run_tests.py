@@ -18,6 +18,7 @@
 必要なもの: Python 3.8 以上、upbibtex。--latex では uplatex・dvipdfmx・lualatex。
 """
 import argparse
+import concurrent.futures
 import difflib
 import pathlib
 import re
@@ -147,29 +148,39 @@ def check_pdf_text(engine, pdf, res):
 
 
 def run_latex(bst, res):
-    """uplatex と lualatex で pitfalls.tex を組む。"""
+    """uplatex と lualatex で pitfalls.tex と acite.tex を並行して組む。"""
+    jobs = []
     for engine in ["uplatex", "lualatex"]:
         if shutil.which(engine) is None:
             print(f"  {engine} がないので省略")
             continue
-        with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            for f in ["pitfalls.tex", "pitfalls.bib", "labels.bib", "collisions.bib"]:
-                shutil.copy(HERE / f, d / f)
-            shutil.copy(bst, d / "ua-jecon.bst")
-            shutil.copy(ROOT / "ua-jecon.sty", d / "ua-jecon.sty")
-            steps = [[engine, "-interaction=nonstopmode", "-halt-on-error", "pitfalls"], ["upbibtex", "pitfalls"]]
-            steps += [steps[0], steps[0]]
-            if engine == "uplatex":
-                steps.append(["dvipdfmx", "-q", "pitfalls"])
-            codes = [subprocess.run(s, cwd=d, capture_output=True).returncode for s in steps]
-            log = (d / "pitfalls.log").read_text(encoding="utf-8", errors="replace")
-            res.check(all(c == 0 for c in codes), f"[latex:{engine}] 終了コード {codes}")
-            undefined = re.findall(r"(?:Citation|Reference|ua-jecon).*undefined.*", log)
-            res.check(not undefined, f"[latex:{engine}] 未定義: {undefined[:5]}")
-            res.check((d / "pitfalls.pdf").exists(), f"[latex:{engine}] PDF ができない")
-            check_pdf_text(engine, d / "pitfalls.pdf", res)
-            print(f"  {engine}: 終了コード {codes}")
+        jobs += [(engine, doc) for doc in ["pitfalls", "acite"]]
+    with concurrent.futures.ThreadPoolExecutor() as pool:
+        for lines in pool.map(lambda job: build_latex(bst, *job, res), jobs):
+            print(lines)
+
+
+def build_latex(bst, engine, doc, res):
+    """1つの文書を組み、結果を1行で返す。"""
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        for f in [f"{doc}.tex", "acite.bib", "pitfalls.bib", "labels.bib", "collisions.bib"]:
+            shutil.copy(HERE / f, d / f)
+        shutil.copy(bst, d / "ua-jecon.bst")
+        shutil.copy(ROOT / "ua-jecon.sty", d / "ua-jecon.sty")
+        steps = [[engine, "-interaction=nonstopmode", "-halt-on-error", doc], ["upbibtex", doc]]
+        steps += [steps[0], steps[0]]
+        if engine == "uplatex":
+            steps.append(["dvipdfmx", "-q", doc])
+        codes = [subprocess.run(s, cwd=d, capture_output=True).returncode for s in steps]
+        log = (d / f"{doc}.log").read_text(encoding="utf-8", errors="replace")
+        name = f"latex:{engine}:{doc}"
+        res.check(all(c == 0 for c in codes), f"[{name}] 終了コード {codes}")
+        undefined = re.findall(r"(?:Citation|Reference|ua-jecon).*undefined.*", log)
+        res.check(not undefined, f"[{name}] 未定義: {undefined[:5]}")
+        res.check((d / f"{doc}.pdf").exists(), f"[{name}] PDF ができない")
+        check_pdf_text(engine, d / f"{doc}.pdf", res)
+        return f"  {engine} {doc}: 終了コード {codes}"
 
 
 def main():
