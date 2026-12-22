@@ -168,7 +168,7 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 
 - `\acite{キー}*{Thm.~1}` または `\acite[Thm.~1]{キー}` のように，追記もできます．
 - `\acite{キー1,キー2}` のように，複数の文献をまとめて引用できます（例：`[And26, AHT05]`）．
-- `\citechange` と書くと，それ以降の `\cite` が `\acite` と同じ動作になります．
+- 本文の `\cite` をまとめて圧縮ラベルに切り替えたいときは，プリアンブルの `\usepackage{ua-jecon}` より後に `\let\cite\acite` と書きます（`\cite*` は使えなくなります）．
 - 圧縮ラベルは自動で作られ，`.aux` に書き込まれます．ラベルを手で定義する必要はありません．
 
 ### ラベルの作り方
@@ -218,7 +218,6 @@ python3 dev/test/run_tests.py
 
 - `\acite` で複数の文献をまとめて引用できるように変更．`\acite[補足]{キー}` の書き方にも対応
 - `\acite{キー}` の後ろの空白が消える不具合を修正
-- `\cite` を `\acite` と同じ動作にする `\citechange` を追加
 
 ### Version 0.9.0（2026-12-22）
 

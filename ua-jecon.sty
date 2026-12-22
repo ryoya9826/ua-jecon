@@ -35,7 +35,6 @@
 % \acite{key1,key2}   -> [Label1, Label2]
 % \acite{key}*{note}  -> [Label, note]
 % \acite[note]{key}   -> [Label, note]
-% \citechange         -> make \cite behave like \acite from here on
 % ----------------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}
@@ -131,9 +130,6 @@
        undefined.\MessageBreak Run (up)BibTeX and LaTeX again}}%
     {\csname m@syu@ams@\m@syu@cite@temp\endcsname}%
 }
-
-% \citechange 以降の \cite を \acite と同じ動作にする
-\newcommand\citechange{\let\cite\acite}
 
 % デフォルトのスタイルとして ua-jecon を指定
 \bibliographystyle{ua-jecon}
