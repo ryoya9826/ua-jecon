@@ -1,0 +1,55 @@
+% \let\cite\acite としたときの挙動を確かめる文書。
+% run_tests.py --latex で、uplatex と lualatex の両方で組む。
+% 柱を大文字にする headings、: を短縮記法にする babel の french、hyperref を組み合わせている。
+\RequirePackage{iftex}
+\ifluatex
+	\documentclass{article}
+\else
+	\documentclass[uplatex,dvipdfmx]{article}
+\fi
+\usepackage{ua-jecon}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\let\cite\acite
+\pagestyle{headings}
+
+\begin{document}
+
+% 柱でキーが大文字になると、未定義の警告が出る
+\section{On \cite{e3} and \cite[Thm.~1]{e3,basic_article}}
+% : を含むキー（french では : が短縮記法になる）
+Clé : \cite{colon:key}
+\newpage
+
+\makeatletter
+\newcommand\checkcite[2]{%
+  \setbox0\hbox{#1}\setbox2\hbox{#2}%
+  \ifdim\wd0=\wd2 \else\@latex@error{acite: \detokenize{#1}}\@ehc\fi
+  \par #1}
+\newcommand\lab[1]{\@nameuse{m@syu@ams@#1}}
+\@ifundefined{m@syu@ams@e3}{}{%
+  % 後ろの * は、直後が { のときだけ補足とみなす
+  \checkcite{\cite{e3} * x}{[\lab{e3}] * x}
+  \checkcite{\cite{e3}* x}{[\lab{e3}]* x}
+  \checkcite{$\cite{basic_article}*2$}{$[\lab{basic_article}]*2$}
+  \checkcite{\cite[see \cite{e3} x]{e3}* x}{[\lab{e3}, see [\lab{e3}] x]* x}
+  \checkcite{\cite{e3}*{Thm.~1}}{[\lab{e3}, Thm.~1]}
+  \checkcite{\cite{e3} *{Thm.~1} x}{[\lab{e3}, Thm.~1] x}
+  % \cite* は \cite と同じ
+  \checkcite{\cite*{e3} x}{[\lab{e3}] x}
+  \checkcite{\cite*[Thm.~1]{e3}}{[\lab{e3}, Thm.~1]}
+  \checkcite{\cite{colon:key}}{[\lab{colon\string:key}]}
+  % 文献ごとに hyperref のリンクが付く
+  \begingroup
+    \let\links\@empty
+    \def\hyper@natlinkstart#1{\xdef\links{\links<#1>}}
+    \let\hyper@natlinkend\relax
+    \setbox0\hbox{\cite{e3, basic_article}}
+    \def\want{<e3><basic_article>}
+    \ifx\links\want \else\@latex@error{acite: links \meaning\links}\@ehc\fi
+  \endgroup
+}
+\makeatother
+\bibliography{acite,pitfalls,labels}
+
+\end{document}

@@ -46,7 +46,7 @@ UTF-8 の\acite{label_utf8_l_stroke}と \TeX{} 記法の\acite{label_tex_l_strok
   \checkcite{\acite{e3} x}{[\lab{e3}] x}
   \checkcite{\acite[see \acite{e3}]{e3} x}{[\lab{e3}, see [\lab{e3}]] x}
   \checkcite{\acite{e3} *{Thm.~1} x}{[\lab{e3}, Thm.~1] x}
-  % README で案内している \let\cite\acite
+  % 利用者が自分で \let\cite\acite と差し替えた場合
   \let\cite\acite
   \checkcite{\cite{e3} x}{[\lab{e3}] x}
   \checkcite{\cite{e3,basic_article}}{[\lab{e3}, \lab{basic_article}]}

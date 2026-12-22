@@ -62,7 +62,13 @@
 % \acite[pre][note]{key} -> [pre Label, note]
 % ua-jecon.bst が .aux に書き出した \m@syu@ams@<key> を参照して圧縮ラベルを出力する
 \newcommand\acite{}% 定義済みならエラーにする
+% \cite* の置き換えにも使えるように，\acite* は \acite と同じ動作にする
 \DeclareRobustCommand\acite{%
+  \@ifstar\m@syu@acite@start\m@syu@acite@start
+}
+% 柱などの \MakeUppercase でキーまで大文字にならないようにする（古い LaTeX にはない命令）
+\@ifundefined{AddToNoCaseChangeList}{}{\AddToNoCaseChangeList{\acite}}
+\def\m@syu@acite@start{%
   \@ifnextchar[{\m@syu@acite@opt}{\m@syu@acite{}{}}%
 }
 \def\m@syu@acite@opt[#1]{%
@@ -70,16 +76,17 @@
 }
 \def\m@syu@acite@opt@#1[#2]{\m@syu@acite{#1}{#2}}
 % #1: 前置き，#2: 補足，#3: キー（コンマ区切り）
-% 後ろに * が続くかを調べる．\@ifstar は後ろの空白を読み捨てて「[Label]word」と
-% 詰まってしまうので使わず，* がなければ読んだ空白を \space で戻す
+% 後ろに *{ が続くかを調べる．\@ifstar は後ろの空白を読み捨てて「[Label]word」と
+% 詰まってしまうので使わず，*{ がなければ読んだ空白や * を戻す
 \def\m@syu@acite#1#2#3{%
-  \def\m@syu@acite@yes*{\m@syu@acite@star{#1}{#2}{#3}}%
+  \def\m@syu@acite@yes{\m@syu@acite@star{#1}{#2}{#3}}%
   \def\m@syu@acite@no{\m@syu@acite@print{#1}{#2}{#3}}%
+  \let\m@syu@acite@space\@empty
   \futurelet\m@syu@acite@next\m@syu@acite@check
 }
 \def\m@syu@acite@check{%
   \ifx\m@syu@acite@next*%
-    \let\m@syu@acite@do\m@syu@acite@yes
+    \let\m@syu@acite@do\m@syu@acite@ast
   \else\ifx\m@syu@acite@next\@sptoken
     \let\m@syu@acite@do\m@syu@acite@gobble
   \else
@@ -89,14 +96,29 @@
 }
 % 空白を1つ読み，その次が * かどうかを見る
 \@firstofone{\def\m@syu@acite@gobble} {%
+  \let\m@syu@acite@space\space
   \futurelet\m@syu@acite@next\m@syu@acite@check@space
 }
 \def\m@syu@acite@check@space{%
   \ifx\m@syu@acite@next*%
-    \let\m@syu@acite@do\m@syu@acite@yes
+    \let\m@syu@acite@do\m@syu@acite@ast
   \else
     \def\m@syu@acite@do{\m@syu@acite@no\space}%
   \fi
+  \m@syu@acite@do
+}
+% * を読み，直後が { のときだけ補足とみなす．「[Label] * x」や $\acite{key}*2$ の * は戻す
+\def\m@syu@acite@ast*{%
+  \futurelet\m@syu@acite@next\m@syu@acite@check@brace
+}
+\def\m@syu@acite@check@brace{%
+  \ifx\m@syu@acite@next\bgroup
+    \let\m@syu@acite@do\m@syu@acite@yes
+  \else\ifx\m@syu@acite@space\@empty
+    \def\m@syu@acite@do{\m@syu@acite@no*}%
+  \else
+    \def\m@syu@acite@do{\m@syu@acite@no\space*}%
+  \fi\fi
   \m@syu@acite@do
 }
 % [補足] と *{補足} の両方があれば，コンマで区切って並べる
@@ -110,7 +132,13 @@
 \def\m@syu@acite@print#1#2#3{%
   [\if\relax\detokenize{#1}\relax\else#1 \fi
   \let\m@syu@acite@sep\@empty
-  \edef\m@syu@acite@keys{\zap@space#3 \@empty}% キーの前後の空白を除く
+  % キーの前後の空白を除く．babel があれば，french の : などの短縮記法が
+  % キーの中で展開されないように，安全モードで読む
+  \begingroup
+    \csname @safe@activestrue\endcsname
+    \edef\m@syu@acite@keys{\endgroup
+      \def\noexpand\m@syu@acite@keys{\zap@space#3 \@empty}}%
+  \m@syu@acite@keys
   \@for\m@syu@cite@temp:=\m@syu@acite@keys\do{%
     \if@filesw
       \immediate\write\@auxout{\string\citation{\m@syu@cite@temp}}%
@@ -121,14 +149,17 @@
   }%
   \if\relax\detokenize{#2}\relax\else, #2\fi]%
 }
-% ラベル本体を出力する（未定義なら ?? を出して警告する）
+% ラベル本体を出力する（未定義なら ?? を出して警告する）．
+% natbib の \cite と同じ命令で囲み，hyperref があれば文献へのリンクにする
 \def\m@syu@cite@label{%
   \@ifundefined{m@syu@ams@\m@syu@cite@temp}%
     {\textbf{??}%
      \G@refundefinedtrue
      \PackageWarning{ua-jecon}{Compressed label for `\m@syu@cite@temp'
        undefined.\MessageBreak Run (up)BibTeX and LaTeX again}}%
-    {\csname m@syu@ams@\m@syu@cite@temp\endcsname}%
+    {\hyper@natlinkstart{\m@syu@cite@temp\@extra@b@citeb}%
+     \csname m@syu@ams@\m@syu@cite@temp\endcsname
+     \hyper@natlinkend}%
 }
 
 % デフォルトのスタイルとして ua-jecon を指定
