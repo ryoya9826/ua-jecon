@@ -53,7 +53,7 @@
 \makebox[3.05em][r]{[AB11]}\hskip0.5em Pella Arnheim and Tamsin Brodsky (2011)
   ``On flat modules over fictional rings'',  \textit{J. Fict. Algebra}, Vol.
   12, No. 3, pp. 101--130,
-  DOI:\href{http://dx.doi.org/10.9999/jfa.2011.12.3.101}{\urlstyle{rm}
+  DOI:\href{https://doi.org/10.9999/jfa.2011.12.3.101}{\urlstyle{rm}
   \nolinkurl{10.9999/jfa.2011.12.3.101}}.
 
 \harvarditem[Banner]{Banner}{1994}{title_nested_quotes}
@@ -61,8 +61,8 @@
 {\let\protect\noexpand\let~\relax
 \amsrefregist{title_nested_quotes}{Ban94}}%
 \makebox[3.05em][r]{[Ban94]}\hskip0.5em Hal Banner (1994) ``A new proof that
-  `{K}rull implies {Z}orn''',  \textit{Math. Fict. Logic Quart.}, Vol. 40, pp.
-  359--365.
+  `{K}rull implies {Z}orn'\,'',  \textit{Math. Fict. Logic Quart.}, Vol. 40,
+  pp. 359--365.
 
 \harvarditem[Ber72]{Ber72}{Ber72}{collide_explicit}
 
@@ -213,7 +213,7 @@
 \amsrefregist{basic_article_arxiv}{Ing25}}%
 \makebox[3.05em][r]{[Ing25]}\hskip0.5em Tova Ingram (2025) ``Torsion-free
   modules over fictional rings'',  \textit{Imag. J. Math.}, Vol. 49, No. 1, pp.
-  177--187, DOI:\href{http://dx.doi.org/10.9999/ijm.2025.49.177}{\urlstyle{rm}
+  177--187, DOI:\href{https://doi.org/10.9999/ijm.2025.49.177}{\urlstyle{rm}
   \nolinkurl{10.9999/ijm.2025.49.177}},
   arXiv:\href{https://arxiv.org/abs/2501.00002}{2501.00002}.
 
@@ -306,7 +306,7 @@
 \amsrefregist{abbr_publisher_doi}{Mer96}}%
 \makebox[3.05em][r]{[Mer96]}\hskip0.5em Doug Mercer (1996)  \textit{Tight
   Closure of Fictional Rings}, Vol. 88 of Fict. Regional Conference Series :
-  Fict. Math. Soc., DOI:\href{http://dx.doi.org/10.9999/frcs.088}{\urlstyle{rm}
+  Fict. Math. Soc., DOI:\href{https://doi.org/10.9999/frcs.088}{\urlstyle{rm}
   \nolinkurl{10.9999/frcs.088}}.
 
 \harvarditem[Merriweather and Norcross]{Merriweather and
@@ -389,7 +389,7 @@
 \amsrefregist{mr_article_doi}{Qui10}}%
 \makebox[3.05em][r]{[Qui10]}\hskip0.5em Ana Quillfeld (2010) ``Article with a
   DOI and an MR number'',  \textit{J. Test}, Vol. 3, pp. 1--9,
-  DOI:\href{http://dx.doi.org/10.9999/jt.2010}{\urlstyle{rm}
+  DOI:\href{https://doi.org/10.9999/jt.2010}{\urlstyle{rm}
   \nolinkurl{10.9999/jt.2010}},
   MR\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2600001}{2600001}.
 
@@ -415,7 +415,7 @@
 \makebox[3.05em][r]{[Rut18]}\hskip0.5em Paz Rutledge (2018) ``Note ending with
   an abbreviation, followed by a DOI'',  \textit{J. Fict. Algebra Appl.}, Vol.
   17, No. 1, Paper No.~1850008, 15 pp.,
-  DOI:\href{http://dx.doi.org/10.9999/jfaa.1850008}{\urlstyle{rm}
+  DOI:\href{https://doi.org/10.9999/jfaa.1850008}{\urlstyle{rm}
   \nolinkurl{10.9999/jfaa.1850008}}.
 
 \harvarditem[Sallis]{Sallis}{1962}{pages_book_count}
@@ -476,7 +476,7 @@
 \makebox[3.05em][r]{[Sor01]}\hskip0.5em Ida Sorensen (2001) ``Note ending with
   a full stop, followed by a DOI'',  \textit{J. Test}, Vol. 1, pp. 1--2,
   Translated from the Imaginary.,
-  DOI:\href{http://dx.doi.org/10.9999/test.0001}{\urlstyle{rm}
+  DOI:\href{https://doi.org/10.9999/test.0001}{\urlstyle{rm}
   \nolinkurl{10.9999/test.0001}}.
 
 \harvarditem[Talbot]{Talbot}{2002}{punct_note_sentence_url}
@@ -494,6 +494,14 @@
 \makebox[3.05em][r]{[Tan03]}\hskip0.5em Taro Tanabe (2003) 「Langid makes this
   a Japanese-style entry」，『J. Test』．
 
+\harvarditem[Tarn]{Tarn}{2019}{series_only_incollection}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{series_only_incollection}{Tar19}}%
+\makebox[3.05em][r]{[Tar19]}\hskip0.5em Eli Tarn (2019) ``Local types of
+  fictional rings'',  in  \textit{Advances in Fictional Algebra}, Trends in
+  Fiction, pp. 159--170 : Imaginary Verlag.
+
 \harvarditem[Thorne]{Thorne}{2004}{booktitle_volume}
 
 {\let\protect\noexpand\let~\relax
@@ -501,6 +509,14 @@
 \makebox[3.05em][r]{[Tho04]}\hskip0.5em Ada Thorne (2004) ``Homological methods
   for fictional rings'',  in  \textit{Proceedings of the Imaginary Conference},
   Vol. 236 of Lecture Notes in Fict. Math., pp. 365--377 : Imaginary Verlag.
+
+\harvarditem[Umber]{Umber}{2018}{series_number_incollection}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{series_number_incollection}{Umb18}}%
+\makebox[3.05em][r]{[Umb18]}\hskip0.5em Fay Umber (2018) ``Sheaves on fictional
+  schemes'',  in  \textit{Topics in Fictional Geometry} in Fict. Lecture Notes,
+  No. 12, pp. 1--20 : Imaginary Verlag.
 
 \harvarditem[Underhill]{Underhill}{}{no_year}
 
@@ -515,6 +531,14 @@
 \amsrefregist{punct_title_period}{Ups04}}%
 \makebox[3.05em][r]{[Ups04]}\hskip0.5em Lev Upshaw (2004) ``What is a fictional
   ring.'',  \textit{J. Test}.
+
+\harvarditem[Vane]{Vane}{2020}{title_nested_quotes_misc}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{title_nested_quotes_misc}{Van20}}%
+\makebox[3.05em][r]{[Van20]}\hskip0.5em Gil Vane (2020) ``Notes on the
+  `Fictional Paradox'\,'',
+  arXiv:\href{https://arxiv.org/abs/2001.00001}{2001.00001}.
 
 \harvarditem[Varga]{Varga}{1972a}{month_zero_padded}
 
@@ -575,13 +599,20 @@
   with an abbreviation'',  in  \textit{Proc. Fict. Conf.}, pp. 1--2 : Imaginary
   Pub. Inc.
 
+\harvarditem[Wren]{Wren}{2021}{title_nested_quotes_utf8}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{title_nested_quotes_utf8}{Wre21}}%
+\makebox[3.05em][r]{[Wre21]}\hskip0.5em Hope Wren (2021) ``Notes on the
+  ‘Imaginary Paradox’\,'',  \textit{J. Test}.
+
 \harvarditem[Yardley]{Yardley}{2008}{punct_address_publisher_doi}
 
 {\let\protect\noexpand\let~\relax
 \amsrefregist{punct_address_publisher_doi}{Yar08}}%
 \makebox[3.05em][r]{[Yar08]}\hskip0.5em Pia Yardley (2008)  \textit{Address
   ending with an abbreviation}, St. Louis, Mo. : Fict. Univ. Press,
-  DOI:\href{http://dx.doi.org/10.9999/fup.2008}{\urlstyle{rm}
+  DOI:\href{https://doi.org/10.9999/fup.2008}{\urlstyle{rm}
   \nolinkurl{10.9999/fup.2008}}.
 
 \harvarditem[Yarrow]{Yarrow}{1980}{note_after_doi}
@@ -591,7 +622,7 @@
 \makebox[3.05em][r]{[Yar80]}\hskip0.5em Dmitri Yarrow (1980) ``Classification
   of imaginary representations'',  \textit{Mat. Fict.}, Vol. 113(155), pp.
   56--87, English translation: Fict. Math. Sbornik, 41, No. 1, 139--148 (1982),
-  DOI:\href{http://dx.doi.org/10.9999/mf.1980.113}{\urlstyle{rm}
+  DOI:\href{https://doi.org/10.9999/mf.1980.113}{\urlstyle{rm}
   \nolinkurl{10.9999/mf.1980.113}}.
 
 \harvarditem[Zeller]{Zeller}{2020}{note_and_url}
@@ -638,12 +669,26 @@
 \makebox[3.05em][r]{[江藤25]}\hskip0.5em 江藤誠 (2025)
   「半遺伝環と捩れのない加群」，『第21回 架空数学若手研究集会 報告集』，101--158頁，URL：\url{https://example.org/ja_incollection.pdf}．
 
+\harvarditem[遠藤]{遠藤}{2025}{ja_series_number_incollection}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_series_number_incollection}{遠藤25}}%
+\makebox[3.05em][r]{[遠藤25]}\hskip0.5em 遠藤四郎 (2025)
+  「架空環のホモロジー代数」，『第21回空想数学若手研究集会』，空想数学講究録，第189号，空想大学数学教室．
+
 \harvarditem[大野]{大野}{2020}{ja_inproceedings}
 
 {\let\protect\noexpand\let~\relax
 \amsrefregist{ja_inproceedings}{大野20}}%
 \makebox[3.05em][r]{[大野20]}\hskip0.5em 大野俊輔 (2020)
   「可換環論における問題設定」，『空想科学（2020年10月号）』，14--20頁，空想社．
+
+\harvarditem[岡田]{岡田}{2020}{ja_misc_arxiv}
+
+{\let\protect\noexpand\let~\relax
+\amsrefregist{ja_misc_arxiv}{岡田20}}%
+\makebox[3.05em][r]{[岡田20]}\hskip0.5em 岡田五郎 (2020)
+  「架空のプレプリント」，arXiv:\href{https://arxiv.org/abs/2001.00002}{2001.00002}．
 
 \harvarditem[加藤・木村]{加藤・木村}{2012}{ja_book_editors}
 

@@ -40,7 +40,7 @@ python3 dev/test/run_tests.py --latex
 
 | ファイル | 内容 |
 |---|---|
-| `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（86件） |
+| `pitfalls.bib` | 不具合の原因になった書き方を集めた bib（92件） |
 | `labels.bib` | 圧縮ラベルの文字の取り出しを確かめる bib（39件） |
 | `collisions.bib` | 接尾辞が `z` を超えるときと、ラベルが重なるときの警告を確かめる bib（31件） |
 | `pitfalls.tex` | 実際に使っている文書と同じ構成のテスト用文書 |
