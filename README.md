@@ -168,10 +168,6 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 
 - `\acite{キー}*{Thm.~1}` または `\acite[Thm.~1]{キー}` のように，追記もできます．
 - `\acite{キー1,キー2}` のように，複数の文献をまとめて引用できます（例：`[And26, AHT05]`）．
-- 本文の `\cite` をまとめて圧縮ラベルに切り替えたいときは，プリアンブルの `\usepackage{ua-jecon}` より後に `\let\cite\acite` と書きます．
-  - `\cite*` は `\cite` と同じ出力になります．
-  - `\citet`，`\citep`，`\citeauthor` などは変わりません．
-  - `\setcitestyle` による括弧や区切りの指定と，`natbib` の `sort`，`compress` は効きません．文献は書いた順に並びます．
 - `hyperref` を読み込むと，圧縮ラベルが文献へのリンクになります．
 - 圧縮ラベルは自動で作られ，`.aux` に書き込まれます．ラベルを手で定義する必要はありません．
 
