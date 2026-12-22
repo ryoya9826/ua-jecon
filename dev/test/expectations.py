@@ -9,6 +9,7 @@ ENTRIES[スイート名][キー] に次を書く。
 
 # すべてのエントリーで出てはいけない文字列
 FORBIDDEN = [
+    "dx.doi.org",    # #43 DOI のリンク先は https://doi.org/
     " in , ",        # #11 series の前の余分なカンマ
     "}~,",           # #14 booktitle の後ろの余分な ~
     "\\textit{ ",    # 本家 6.6 で直った \textit{ の直後の空白
@@ -145,7 +146,7 @@ ENTRIES = {
 
         # ---- 14. 題名の書き方 ----
         "title_russian": {"has": ["``\\foreignlanguage{russian}{Проблема о проективных модулях над вымышленными кольцами}''"], "label": "VS76"},
-        "title_nested_quotes": {"has": ["``A new proof that `{K}rull implies {Z}orn'''"]},
+        "title_nested_quotes": {"has": ["``A new proof that `{K}rull implies {Z}orn'\\,''"]},  # #41 ''' は ”’ と組まれる
         "title_math": {"has": ["``Algebraic $K$-theory of $p$-adic fictional rings''"]},
         "title_braces": {"has": ["Cohomological {C}ohen--{M}acaulayness in non-{N}oetherian rings"]},
         "many_authors": {"has": ["and Fay Moss (2019)"], "label": "HIJ+19"},
@@ -169,6 +170,14 @@ ENTRIES = {
         "mr_book_old_format": {"has": ["mr=1251000}{1251000}."], "not": ["95h", "(95h"]},
         "mr_misc_arxiv": {"has": ["{1101.00001}, MR\\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2800001}{2800001}."], "not": ["mr=MR"]},
         "mr_ja_article": {"has": ["，MR\\href{https://mathscinet.ams.org/mathscinet-getitem?mr=2900001}{2900001}．"]},
+        # ---- 17. 叢書・引用符・和文の arXiv ----
+        # incollection でも volume のない series と number を出す（#40）
+        "series_only_incollection": {"has": ["\\textit{Advances in Fictional Algebra}, Trends in Fiction, pp. 159--170 : Imaginary Verlag."]},
+        "series_number_incollection": {"has": ["\\textit{Topics in Fictional Geometry} in Fict. Lecture Notes, No. 12, pp. 1--20 : Imaginary Verlag."]},
+        "ja_series_number_incollection": {"has": ["『第21回空想数学若手研究集会』，空想数学講究録，第189号，空想大学数学教室．"]},
+        "title_nested_quotes_misc": {"has": ["`Fictional Paradox'\\,'', arXiv:"]},
+        "title_nested_quotes_utf8": {"has": ["‘Imaginary Paradox’\\,'', "]},
+        "ja_misc_arxiv": {"has": ["「架空のプレプリント」，arXiv:\\href{https://arxiv.org/abs/2001.00002}{2001.00002}．"]},
     },
 
     # 圧縮ラベルの文字の取り出し（#5、#9）

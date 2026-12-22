@@ -216,6 +216,10 @@ python3 dev/test/run_tests.py
 
 - `mrnumber` フィールドを追加し，MathSciNet の MR 番号をリンク付きで出力（DOI・arXiv の後ろ）
 - UTF-8 の右引用符で書いた `O’Neill` が，並べ替えで `Ozawa` より後ろに並ぶ不具合を修正（`’`，`‘`，`ʼ` を ASCII の `'` と同じく無視する）
+- `incollection` で，volume がないと series と number が出ない不具合を修正
+- 題名が `'` で終わるとき，閉じの引用符が ”’ の順に組まれる不具合を修正（’” の順にする）
+- 和文の文献で，arXiv の前の区切りを「，」に変更
+- DOI のリンク先を `https://doi.org/` に変更
 
 ### Version 0.8.0（2026-12-07）
 

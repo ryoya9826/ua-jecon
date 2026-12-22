@@ -31,7 +31,7 @@
 % - Added duplicate entry resolution using extra.label (e.g. 2024a, 2024b)
 % - Changed default settings: bysame=#0, authorname=#2, number.index=#1, unicode=#1
 % - Modified macros/functions for UA extensions:
-%     ENTRY declarations, bst.amsrefs, bst.arxiv.pre/post,
+%     ENTRY declarations, bst.amsrefs, bst.arxiv.pre/post(.jp), bst.doi.pre(.jp),
 %     bst.etranslator.pre.jp/post.jp, format.translator, format.arxiv,
 %     bst.show.mrnumber, bst.mrnumber.pre/post(.jp), format.mrnumber,
 %     amsrefs.*, output.number.index (amsrefs branch),
@@ -40,7 +40,9 @@
 %     sort.format.names, sort.format.names.abb (ua.name),
 %     format.names, format.lab.names.full (keep the von part of Western names in lists
 %     with Japanese names), sortify (ua.fold),
-%     format.number.series, period.comma.a.p, format.pages (pages.is.word),
+%     format.number.series, incollection (series and number without volume),
+%     format.title.sub, format.misc.title (add.title.post),
+%     period.comma.a.p, format.pages (pages.is.word),
 %     bst.btitle.post, output.year.after.author, convert.month (month.num.to.abbr),
 %     the order of note and url/doi in every entry type, ams.* (amsrefs label collisions),
 %     forward.pass (int.to.alpha: letters after z)
@@ -54,6 +56,10 @@
 %   "1251956 (95h:13020)". Set bst.show.mrnumber to #0 to hide it.
 %   Ignore apostrophes written in UTF-8 (’ ‘ ʼ) in sort keys, as with the ASCII ', so that
 %   O’Neill sorts with O'Neill, not after Ozawa (as in jecon.bst, PR #25 upstream).
+%   Print series and number of an incollection entry without volume (they were dropped).
+%   Put \, between ' at the end of a title and the closing '' (''' was set as ”’).
+%   Use "，" before arXiv in Japanese entries (bst.arxiv.pre.jp/post.jp).
+%   Link DOIs to https://doi.org/ (was http://dx.doi.org/).
 % - v0.8.0 (2026/12/07): Take fixes from jecon.bst 6.3--6.6: the sortname field (sorted before
 %   yomi), the langid field (before language; japanese, chinese and korean are Japanese-style
 %   entries), month in sort keys, one-letter Japanese given names under upbibtex, no space
@@ -1143,7 +1149,7 @@ FUNCTION {bst.show.doi}
 % DOIの前に付ける文字列 (英語文献用)
 %
 FUNCTION {bst.doi.pre}
-{ ", DOI:\href{http://dx.doi.org/" doi * "}{\urlstyle{rm} \nolinkurl{" * } % (default)
+{ ", DOI:\href{https://doi.org/" doi * "}{\urlstyle{rm} \nolinkurl{" * } % (default)
 
 % DOIの後に付ける文字列 (英語文献用)
 %
@@ -1153,7 +1159,7 @@ FUNCTION {bst.doi.post}
 % DOIの前に付ける文字列 (日本語文献用)
 %
 FUNCTION {bst.doi.pre.jp}
-{ "，DOI:\href{http://dx.doi.org/" doi * "}{\urlstyle{rm} \nolinkurl{" * } % (default)
+{ "，DOI:\href{https://doi.org/" doi * "}{\urlstyle{rm} \nolinkurl{" * } % (default)
 
 % DOIの後に付ける文字列 (日本語文献用)
 %
@@ -1230,6 +1236,14 @@ FUNCTION {bst.arxiv.pre}
 
 FUNCTION {bst.arxiv.post} % (default)
 { "}" }	   
+
+% arXiv 番号の前に付ける文字列（日本語文献用）
+FUNCTION {bst.arxiv.pre.jp}
+{ "，arXiv:\href{https://arxiv.org/abs/" arxiv * "}{" * } % (default)
+
+% arXiv 番号の後に付ける文字列（日本語文献用）
+FUNCTION {bst.arxiv.post.jp}
+{ "}" }	   % (default)
 
 %　MathSciNet の MR 番号（mrnumber フィールド）
 % mr.id には，mrnumber から取り出した番号だけが入る（format.mrnumber で設定する）．
@@ -2450,11 +2464,24 @@ FUNCTION {remove.irrelevant.pre.kutoten}
   if$
 }
 
+%%% 英語文献の題名の後ろに bst.title.post を付ける．
+% 題名が ' で終わるとき，そのまま '' を付けると ''' になり，TeX が先頭の2つを
+% ” と読んで ”’ の順に組んでしまう．間に \, を入れて ’” の順にする．
+FUNCTION {add.title.post}
+{ duplicate$ #-1 #1 substring$
+  duplicate$ "'" = swap$ "’" = or
+  bst.title.post #1 #1 substring$ "'" = and
+    { "\," * }
+    'skip$
+  if$
+  bst.title.post *
+}
+
 %%% title の整形
 FUNCTION {format.title.sub}
 { bst.title.lower.case #0 =
-     { bst.title.pre title * bst.title.post * }
-     { bst.title.pre title "t" change.case$ * bst.title.post * }
+     { bst.title.pre title * add.title.post }
+     { bst.title.pre title "t" change.case$ * add.title.post }
   if$
 }
 
@@ -2484,7 +2511,7 @@ FUNCTION {format.misc.title}
     { "" }
     { is.kanji.entry
       { bst.title.pre.jp title * bst.title.post.jp * }
-      { bst.title.pre title * bst.title.post * }
+      { bst.title.pre title * add.title.post }
      if$
     }
   if$
@@ -3661,7 +3688,11 @@ FUNCTION {format.note}
 FUNCTION {format.arxiv}
 { arxiv empty$
 	{ "" }
-	{ bst.arxiv.pre arxiv * bst.arxiv.post * }
+	{ is.kanji.entry
+	    { bst.arxiv.pre.jp arxiv * bst.arxiv.post.jp * }
+	    { bst.arxiv.pre arxiv * bst.arxiv.post * }
+	  if$
+	}
   if$
 }
 
@@ -4254,6 +4285,7 @@ FUNCTION {incollection}
 
   format.in.ed.booktitle "booktitle" output.check.nocomma
   format.bvolume output.nocomma
+  format.number.series output.nocomma
   format.edition output.nocomma
   format.chapter.pages output.nocomma
   output.address.organization.publisher
