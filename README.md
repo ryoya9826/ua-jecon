@@ -166,7 +166,9 @@ Citing a reference in the text: \cite{example_key}, \acite{example_key}.
 
 本文では，`natbib` の `\cite` に加えて，`amsrefs` 風の圧縮ラベル（例：`[And26]`）を出す `\acite` を使えます．
 
-- `\acite{キー}*{Thm.~1}` のように，追記もできます．
+- `\acite{キー}*{Thm.~1}` または `\acite[Thm.~1]{キー}` のように，追記もできます．
+- `\acite{キー1,キー2}` のように，複数の文献をまとめて引用できます（例：`[And26, AHT05]`）．
+- `\citechange` と書くと，それ以降の `\cite` が `\acite` と同じ動作になります．
 - 圧縮ラベルは自動で作られ，`.aux` に書き込まれます．ラベルを手で定義する必要はありません．
 
 ### ラベルの作り方
@@ -211,6 +213,11 @@ python3 dev/test/run_tests.py
 ---
 
 ## 変更履歴
+
+### 未リリース
+
+- `\acite` で複数の文献をまとめて引用できるように変更．`\acite[補足]{キー}` の書き方にも対応
+- `\cite` を `\acite` と同じ動作にする `\citechange` を追加（`askw.sty` から移した）
 
 ### Version 0.9.0（2026-12-22）
 
